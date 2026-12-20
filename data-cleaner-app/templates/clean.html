@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ lang() }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
   <script src="{{ asset('js/theme.js') }}"></script>
 
-  <!-- Estilos solo de esta página: styles.css se comparte con index y map -->
+  <!-- Styles for this page only: styles.css is shared with index and map -->
   <style>
     .report {
       width: 100%;
@@ -222,7 +222,7 @@
       margin: 24px 0;
     }
 
-    /* Aviso flotante: aparece unos segundos y se va sin mover la página */
+    /* Floating notice: appears for a few seconds and goes away without moving the page */
     .toast {
       position: fixed;
       left: 50%;
@@ -345,8 +345,8 @@
       }
     }
 
-    /* Celular: cada fila de las tablas por categoría, tienda y ciudad pasa a ser un bloque.
-       Arriba nombre y ventas; abajo % del total, utilidad y margen con su etiqueta */
+    /* Phone: each row of the category, store and city tables becomes a block.
+       Name and sales on top; % of total, profit and margin below, each with its label */
     @media (max-width: 560px) {
       .data-table thead {
         display: none;
@@ -403,7 +403,7 @@
       }
     }
 
-    /* Botón principal: degradado que se mueve, halo que late y flecha que invita a presionar */
+    /* Main button: moving gradient, pulsing halo and an arrow that invites a click */
     .process-btn {
       display: inline-flex;
       align-items: center;
@@ -413,7 +413,7 @@
       border-radius: 999px;
       background: linear-gradient(110deg, #0d6efd, #6f42c1, #0dcaf0, #0d6efd);
       background-size: 300% 100%;
-      color: #ffffff; /* fondo de color en los dos temas */
+      color: #ffffff; /* colored background in both themes */
       font-weight: 600;
       letter-spacing: 0.01em;
       box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.55);
@@ -487,13 +487,13 @@
 <main class="container">
   {% with step = 3 %}{% include "_stepper.html" %}{% endwith %}
 
-  <h1>{% if report_name %}Informe de {{ report_name }}{% else %}Data Cleaner &amp; Sales Report{% endif %}</h1>
+  <h1>{% if report_name %}{{ _("{name} report", name=report_name) }}{% else %}Data Cleaner &amp; Sales Report{% endif %}</h1>
   <p class="subtitle" id="intro">
-    Haz clic en el botón para procesar el archivo y generar la descarga final.
+    {{ _("Click the button to process the file and generate the final download.") }}
   </p>
 
   <button id="clean-btn" class="process-btn">
-    <span>Procesar archivo</span>
+    <span>{{ _("Process file") }}</span>
     <svg class="process-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
       <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -503,11 +503,11 @@
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
       <path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    Volver a mapear columnas
+    {{ _("Back to column mapping") }}
   </a>
 
   <div id="loading" class="loading hidden" role="status">
-    <div class="loading-label">Cargando...</div>
+    <div class="loading-label">{{ _("Loading…") }}</div>
     <div class="loading-track">
       <div class="loading-bar" id="loading-bar"></div>
     </div>
@@ -523,46 +523,46 @@
 
   <div id="analysis-container" class="report hidden">
     <section id="overview-section" hidden>
-      <h2>Acerca de este informe</h2>
+      <h2>{{ _("About this report") }}</h2>
       <p class="overview-text" id="overview-text"></p>
       <p class="overview-note" id="overview-note"></p>
     </section>
 
     <section>
-      <h2>Total vendido</h2>
+      <h2>{{ _("Total sold") }}</h2>
       <div class="hero-value" id="total-sold"></div>
       <div class="stats" id="executive-summary"></div>
     </section>
 
     <section>
-      <h2>Top 5 productos por ingresos</h2>
+      <h2>{{ _("Top 5 products by revenue") }}</h2>
       <ol class="ranking" id="rankings"></ol>
     </section>
 
     <section id="profit-section" hidden>
-      <h2>Top 5 productos por utilidad</h2>
+      <h2>{{ _("Top 5 products by profit") }}</h2>
       <ol class="ranking" id="profit-rankings"></ol>
     </section>
 
     <section id="category-section" hidden>
-      <h2>Ventas por categoría</h2>
+      <h2>{{ _("Sales by category") }}</h2>
       <div class="table-wrap" id="by-category"></div>
     </section>
 
     <section id="store-section" hidden>
-      <h2>Ventas por tienda</h2>
+      <h2>{{ _("Sales by store") }}</h2>
       <div class="table-wrap" id="by-store"></div>
     </section>
 
     <section id="city-section" hidden>
-      <h2>Ventas por ciudad</h2>
+      <h2>{{ _("Sales by city") }}</h2>
       <div class="table-wrap" id="by-city"></div>
     </section>
 
     <section>
-      <h2>Ventas mensuales</h2>
+      <h2>{{ _("Monthly sales") }}</h2>
       <div class="chart-container">
-        <canvas id="salesChart" role="img" aria-label="Ventas mensuales"></canvas>
+        <canvas id="salesChart" role="img" aria-label="{{ _("Monthly sales") }}"></canvas>
       </div>
     </section>
 
@@ -572,7 +572,7 @@
     </section>
 
     <section id="cleaning-section" hidden>
-      <h2>Limpieza de datos</h2>
+      <h2>{{ _("Data cleaning") }}</h2>
       <div class="stats cleaning-stats" id="cleaning-stats"></div>
       <p class="cleaning-summary" id="cleaning-summary"></p>
       <div id="cleaning-actions"></div>
@@ -582,14 +582,14 @@
 
   <div class="report-actions">
     <div id="download-actions" class="download-actions hidden">
-      <a href="/export/{{ session_id }}" class="download-btn csv" aria-label="Descargar CSV">
+      <a href="/export/{{ session_id }}" class="download-btn csv" aria-label="{{ _('Download CSV') }}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/>
         </svg>
         CSV
       </a>
 
-      <a href="/export-pdf/{{ session_id }}" class="download-btn pdf" aria-label="Descargar PDF">
+      <a href="/export-pdf/{{ session_id }}" class="download-btn pdf" aria-label="{{ _('Download PDF') }}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/>
         </svg>
@@ -599,20 +599,20 @@
 
     {% if not request.state.user %}
       <p id="guest-note" class="guest-note hidden">
-        Usas la app sin cuenta, así que este informe no se guarda.
-        <a href="/login?next=/clean/{{ session_id }}">Inicia sesión o crea tu cuenta</a>
-        y procésalo de nuevo para tenerlo en tu panel con su PDF.
+        {{ _("You are using the app without an account, so this report is not saved.") }}
+        <a href="/login?next=/clean/{{ session_id }}">{{ _("Sign in or create your account") }}</a>
+        {{ _("and process it again to have it on your dashboard with its PDF.") }}
       </p>
     {% endif %}
 
     <a href="/" class="secondary-btn">
-      ← Volver al inicio
+      {{ _("← Back to start") }}
     </a>
   </div>
 
   <p class="subtitle report-footer">
-    © JAGM Data Cleaner &amp; Sales Report 2026. Todos los derechos reservados.
-    <br><a class="footer-link" href="/sobre-nosotros">Sobre nosotros</a>
+    © JAGM Data Cleaner &amp; Sales Report 2026. {{ _("All rights reserved.") }}
+    <br><a class="footer-link" href="/about">{{ _("About us") }}</a>
   </p>
 </main>
 
@@ -636,7 +636,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let salesChart = null;
 
-  // JSON no conserva "1500.00" (llega como 1500): los decimales se fijan al mostrar
+  // Texts for the report tables (translated by the server)
+  const L = {
+    sales: {{ _("Sales")|tojson }},
+    pctOfTotal: {{ _("% of total")|tojson }},
+    profit: {{ _("Profit")|tojson }},
+    margin: {{ _("Margin")|tojson }}
+  };
+
+  // JSON does not keep "1500.00" (it arrives as 1500): the decimals are fixed when displayed
   function formatNumber(value) {
     return value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
@@ -649,7 +657,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return formatNumber(value) + "%";
   }
 
-  // Los nombres vienen del archivo subido: se escapan antes de insertarlos como HTML
+  // The names come from the uploaded file: they are escaped before being inserted as HTML
   function escapeHtml(text) {
     const el = document.createElement("div");
     el.textContent = text;
@@ -665,7 +673,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>`;
   }
 
-  // Colores del gráfico desde las variables del tema (styles.css)
+  // Chart colors from the theme variables (styles.css)
   function themeColor(name) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   }
@@ -691,7 +699,7 @@ document.addEventListener("DOMContentLoaded", () => {
       data: {
         labels: months.map(item => item.year_month),
         datasets: [{
-          label: "Ventas",
+          label: L.sales,
           data: months.map(item => Number(item.total)),
           borderColor: accent,
           backgroundColor: accent,
@@ -743,21 +751,21 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
-  // Tabla de categorías, tiendas o ciudades; las columnas de utilidad solo si hay costos
+  // Table of categories, stores or cities; the profit columns only if there are costs
   function renderBreakdown(sectionId, containerId, title, rows, hasProfit) {
     const section = document.getElementById(sectionId);
     section.hidden = !rows.length;
     if (!rows.length) return;
 
-    const head = `<th>${title}</th><th>Ventas</th><th>% del total</th>` +
-      (hasProfit ? "<th>Utilidad</th><th>Margen</th>" : "");
+    const head = `<th>${title}</th><th>${L.sales}</th><th>${L.pctOfTotal}</th>` +
+      (hasProfit ? `<th>${L.profit}</th><th>${L.margin}</th>` : "");
 
     const body = rows.map(row => `
       <tr>
         <td>${escapeHtml(row.name)}</td>
         <td>${formatMoney(row.revenue)}</td>
-        <td class="muted" data-label="% del total">${formatPct(row.share_pct)}</td>
-        ${hasProfit ? `<td data-label="Utilidad">${formatMoney(row.profit)}</td><td class="muted" data-label="Margen">${formatPct(row.margin_pct)}</td>` : ""}
+        <td class="muted" data-label="${L.pctOfTotal}">${formatPct(row.share_pct)}</td>
+        ${hasProfit ? `<td data-label="${L.profit}">${formatMoney(row.profit)}</td><td class="muted" data-label="${L.margin}">${formatPct(row.margin_pct)}</td>` : ""}
       </tr>`).join("");
 
     document.getElementById(containerId).innerHTML =
@@ -774,14 +782,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const fixed = report.rows_fixed ?? 0;
 
     document.getElementById("cleaning-stats").innerHTML =
-      stat("Filas recibidas", count(report.rows_initial)) +
-      stat("Filas corregidas", count(fixed), null, fixed ? "fixed" : "") +
-      stat("Filas eliminadas", count(removed), null, removed ? "removed" : "") +
-      stat("Filas analizadas", count(report.rows_final));
+      stat({{ _("Rows received")|tojson }}, count(report.rows_initial)) +
+      stat({{ _("Rows fixed")|tojson }}, count(fixed), null, fixed ? "fixed" : "") +
+      stat({{ _("Rows removed")|tojson }}, count(removed), null, removed ? "removed" : "") +
+      stat({{ _("Rows analyzed")|tojson }}, count(report.rows_final));
 
     document.getElementById("cleaning-summary").textContent = fixed || removed
-      ? "El análisis y el CSV descargado usan los datos ya limpios. Este es el detalle de cada cambio:"
-      : "No se encontraron errores que corregir: el análisis usa el archivo tal como llegó.";
+      ? {{ _("The analysis and the downloaded CSV use the cleaned data. Here is the detail of each change:")|tojson }}
+      : {{ _("No errors to fix were found: the analysis uses the file as it arrived.")|tojson }};
 
     const items = actions => actions.map(action => {
       const [text, total] = action.message.split(/: (?=[^:]+$)/);
@@ -792,8 +800,8 @@ document.addEventListener("DOMContentLoaded", () => {
       : "";
 
     document.getElementById("cleaning-actions").innerHTML =
-      group("Corregido", report.actions.filter(a => a.kind !== "removed")) +
-      group("Eliminado", report.actions.filter(a => a.kind === "removed"));
+      group({{ _("Fixed")|tojson }}, report.actions.filter(a => a.kind !== "removed")) +
+      group({{ _("Removed")|tojson }}, report.actions.filter(a => a.kind === "removed"));
   }
 
   function renderAnalysis(data, report) {
@@ -810,15 +818,15 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("total-sold").textContent = formatMoney(summary.total_sold);
 
     let stats =
-      stat("Total transacciones", summary.total_transactions.toLocaleString("en-US")) +
-      stat("Ticket promedio", formatMoney(summary.avg_ticket)) +
-      stat("Producto top", summary.top_product.name, formatMoney(summary.top_product.revenue)) +
-      stat("Mejor mes", summary.best_month.month, formatMoney(summary.best_month.revenue));
+      stat({{ _("Total transactions")|tojson }}, summary.total_transactions.toLocaleString("en-US")) +
+      stat({{ _("Average ticket")|tojson }}, formatMoney(summary.avg_ticket)) +
+      stat({{ _("Top product")|tojson }}, summary.top_product.name, formatMoney(summary.top_product.revenue)) +
+      stat({{ _("Best month")|tojson }}, summary.best_month.month, formatMoney(summary.best_month.revenue));
 
     if (data.has_profit) {
       stats +=
-        stat("Utilidad", formatMoney(summary.total_profit)) +
-        stat("Margen", formatPct(summary.margin_pct));
+        stat({{ _("Profit")|tojson }}, formatMoney(summary.total_profit)) +
+        stat({{ _("Margin")|tojson }}, formatPct(summary.margin_pct));
     }
     document.getElementById("executive-summary").innerHTML = stats;
 
@@ -828,9 +836,9 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("profit-section").hidden = !Object.keys(profitRanking).length;
     document.getElementById("profit-rankings").innerHTML = rankingItems(profitRanking);
 
-    renderBreakdown("category-section", "by-category", "Categoría", data.by_category || [], data.has_profit);
-    renderBreakdown("store-section", "by-store", "Tienda", data.by_store || [], data.has_profit);
-    renderBreakdown("city-section", "by-city", "Ciudad", data.by_city || [], data.has_profit);
+    renderBreakdown("category-section", "by-category", {{ _("Category")|tojson }}, data.by_category || [], data.has_profit);
+    renderBreakdown("store-section", "by-store", {{ _("Store")|tojson }}, data.by_store || [], data.has_profit);
+    renderBreakdown("city-section", "by-city", {{ _("City")|tojson }}, data.by_city || [], data.has_profit);
 
     renderChart(data.trend);
 
@@ -865,7 +873,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Al terminar de procesar: "Procesar" queda completado y "Informe" pasa a ser el actual
+  // When processing finishes: "Process" is completed and "Report" becomes the current step
   function advanceStepper() {
     const steps = document.querySelectorAll("#stepper .step");
     steps.forEach(step => step.removeAttribute("aria-current"));
@@ -878,7 +886,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
 
-  // La barra avanza hasta 90% en el tiempo mínimo y espera ahí si el proceso tarda más
+  // The bar advances to 90% in the minimum time and waits there if the process takes longer
   function startLoading() {
     loadingBar.style.transition = "none";
     loadingBar.style.width = "0";
@@ -899,7 +907,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const cleanRes = await fetch("/api/clean-data/{{ session_id }}", { method: "POST" });
 
     if (!cleanRes.ok) {
-      throw new Error(await readError(cleanRes, "Error limpiando datos"));
+      throw new Error(await readError(cleanRes, {{ _("Error cleaning the data")|tojson }}));
     }
 
     const { report } = await cleanRes.json();
@@ -907,7 +915,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const analyzeRes = await fetch("/api/analyze/{{ session_id }}", { method: "POST" });
 
     if (!analyzeRes.ok) {
-      throw new Error(await readError(analyzeRes, "Error analizando datos"));
+      throw new Error(await readError(analyzeRes, {{ _("Error analyzing the data")|tojson }}));
     }
 
     return { analysis: (await analyzeRes.json()).analysis, report };
@@ -926,13 +934,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       renderAnalysis(analysis, report);
 
-      showStatus("✅ Análisis generado correctamente.");
+      showStatus({{ _("✅ Analysis generated successfully.")|tojson }});
       downloadActions.classList.remove("hidden");
       document.getElementById("guest-note")?.classList.remove("hidden");
       advanceStepper();
 
     } catch (error) {
-      // Si falla, el botón vuelve para poder intentarlo de nuevo
+      // If it fails, the button comes back so it can be tried again
       loading.classList.add("hidden");
       intro.classList.remove("hidden");
       button.classList.remove("hidden");

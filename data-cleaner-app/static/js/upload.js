@@ -1,5 +1,5 @@
 const ACCEPTED_EXTENSIONS = [".csv", ".xlsx"];
-const MAX_UPLOAD_MB = 10; // igual que en main.py
+const MAX_UPLOAD_MB = 10; // same as in main.py
 
 const dropzone = document.getElementById("dropzone");
 const fileInput = document.getElementById("file-input");
@@ -16,7 +16,7 @@ let uploading = false;
 function showUploadError(message) {
   errorMsg.textContent =
     message ||
-    "El archivo no pudo ser procesado. Revisa el formato e inténtalo nuevamente.";
+    t("The file could not be processed. Check the format and try again.");
   errorBox.classList.remove("hidden");
 }
 
@@ -45,13 +45,13 @@ function resetDropzone() {
 }
 
 /* ======================
-   ELEGIR ARCHIVO
+   PICK A FILE
    ====================== */
 function pickFile(files) {
   if (uploading || !files.length) return;
 
   if (files.length > 1) {
-    showUploadError("Sube un solo archivo a la vez.");
+    showUploadError(t("Upload one file at a time."));
     return;
   }
 
@@ -59,12 +59,12 @@ function pickFile(files) {
   const name = file.name.toLowerCase();
 
   if (!ACCEPTED_EXTENSIONS.some(ext => name.endsWith(ext))) {
-    showUploadError("Ese formato no es compatible. Sube un archivo CSV o Excel (.xlsx).");
+    showUploadError(t("That format is not supported. Upload a CSV or Excel (.xlsx) file."));
     return;
   }
 
   if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
-    showUploadError(`El archivo pesa más de ${MAX_UPLOAD_MB} MB. Sube uno más liviano.`);
+    showUploadError(t("The file is larger than {mb} MB. Upload a smaller one.").replace("{mb}", MAX_UPLOAD_MB));
     return;
   }
 
@@ -72,7 +72,7 @@ function pickFile(files) {
 }
 
 /* ======================
-   SUBIR (XMLHttpRequest permite mostrar el progreso real de la subida)
+   UPLOAD (XMLHttpRequest makes it possible to show the real upload progress)
    ====================== */
 function sendFile(file, onProgress) {
   return new Promise((resolve, reject) => {
@@ -104,20 +104,20 @@ async function uploadFile(file) {
   hideUploadError();
 
   fileLabel.textContent = `${file.name} · ${formatSize(file.size)}`;
-  setProgress(0, "Subiendo archivo…");
+  setProgress(0, t("Uploading file…"));
   dropzone.dataset.state = "uploading";
 
   try {
     const res = await sendFile(file, fraction => {
-      // La subida llena hasta 90%; el resto es la revisión de columnas en el servidor
+      // The upload fills up to 90%; the rest is the column check on the server
       if (fraction < 1) {
-        setProgress(fraction * 90, `Subiendo archivo… ${Math.round(fraction * 100)}%`);
+        setProgress(fraction * 90, `${t("Uploading file…")} ${Math.round(fraction * 100)}%`);
       } else {
-        setProgress(90, "Revisando columnas…");
+        setProgress(90, t("Checking columns…"));
       }
     });
 
-    /* ❌ ERROR BACKEND */
+    /* Backend error */
     if (!res.ok) {
       resetDropzone();
       if (res.status === 401) {
@@ -128,26 +128,26 @@ async function uploadFile(file) {
       return;
     }
 
-    /* ⚠️ RESPUESTA RARA */
+    /* Unexpected response */
     if (!res.data.session_id) {
       resetDropzone();
-      showUploadError("Respuesta inesperada del servidor.");
+      showUploadError(t("Unexpected response from the server."));
       return;
     }
 
-    /* ✅ ÉXITO */
-    setProgress(100, "✔ Archivo cargado");
+    /* Success */
+    setProgress(100, t("✔ File uploaded"));
     await wait(600);
     window.location.href = `/map/${res.data.session_id}`;
 
   } catch (err) {
     resetDropzone();
-    showUploadError("Error de conexión. Intenta nuevamente.");
+    showUploadError(t("Connection error. Try again."));
   }
 }
 
 /* ======================
-   DATOS DE EJEMPLO (el servidor carga static/demo_ventas.csv)
+   SAMPLE DATA (the server loads static/demo_sales.csv)
    ====================== */
 const demoBtn = document.getElementById("demo-btn");
 
@@ -157,30 +157,30 @@ async function loadDemo() {
   demoBtn.disabled = true;
   hideUploadError();
 
-  fileLabel.textContent = "demo_ventas.csv · datos de ejemplo";
-  setProgress(40, "Cargando datos de ejemplo…");
+  fileLabel.textContent = t("demo_sales.csv · sample data");
+  setProgress(40, t("Loading sample data…"));
   dropzone.dataset.state = "uploading";
 
   try {
     const res = await fetch("/api/demo", { method: "POST" });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.session_id) {
-      throw new Error(data.detail || "No se pudieron cargar los datos de ejemplo.");
+      throw new Error(data.detail || t("The sample data could not be loaded."));
     }
-    setProgress(100, "✔ Datos de ejemplo cargados");
+    setProgress(100, t("✔ Sample data loaded"));
     await wait(500);
     window.location.href = `/map/${data.session_id}`;
   } catch (err) {
     resetDropzone();
     demoBtn.disabled = false;
-    showUploadError(err.message === "Failed to fetch" ? "Error de conexión. Intenta nuevamente." : err.message);
+    showUploadError(err.message === "Failed to fetch" ? t("Connection error. Try again.") : err.message);
   }
 }
 
 demoBtn.addEventListener("click", loadDemo);
 
 /* ======================
-   CLIC Y BOTÓN (el botón está dentro de la zona: su clic llega aquí)
+   CLICK AND BUTTON (the button is inside the zone: its click arrives here)
    ====================== */
 dropzone.addEventListener("click", () => {
   if (!uploading) fileInput.click();
@@ -189,11 +189,11 @@ dropzone.addEventListener("click", () => {
 fileInput.addEventListener("change", () => pickFile(fileInput.files));
 
 /* ======================
-   ARRASTRAR Y SOLTAR
+   DRAG AND DROP
    ====================== */
 function setDragover(active) {
   dropzone.classList.toggle("is-dragover", active && !uploading);
-  dropTitle.textContent = active && !uploading ? "Suelta el archivo aquí" : "Arrastra tu archivo aquí";
+  dropTitle.textContent = active && !uploading ? t("Drop the file here") : t("Drag your file here");
 }
 
 dropzone.addEventListener("dragenter", e => {
@@ -217,6 +217,6 @@ dropzone.addEventListener("drop", e => {
   pickFile(e.dataTransfer.files);
 });
 
-// Si el archivo cae fuera de la zona, el navegador no lo abre en la pestaña
+// If the file is dropped outside the zone, the browser does not open it in the tab
 window.addEventListener("dragover", e => e.preventDefault());
 window.addEventListener("drop", e => e.preventDefault());

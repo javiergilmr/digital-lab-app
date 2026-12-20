@@ -1,4 +1,4 @@
-# Despliegue en Render (Blueprint). Las claves de Supabase se cargan en el panel de Render, nunca aquí.
+# Render deployment (Blueprint). The Supabase keys are set in the Render dashboard, never here.
 services:
   - type: web
     name: data-cleaner
@@ -6,9 +6,9 @@ services:
     plan: free
     rootDir: data-cleaner-app
     buildCommand: pip install -r requirements.txt
-    # Render atiende el HTTPS en su proxy: con --forwarded-allow-ips la app ve "https",
-    # marca las cookies como secure y arma bien las URLs de regreso del login.
-    # Un solo proceso, porque las sesiones viven en memoria.
+    # Render terminates HTTPS in its proxy: with --forwarded-allow-ips the app sees "https",
+    # marks cookies as secure and builds the login return URLs correctly.
+    # A single process, because sessions live in memory.
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
     healthCheckPath: /api/health
     envVars:

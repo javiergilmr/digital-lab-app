@@ -1,8 +1,8 @@
 /* =========================
-   TEMA (día / noche)
-   Todos los colores salen de estas variables. static/js/theme.js pone data-theme="dark"
-   en <html> según la elección guardada o, si no hay, según el sistema.
-   Los botones de color sólido (azul, verde, rojo, morado) se ven igual en los dos temas.
+   THEME (day / night)
+   All colors come from these variables. static/js/theme.js sets data-theme="dark"
+   on <html> according to the saved choice or, if there is none, the system preference.
+   Solid-color buttons (blue, green, red, purple) look the same in both themes.
    ========================= */
 :root {
   color-scheme: light;
@@ -279,7 +279,7 @@ button:hover {
   color: var(--danger); /* rojo */
 }
 
-/* Transición suave */
+/* Smooth transition */
 select {
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -532,8 +532,8 @@ canvas {
   white-space: nowrap;
 }
 
-/* Botones "Mi panel" y "Cerrar sesión": píldoras con ícono.
-   Los selectores con button[type="submit"] le ganan a los estilos globales de botón */
+/* "My dashboard" and "Sign out" buttons: pills with an icon.
+   The button[type="submit"] selectors beat the global button styles */
 .user-bar .user-btn,
 .user-bar button[type="submit"].user-btn {
   display: inline-flex;
@@ -599,7 +599,7 @@ canvas {
   outline-offset: 2px;
 }
 
-/* Botón día / noche */
+/* Day / night button */
 .user-bar .theme-toggle,
 .user-bar button.theme-toggle {
   display: inline-grid;
@@ -626,6 +626,43 @@ canvas {
   outline-offset: 2px;
 }
 
+/* Language switch (EN | ES): the current language is highlighted */
+.user-bar .lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.user-bar .lang-toggle:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.user-bar .lang-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lang-toggle span {
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+
+.lang-toggle .is-current {
+  background: #0d6efd;
+  color: #ffffff;
+}
+
 .theme-toggle .icon-sun,
 :root[data-theme="dark"] .theme-toggle .icon-moon {
   display: none;
@@ -635,7 +672,7 @@ canvas {
   display: block;
 }
 
-/* Enlace "Sobre nosotros" del pie de cada página */
+/* "About us" link in the footer of every page */
 .footer-link {
   display: inline-block;
   margin-top: 6px;
@@ -676,7 +713,7 @@ canvas {
   gap: 8px;
 }
 
-/* Línea hacia el siguiente paso: va del borde de un círculo al del siguiente */
+/* Line to the next step: goes from the edge of one circle to the next one */
 .step:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -693,7 +730,7 @@ canvas {
   background: var(--step-accent);
 }
 
-/* Desde el paso actual, la línea va a medio camino */
+/* From the current step, the line goes halfway */
 .step.current:not(:last-child)::after {
   background: linear-gradient(to right, var(--step-accent) 50%, var(--step-line) 50%);
 }
@@ -784,7 +821,7 @@ canvas {
   border-color: var(--text);
 }
 
-/* Ojo para mostrar u ocultar la contraseña */
+/* Eye to show or hide the password */
 .password-wrap {
   position: relative;
   display: flex;
@@ -823,7 +860,7 @@ canvas {
   height: 18px;
 }
 
-/* Edge agrega su propio ojo: se oculta para no tener dos */
+/* Edge adds its own eye: it is hidden so there are not two */
 input::-ms-reveal,
 input::-ms-clear {
   display: none;
@@ -847,7 +884,7 @@ input::-ms-clear {
     margin-bottom: 24px;
   }
 
-  /* Todos los botones en una sola fila: sin salto de línea y más compactos */
+  /* All buttons in a single row: no line break and more compact */
   .user-bar {
     flex-wrap: nowrap;
     gap: 6px;
@@ -869,7 +906,16 @@ input::-ms-clear {
     height: 32px;
   }
 
-  /* En el celular no caben los tres: el correo se ve en Mi panel → Cuenta */
+  .user-bar .lang-toggle {
+    flex-shrink: 0;
+    height: 32px;
+  }
+
+  .lang-toggle span {
+    padding: 4px 6px;
+  }
+
+  /* On a phone the three do not fit: the email is shown in My dashboard → Account */
   .user-email {
     display: none;
   }
@@ -878,14 +924,14 @@ input::-ms-clear {
     margin-bottom: 20px;
   }
 
-  /* Con letra menor a 16 px, el iPhone hace zoom al tocar el campo.
-     "body .container" le gana a reglas como .auth-field input o .report-name input */
+  /* With a font smaller than 16 px, the iPhone zooms in when tapping the field.
+     "body .container" beats rules such as .auth-field input or .report-name input */
   body .container :is(input, select, textarea) {
     font-size: 16px;
   }
 }
 
-/* Celulares angostos: sin íconos en los botones con texto para que quepan en una fila */
+/* Narrow phones: no icons on the text buttons so they fit in a single row */
 @media (max-width: 400px) {
   .user-bar {
     gap: 5px;

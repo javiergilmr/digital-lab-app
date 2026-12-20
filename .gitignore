@@ -1,10 +1,10 @@
-# Claves y configuración local: nunca subir a GitHub
+# Keys and local configuration: never push to GitHub
 .env
 .env.*
 
-# Entorno virtual de Python
+# Python virtual environment
 venv/
 
-# Archivos compilados de Python
+# Compiled Python files
 __pycache__/
 *.pyc

@@ -1,0 +1,1194 @@
+date,product,category,quantity,unit_price,unit_cost,total_cost,store,city
+2025-01-01,White cheese 500 g,Dairy,1,4.60,3.10,3.10,S004,Colón
+2025-01-01,Spaghetti 500 g,Groceries,3,1.45,0.85,2.55,S002,San Miguelito
+2025-01-01,Beer six-pack,Beverages,4,7.80,5.40,21.60,S002,San Miguelito
+2025-01-02,Beer six-pack,Beverages,3,7.80,5.40,16.20,S003,David
+2025-01-02,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S003,David
+2025-01-02,Shampoo 400 ml,Personal care,4,4.25,2.60,10.40,S002,San Miguelito
+2025-01-03,Sugar 2 kg,Groceries,6,2.85,1.95,11.70,S001,Panama City
+2025-01-03,Toilet paper 12 rolls,Cleaning,6,6.75,4.40,26.40,S003,David
+2025-01-04,White cheese 500 g,Dairy,2,4.60,3.10,6.20,S001,Panama City
+2025-01-04,Butter 250 g,Dairy,2,3.30,2.20,4.40,S001,Panama City
+2025-01-05,Butter 250 g,Dairy,3,3.30,2.20,6.60,S001,Panama City
+2025-01-05,Ground beef kg,Meat,2,7.40,5.30,10.60,S002,San Miguelito
+2025-01-05,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S002,San Miguelito
+2025-01-06,White cheese 500 g,Dairy,3,4.60,3.10,9.30,S003,David
+2025-01-06,White cheese 500 g,Dairy,1,4.60,3.10,3.10,S004,Colón
+2025-01-07,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S002,San Miguelito
+2025-01-08,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S001,Panama City
+2025-01-08,Soda 2 L,Beverages,1,2.25,1.30,1.30,S004,Colón
+2025-01-08,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S002,San Miguelito
+2025-01-09,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S002,San Miguelito
+2025-01-09,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S004,Colón
+2025-01-09,Butter 250 g,Dairy,2,3.30,2.20,4.40,S003,David
+2025-01-10,Shampoo 400 ml,Personal care,2,4.25,2.60,5.20,S002,San Miguelito
+2025-01-10,Laundry detergent 2 kg,Cleaning,1,7.30,4.90,4.90,S002,San Miguelito
+2025-01-10,Spaghetti 500 g,Groceries,3,1.45,0.85,2.55,S001,Panama City
+2025-01-10,Water 1.5 L,Beverages,2,0.95,0.45,1.35,S002,San Miguelito
+2025-01-11,Spaghetti 500 g,Groceries,2,1.45,0.85,1.70,S002,San Miguelito
+2025-01-12,Toothpaste 100 ml,Personal care,3,2.40,1.35,4.05,S003,David
+2025-01-12,Laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S004,Colón
+2025-01-13,Soda 2 L,Beverages,2,2.25,1.30,2.60,S003,David
+2025-01-13,Whole milk 1 L,Dairy,6,1.75,1.15,6.90,S004,Colón
+2025-01-13,Toothpaste 100 ml,Personal care,1,2.40,1.35,1.35,S002,San Miguelito
+2025-01-14,Spaghetti 500 g,Groceries,1,$1.45,0.85,0.85,S002,San Miguelito
+2025-01-14,Soda 2 L,Beverages,2,2.25,1.30,2.60,S002,San Miguelito
+2025-01-15,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S004,Colón
+2025-01-15,Shampoo 400 ml,Personal care,3,4.25,2.60,7.80,S001,Panama City
+2025-01-16,Beer six-pack,Beverages,3,7.80,5.40,16.20,S004,Colón
+2025-01-16,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S001,Panama City
+2025-01-17,Toilet paper 12 rolls,Cleaning,3,6.75,4.40,19.80,S002,San Miguelito
+2025-01-17,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S001,Panama City
+2025-01-18,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S004,Colón
+2025-01-18,Rice 5 lb,Groceries,5,3.95,2.70,13.50,S003,David
+2025-01-19,Chicken breast kg,Meat,4,6.20,4.35,17.40,S002,San Miguelito
+2025-01-19,Greek yogurt 1 kg,Dairy,1,5.20,3.40,3.40,S001,Panama City
+2025-01-19,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S004,Colón
+2025-01-20,ground beef kg,Meat,4,7.40,5.30,21.20,S002,San Miguelito
+2025-01-21,Chicken breast kg,Meat,2,6.20,4.35,8.70,S001,Panama City
+2025-01-21,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S004,Colón
+2025-01-21,Shampoo 400 ml,Personal care,2,4.25,2.60,5.20,S001,Panama City
+2025-01-22,Whole milk 1 L,Dairy,3,1.75,1.15,3.45,S001,Panama City
+2025-01-22,Orange juice 1 L,Beverages,2,2.90,1.80,3.60,S001,Panama City
+2025-01-22,Sugar 2 kg,Groceries,1,2.85,1.95,1.95,S004,Colón
+2025-01-23,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S003,David
+2025-01-24,Soda 2 L,Beverages,1,2.25,1.30,1.30,S004,COLÓN
+2025-01-24,Greek yogurt 1 kg,Dairy,2,"5,20",3.40,6.80,S003,David
+2025-01-25,Toothpaste 100 ml,Personal care,2,2.40,1.35,2.70,S002,San Miguelito
+2025-01-25,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S001,Panama City
+2025-01-25,Ground beef kg,Meat,2,7.40,5.30,10.60,S001,Panama City
+2025-01-26,Beer six-pack,Beverages,2,7.80,5.40,10.80,S002,San Miguelito
+2025-01-26,Chicken breast kg,Meat,1,6.20,4.35,4.35,S002,San Miguelito
+2025-01-27,Shampoo 400 ml,Personal care,1,4.25,2.60,2.60,S004,Colón
+2025-01-27,Toilet paper 12 rolls,Cleaning,3,6.75,4.40,13.20,S004,Colón
+2025-01-27,Whole milk 1 L,Dairy,4,1.75,1.15,4.60,S003,David
+2025-01-28,Orange juice 1 L,Beverages,2,2.90,1.80,3.60,S004,Colón
+2025-01-29,Butter 250 g,Dairy,1,3.30,2.20,2.20,S002,San Miguelito
+2025-01-29,Soda 2 L,Beverages,3,2.25,1.30,3.90,S002,San Miguelito
+2025-01-29,Sugar 2 kg,Groceries,1,2.85,1.95,1.95,S001,Panama City
+2025-01-30,Butter 250 g,Dairy,1,3.30,2.20,2.20,S001,Panama City
+2025-01-30,Toilet paper 12 rolls,Cleaning,3,6.75,4.40,13.20,S001,Panama City
+2025-01-30,Beer six-pack,Beverages,1,7.80,5.40,5.40,S003,David
+2025-01-31,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S004,Colón
+2025-01-31,Chicken breast kg,Meat,1,6.20,4.35,4.35,S001,Panama City
+2025-02-01,Whole milk 1 L,Dairy,4,1.75,1.15,4.60,S004,Colón
+2025-02-01,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S001,Panama City
+2025-02-02,Orange juice 1 L,Beverages,5,2.90,1.80,9.00,S002,San Miguelito
+2025-02-02,Ground beef kg,Meat,3,7.40,5.30,15.90,S003,David
+2025-02-02,Orange juice 1 L,Beverages,5,2.90,1.80,9.00,S003,David
+2025-02-03,Chicken breast kg,Meat,2,6.20,4.35,8.70,S001,Panama City
+2025-02-03,Bleach 1 gal,Cleaning,3,3.20,1.90,5.70,S004,Colón
+2025-02-03,Deodorant 150 ml,Personal care,5,3.95,2.30,11.50,S003,David
+2025-02-04,Ground beef kg,Meat,2,7.40,5.30,10.60,S003,David
+2025-02-05,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S003,David
+2025-02-05,Toilet paper 12 rolls,Cleaning,1,6.75,4.40,4.40,S003,San Miguelito
+2025-02-05,Beer six-pack,Beverages,5,7.80,5.40,27.00,S001,Panama City
+2025-02-05,Greek yogurt 1 kg,Dairy,3,5.20,3.40,10.20,S002,San Miguelito
+2025-02-06,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S001,Panama City
+2025-02-06,Ground beef kg,Meat,3,7.40,5.30,15.90,S003,David
+2025-02-06,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S002,San Miguelito
+2025-02-07,Ground beef kg,Meat,2,7.40,5.30,10.60,S001,Panama City
+2025-02-07,Sugar 2 kg,Groceries,2,2.85,1.95,3.90,S001,Panama City
+2025-02-08,Orange juice 1 L,Beverages,1,2.90,1.80,1.80,S002,San Miguelito
+2025-02-08,Olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S001,Panama City
+2025-02-09,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S001,Panama City
+2025-02-10,Toothpaste 100 ml,Personal care,3,"2,40",1.35,4.05,S002,San Miguelito
+2025-02-10,  Toilet paper 12 rolls ,Cleaning,1,6.75,4.40,4.40,S002,San Miguelito
+2025-02-10,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S003,David
+2025-02-11,Orange juice 1 L,Beverages,6,2.90,1.80,10.80,S001,Panama City
+2025-02-11,Whole milk 1 L,Dairy,3,"-1,75",1.15,3.45,S004,Colón
+2025-02-12,Laundry detergent 2 kg,Cleaning,6,7.30,4.90,29.40,S002,San Miguelito
+2025-02-12,Toilet paper 12 rolls,Cleaning,4,6.75,4.40,17.60,S001,Panama City
+2025-02-12,Ground beef kg,Meat,2,7.40,5.30,10.60,S001,Panama City
+2025-02-12,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S002,San Miguelito
+2025-02-13,Beer six-pack,Beverages,1,7.80,5.40,5.40,S002,San Miguelito
+2025-02-14,Laundry detergent 2 kg,Cleaning,4,7.30,4.90,19.60,S004,COLÓN
+2025-02-14,Toothpaste 100 ml,Personal care,4,2.40,1.35,5.40,S003,David
+2025-02-15,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S001,Panama City
+2025-02-15,Soda 2 L,Beverages,4,-2.25,1.30,5.20,S001,Panama City
+2025-02-16,Sugar 2 kg,Groceries,3,2.85,1.95,5.85,S004,Colón
+2025-02-16,Butter 250 g,Dairy,2,3.30,2.20,4.40,S004,Colón
+2025-02-16,Toilet paper 12 rolls,Cleaning,3,6.75,4.40,13.20,S002,San Miguelito
+2025-02-17,Olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S002,San Miguelito
+2025-02-17,Soda 2 L,Beverages,1,2.25,1.30,1.30,S001,Panama City
+2025-02-17,Ground coffee 400 g,Groceries,4,6.50,4.10,16.40,S002,San Miguelito
+2025-02-18,Greek yogurt 1 kg,Dairy,6,5.20,3.40,20.40,S002,San Miguelito
+2025-02-18,Sugar 2 kg,Groceries,1,2.85,1.95,1.95,S003,David
+2025-02-18,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S002,San Miguelito
+2025-02-19,Shampoo 400 ml,Personal care,6,4.25,2.60,15.60,S004,Colón
+2025-02-19,Bleach 1 gal,Cleaning,2,3.20,1.90,3.80,S001,Panama City
+2025-02-19,Sugar 2 kg,Groceries,1,2.85,1.95,1.95,S002,San Miguelito
+2025-02-20,Laundry detergent 2 kg,Cleaning,1,7.30,4.90,4.90,S003,David
+2025-02-20,Ground beef kg,Meat,1,7.40,5.30,5.30,S002,San Miguelito
+2025-02-20,olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S003,David
+2025-02-21,Bleach 1 gal,Cleaning,5,3.20,1.90,9.50,S002,San Miguelito
+2025-02-21,Soda 2 L,Beverages,3,2.25,1.30,3.90,S002,San Miguelito
+2025-02-22,Laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S001,Panama City
+2025-02-22,Toothpaste 100 ml,Personal care,2,2.40,1.35,2.70,S003,David
+2025-02-23,Water 1.5 L,Beverages,4,0.95,0.45,1.80,S001,Panama City
+2025-02-23,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S002,San Miguelito
+2025-02-24,Chicken breast kg,Meat,2,6.20,4.35,8.70,S002,San Miguelito
+2025-02-24,Laundry detergent 2 kg,Cleaning,5,7.30,4.90,24.50,S003,David
+2025-02-24,Beef steak kg,Groceries,4,12.90,9.10,36.40,S001,Panama City
+2025-02-25,Sugar 2 kg,Groceries,2,2.85,1.95,3.90,S003,David
+2025-02-25,Beer six-pack,Beverages,4,7.80,5.40,21.60,S002,San Miguelito
+2025-02-26,Soda 2 L,Beverages,1,2.25,1.30,1.30,S003,David
+2025-02-26,Spaghetti 500 g,Groceries,2,1.45,0.85,1.70,S004,Colón
+2025-02-27,Toothpaste 100 ml,Personal care,1,2.40,1.35,1.35,S002,San Miguelito
+2025-02-27,Water 1.5 L,Beverages,6,0.95,0.45,2.70,S001,Panama City
+2025-02-27,butter 250 g,Dairy,1,3.30,2.20,2.20,S001,Panama City
+2025-02-28,Ground coffee 400 g,Groceries,3,6.50,4.10,12.30,S003,David
+2025-02-28,Chicken breast kg,Meat,5,6.20,4.35,21.75,S003,David
+2025-03-01,Laundry detergent 2 kg,Cleaning,6,7.30,4.90,29.40,S004,Colón
+2025-03-01,Orange juice 1 L,Beverages,1,2.90,1.80,1.80,S002,San Miguelito
+2025-03-01,Ground beef kg,Meat,5,7.40,5.30,26.50,S001,Panama City
+2025-03-02,Butter 250 g,Dairy,2,3.30,2.20,4.40,S001,Panama City
+2025-03-02,Water 1.5 L,Beverages,4,0.95,0.45,1.80,S002,San Miguelito
+2025-03-02,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S004,Colón
+2025-03-03,Ground coffee 400 g,Groceries,1,6.50,4.10,6.15,S001,Panama City
+2025-03-03,Toothpaste 100 ml,Personal care,1,2.40,1.35,1.35,S001,Panama City
+2025-03-03,Sugar 2 kg,Groceries,1,2.85,1.95,1.95,S002,San Miguelito
+2025-03-04,Soda 2 L,Beverages,1,2.25,1.30,1.30,S002,San Miguelito
+2025-03-04,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S001,Panama City
+2025-03-04,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S003,David
+2025-03-05,Chicken breast kg,Meat,3,6.20,4.35,13.05,S002,San Miguelito
+2025-03-05,Orange juice 1 L,Beverages,1,2.90,1.80,1.80,S002,San Miguelito
+2025-03-05,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S002,San Miguelito
+2025-03-06,Bleach 1 gal,Cleaning,3,3.20,1.90,5.70,S004,Colón
+2025-03-06,Ground beef kg,Meat,3,7.40,5.30,23.85,S002,San Miguelito
+2025-03-06,Spaghetti 500 g,Groceries,4,1.45,0.85,3.40,S004,Colón
+2025-03-07,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S002,San Miguelito
+2025-03-08,Beer six-pack,Beverages,1,7.80,5.40,5.40,S001,Panama City
+2025-03-08,Toothpaste 100 ml,Personal care,1,2.40,1.35,1.35,S002,San Miguelito
+2025-03-08,Ground coffee 400 g,Groceries,1,,4.10,4.10,S002,San Miguelito
+2025-03-09,Soda 2 L,Beverages,3,2.25,1.30,3.90,S003,David
+2025-03-09,Beer six-pack,Beverages,2,7.80,5.40,10.80,S001,Panama City
+2025-03-10,Greek yogurt 1 kg,Dairy,2,5.20,3.40,6.80,S001,Panama City
+2025-03-10,Chicken breast kg,Meat,6,6.20,4.35,26.10,S001,Panama City
+2025-03-10,Deodorant 150 ml,Personal care,1,3.95,2.30,2.30,S001,Panama City
+2025-03-10,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S004,Colón
+2025-03-11,Ground beef kg,Meat,3,7.40,5.30,15.90,S001,Panama City
+2025-03-11,Sugar 2 kg,Groceries,1,2.85,1.95,2.92,S002,San Miguelito
+2025-03-11,White cheese 500 g,Dairy,2,4.60,3.10,6.20,S002,SAN MIGUELITO
+2025-03-12,Deodorant 150 ml,Personal care,3,3.95,2.30,6.90,S002,San Miguelito
+2025-03-12,Toothpaste 100 ml,Meat,6,2.40,1.35,8.10,S001,Panama City
+2025-03-12,Beef steak kg,Meat,2,12.90,9.10,18.20,S003,David
+2025-03-13,  Olive oil 500 ml ,Groceries,6,8.90,6.20,37.20,S002,San Miguelito
+2025-03-13,Soda 2 L,Beverages,4,2.25,1.30,5.20,S001,Panama City
+2025-03-14,Orange juice 1 L,Beverages,4,2.90,1.80,7.20,S001,Panama City
+2025-03-14,Toilet paper 12 rolls,Cleaning,1,6.75,4.40,4.40,S001,Panama City
+2025-03-14,Greek yogurt 1 kg,Dairy,2,5.20,3.40,6.80,S002,San Miguelito
+2025-03-15,Sugar 2 kg,Groceries,1,2.85,1.95,1.95,S001,Panama City
+2025-03-15,Olive oil 500 ml,Groceries,2,8.90,6.20,12.40,S003,David
+2025-03-15,Greek yogurt 1 kg,Dairy,1,5.20,3.40,3.40,S001,Panama City
+2025-03-16,Whole milk 1 L,Meat,1,1.75,1.15,1.15,S003,David
+2025-03-16,Chicken breast kg,Meat,1,6.20,4.35,4.35,S003,David
+2025-03-17,Ground coffee 400 g,Groceries,3,6.50,4.10,12.30,S001,Panama City
+2025-03-17,Soda 2 L,Beverages,1,2.25,1.30,1.30,S003,David
+2025-03-17,Beer six-pack,Beverages,1,7.80,5.40,5.40,S001,Panama City
+2025-03-17,Shampoo 400 ml,Personal care,2,4.25,2.60,5.20,S002,San Miguelito
+2025-03-18,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S004,Colón
+2025-03-18,Olive oil 500 ml,Groceries,2,8.90,6.20,12.40,S004,Colón
+2025-03-18,Whole milk 1 L,Dairy,3,1.75,1.15,3.45,S004,Colón
+2025-03-19,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S003,David
+2025-03-19,Toilet paper 12 rolls,Cleaning,1,6.75,4.40,4.40,S003,David
+2025-03-20,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S001,Panama City
+2025-03-20,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S001,Panama City
+2025-03-20,Water 1.5 L,Beverages,6,0.95,0.45,2.70,S001,Panama City
+2025-03-20,Bleach 1 gal,Cleaning,6,3.20,1.90,11.40,S001,Panama City
+2025-03-21,Orange juice 1 L,Beverages,4,2.90,1.80,7.20,S004,Colón
+2025-03-21,Chicken breast kg,Meat,1,6.20,4.35,4.35,S002,San Miguelito
+2025-03-22,Toothpaste 100 ml,Personal care,1,2.40,1.35,1.35,S002,San Miguelito
+2025-03-23,Shampoo 400 ml,Personal care,6,4.25,2.60,15.60,S002,San Miguelito
+2025-03-23,Whole milk 1 L,Dairy,3,1.75,1.15,3.45,S003,David
+2025-03-23,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S003,David
+2025-03-24,Whole milk 1 L,Dairy,4,1.75,1.15,4.60,S002,San Miguelito
+2025-03-24,Greek yogurt 1 kg,Dairy,1,5.20,3.40,3.40,S002,San Miguelito
+2025-03-24,Spaghetti 500 g,Groceries,3,1.45,0.85,2.55,S001,Panama City
+2025-03-25,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S004,Colón
+2025-03-25,Beef steak kg,Meat,3,12.90,9.10,27.30,S003,David
+2025-03-25,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S002,San Miguelito
+2025-03-25,Laundry detergent 2 kg,Cleaning,1,7.30,4.90,4.90,S001,Panama City
+2025-03-26,Spaghetti 500 g,Groceries,4,1.45,0.85,3.40,S004,Colón
+2025-03-26,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S002,San Miguelito
+2025-03-26,Toilet paper 12 rolls,Cleaning,3,6.75,4.40,13.20,S004,Colón
+2025-03-26,Chicken breast kg,Meat,2,6.20,4.35,8.70,S002,San Miguelito
+2025-03-27,laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S003,David
+2025-03-27,White cheese 500 g,Dairy,2,4.60,3.10,6.20,S004,Colón
+2025-03-27,White cheese 500 g,Dairy,2,4.60,3.10,6.20,S002,San Miguelito
+2025-03-28,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S002,San Miguelito
+2025-03-28,Toilet paper 12 rolls,Cleaning,1,6.75,4.40,4.40,S002,San Miguelito
+2025-03-28,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S001,Panama City
+2025-03-29,Greek yogurt 1 kg,Dairy,2,5.20,3.40,6.80,S001,Panama City
+2025-03-29,Soda 2 L,Beverages,3,2.25,1.30,3.90,S001,Panama City
+2025-03-30,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S002,San Miguelito
+2025-03-31,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S001,Colón
+2025-03-31,Rice 5 lb,Groceries,6,3.95,2.70,16.20,S001,Panama City
+2025-03-31,Beef steak kg,Meat,1,12.90,9.10,9.10,S001,Panama City
+2025-04-01,Greek yogurt 1 kg,Dairy,1,5.20,3.40,3.40,S004,Colón
+2025-04-01,Olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S004,Colón
+,,,,,,,,
+2025-04-01,Toothpaste 100 ml,Personal care,3,2.40,1.35,4.05,S003,David
+2025-04-02,Laundry detergent 2 kg,Cleaning,1,7.30,4.90,4.90,S002,San Miguelito
+2025-04-02,Toilet paper 12 rolls,Cleaning,3,6.75,4.40,13.20,S004,Colón
+2025-04-02,Toothpaste 100 ml,Groceries,5,2.40,1.35,6.75,S002,San Miguelito
+2025-04-02,Toilet paper 12 rolls,Cleaning,6,6.75,4.40,26.40,S004,Colón
+2025-04-03,Ground coffee 400 g,Groceries,3,6.50,4.10,12.30,S001,Panama City
+2025-04-03,Spaghetti 500 g,Groceries,3,1.45,0.85,2.55,S001,Panama City
+2025-04-04,Ground coffee 400 g,Groceries,1,-6.50,4.10,4.10,S004,Colón
+2025-04-05,Greek yogurt 1 kg,Dairy,2,5.20,3.40,6.80,S002,San Miguelito
+2025-04-05,White cheese 500 g,Dairy,2,4.60,3.10,6.20,S001,Panama City
+2025-04-05,Greek yogurt 1 kg,Dairy,1,5.20,3.40,3.40,S002,San Miguelito
+2025-04-06,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S002,San Miguelito
+2025-04-06,Orange juice 1 L,Beverages,1,2.90,1.80,1.80,S001,Panama City
+2025-04-07,Chicken breast kg,Meat,3,6.20,4.35,13.05,S001,Panama City
+2025-04-07,Olive oil 500 ml,Groceries,2,8.90,6.20,12.40,S001,Panama City
+2025-04-08,Soda 2 L,Beverages,6,2.25,1.30,7.80,S001,Panama City
+2025-04-08,Deodorant 150 ml,Personal care,4,3.95,2.30,9.20,S003,David
+2025-04-08,Whole milk 1 L,Dairy,3,1.75,1.15,3.45,S003,David
+2025-04-09,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S001,Panama City
+2025-04-09,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S002,San Miguelito
+2025-04-09,Butter 250 g,Dairy,2,3.30,2.20,4.40,S002,San Miguelito
+2025-04-10,Soda 2 L,Beverages,3,2.25,1.30,3.90,S002,San Miguelito
+2025-04-10,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S002,San Miguelito
+2025-04-10,Chicken breast kg,Meat,3,6.20,4.35,13.05,S003,David
+2025-04-10,Butter 250 g,Dairy,2,3.30,2.20,4.40,S001,Panama City
+2025-04-11,Soda 2 L,Beverages,3,2.25,1.30,3.90,S003,David
+2025-04-11,Spaghetti 500 g,Groceries,6,1.45,0.85,5.10,S002,San Miguelito
+2025-04-11,Water 1.5 L,Beverages,3,0.95,0.45,1.35,S002,San Miguelito
+2025-04-11,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S001,Panama City
+2025-04-12,Chicken breast kg,Meat,1,6.20,4.35,4.35,S002,San Miguelito
+2025-04-12,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S001,Panama City
+2025-04-12,Water 1.5 L,Beverages,0,0.95,0.45,1.35,S001,Panama City
+2025-04-13,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S001,Panama City
+2025-04-13,Spaghetti 500 g,Groceries,3,1.45,0.85,2.55,S003,David
+2025-04-13,Toothpaste 100 ml,Personal care,4,2.40,1.35,5.40,S001,Panama City
+2025-04-13,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S001,Panama City
+2025-04-14,  olive oil 500 ml ,Groceries,1,8.90,6.20,6.20,S003,David
+2025-04-14,Sugar 2 kg,Groceries,3,2.85,1.95,5.85,S003,David
+2025-04-14,Beer six-pack,Beverages,5,7.80,5.40,27.00,S002,San Miguelito
+2025-04-14,Orange juice 1 L,Beverages,1,2.90,1.80,1.80,S001,Panama City
+2025-04-15,  Orange juice 1 L ,Beverages,3,2.90,1.80,5.40,S002,San Miguelito
+2025-04-15,Chicken breast kg,Meat,6,"6,20",4.35,26.10,S002,San Miguelito
+2025-04-16,Soda 2 L,Beverages,5,2.25,1.30,6.50,S002,San Miguelito
+2025-04-16,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S002,San Miguelito
+2025-04-16,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S001,Panama City
+2025-04-16,  Whole milk 1 L ,Dairy,2,1.75,1.15,2.30,S002,San Miguelito
+2025-04-17,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S001,Panama City
+2025-04-17,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S001,Panama City
+2025-04-18,Whole milk 1 L,Dairy,3,1.75,1.15,3.45,S004,Colón
+2025-04-18,Greek yogurt 1 kg,Dairy,6,5.20,3.40,20.40,S004,Colón
+2025-04-18,Chicken breast kg,Meat,6,6.20,4.35,26.10,S003,David
+2025-04-19,Ground beef kg,Meat,1,"7,40",5.30,5.30,S002,San Miguelito
+2025-04-19,Whole milk 1 L,Dairy,3,1.75,1.15,3.45,S002,San Miguelito
+2025-04-20,Laundry detergent 2 kg,Cleaning,4,7.30,4.90,19.60,S004,Colón
+2025-04-20,Butter 250 g,Dairy,5,3.30,2.20,11.00,S002,San Miguelito
+2025-04-20,Deodorant 150 ml,Personal care,1,3.95,2.30,2.30,S001,Panama City
+2025-04-21,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S003,David
+2025-04-21,Sugar 2 kg,Groceries,1,2.85,1.95,1.95,S001,Panama City
+2025-04-21,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S001,Panama City
+2025-04-22,Water 1.5 L,Beverages,6,0.95,0.45,2.70,S003,David
+2025-04-22,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S002,San Miguelito
+2025-04-22,Laundry detergent 2 kg,Cleaning,1,7.30,4.90,4.90,S001,Panama City
+2025-04-22,Ground beef kg,Meat,3,7.40,5.30,15.90,S001,Panama City
+2025-04-23,Shampoo 400 ml,Personal care,3,4.25,2.60,7.80,S004,Colón
+2025-04-23,White cheese 500 g,Dairy,0,4.60,3.10,3.10,S002,San Miguelito
+2025-04-23,Ground beef kg,Meat,2,7.40,5.30,10.60,S001,Panama City
+2025-04-24,Toothpaste 100 ml,Personal care,6,2.40,1.35,8.10,S001,Panama City
+2025-04-24,Shampoo 400 ml,Personal care,6,4.25,2.60,15.60,S002,San Miguelito
+2025-04-24,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S003,David
+2025-04-25,Ground coffee 400 g,Groceries,4,6.50,4.10,16.40,S002,San Miguelito
+2025-04-25,Bleach 1 gal,Cleaning,2,3.20,1.90,3.80,S002,San Miguelito
+2025-04-25,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S003,David
+2025-04-25,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S002,San Miguelito
+2025-04-26,Toothpaste 100 ml,Personal care,4,2.40,1.35,5.40,S002,San Miguelito
+2025-04-26,Spaghetti 500 g,Groceries,4,1.45,0.85,3.40,S003,David
+2025-04-26,Soda 2 L,Beverages,4,2.25,1.30,5.20,S002,San Miguelito
+2025-04-27,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S003,David
+2025-04-27,Toothpaste 100 ml,Personal care,2,2.40,1.35,4.05,S004,Colón
+2025-04-28,Soda 2 L,Beverages,1,2.25,1.30,1.30,S002,San Miguelito
+2025-04-28,Whole milk 1 L,Dairy,3,1.75,1.15,3.45,S001,Panama City
+2025-04-28,Greek yogurt 1 kg,Dairy,4,5.20,3.40,13.60,S001,Panama City
+2025-04-29,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S003,David
+2025-04-29,Ground beef kg,Meat,6,7.40,5.30,31.80,S002,San Miguelito
+2025-04-29,Chicken breast kg,Meat,1,6.20,4.35,4.35,S004,Colón
+2025-04-30,Laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S002,San Miguelito
+2025-04-30,Chicken breast kg,Meat,3,6.20,4.35,13.05,S004,Colón
+2025-04-30,Orange juice 1 L,Beverages,2,2.90,1.80,3.60,S002,San Miguelito
+2025-05-01,Rice 5 lb,Groceries,4,3.95,2.70,10.80,S002,San Miguelito
+2025-05-01,whole milk 1 l,Dairy,3,1.75,1.15,3.45,S003,David
+2025-05-02,Butter 250 g,Dairy,4,3.30,2.20,8.80,S002,San Miguelito
+2025-05-02,Beef steak kg,Meat,1,12.90,9.10,9.10,S002,San Miguelito
+2025-05-02,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S002,San Miguelito
+2025-05-03,Chicken breast kg,Meat,4,6.20,4.35,17.40,S004,Colón
+2025-05-03,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S001,Panama City
+2025-05-04,Chicken breast kg,Meat,3,"6,20",4.35,13.05,S004,Colón
+2025-05-04,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S001,Panama City
+2025-05-05,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S004,Colón
+2025-05-05,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S003,David
+2025-05-05,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S001,Panama City
+2025-05-05,Whole milk 1 L,Dairy,6,1.75,1.15,6.90,S001,Panama City
+2025-05-06,Laundry detergent 2 kg,Cleaning,1,7.30,4.90,4.90,S003,David
+2025-05-06,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S003,David
+2025-05-06,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S004,Colón
+2025-05-06,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S003,David
+2025-05-07,Toothpaste 100 ml,Personal care,5,2.40,1.35,6.75,S002,San Miguelito
+2025-05-07,  Whole milk 1 L ,Dairy,3,1.75,1.15,3.45,S001,Panama City
+2025-05-07,Bleach 1 gal,Cleaning,2,3.20,1.90,3.80,S001,Panama City
+2025-05-07,Ground coffee 400 g,Groceries,3,6.50,4.10,12.30,S002,San Miguelito
+2025-05-08,Shampoo 400 ml,Personal care,3,4.25,2.60,7.80,S002,San Miguelito
+2025-05-08,Beer six-pack,Beverages,4,7.80,5.40,21.60,S001,Panama City
+2025-05-08,Shampoo 400 ml,Personal care,1,4.25,2.60,2.60,S002,San Miguelito
+2025-05-09,Olive oil 500 ml,Groceries,4,8.90,6.20,24.80,S001,Panama City
+2025-05-09,Soda 2 L,Beverages,1,2.25,1.30,1.30,S001,Panama City
+2025-05-09,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S001,Panama City
+2025-05-10,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S004,Colón
+2025-05-10,Orange juice 1 L,Beverages,1,2.90,1.80,1.80,S001,Panama City
+2025-05-11,Greek yogurt 1 kg,Dairy,2,5.20,3.40,6.80,S001,Panama City
+2025-05-11,Soda 2 L,Beverages,2,2.25,1.30,2.60,S002,San Miguelito
+2025-05-11,Beer six-pack,Beverages,1,7.80,5.40,5.40,S001,Panama City
+2025-05-12,Butter 250 g,Dairy,2,3.30,2.20,4.40,S003,David
+2025-05-12,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S002,San Miguelito
+2025-05-12,Beer six-pack,Beverages,2,7.80,5.40,10.80,S004,Colón
+2025-05-13,Water 1.5 L,Beverages,6,0.95,0.45,2.70,S001,Panama City
+2025-05-13,  Greek yogurt 1 kg ,Dairy,2,5.20,3.40,6.80,S004,Colón
+2025-05-13,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S003,David
+2025-05-13,Toilet paper 12 rolls,Cleaning,1,6.75,4.40,4.40,S004,Colón
+2025-05-14,Whole milk 1 L,Dairy,6,1.75,1.15,6.90,S004,Colón
+2025-05-14,Soda 2 L,Beverages,1,2.25,1.30,1.30,S001,Panama City
+2025-05-14,Toilet paper 12 rolls,Cleaning,1,6.75,4.40,4.40,S004,Colón
+2025-05-15,Bleach 1 gal,Cleaning,4,3.20,1.90,7.60,S003,David
+2025-05-15,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S001,Panama City
+2025-05-15,Deodorant 150 ml,Personal care,5,3.95,2.30,11.50,S003,David
+2025-05-16,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S004,Colón
+2025-05-16,  Water 1.5 L ,Beverages,1,0.95,0.45,0.45,S001,Panama City
+2025-05-16,Bleach 1 gal,Cleaning,3,3.20,1.90,5.70,S004,Colón
+2025-05-16,Greek yogurt 1 kg,Dairy,1,5.20,3.40,3.40,S003,David
+2025-05-17,White cheese 500 g,Dairy,3,4.60,3.10,9.30,S003,David
+2025-05-17,Ground coffee 400 g,Groceries,5,6.50,4.10,20.50,S003,David
+2025-05-17,Sugar 2 kg,Groceries,3,2.85,1.95,5.85,S004,Colón
+2025-05-17,Greek yogurt 1 kg,Groceries,2,5.20,3.40,6.80,S003,David
+2025-05-18,Beer six-pack,Beverages,5,7.80,5.40,27.00,S003,David
+2025-05-18,Beer six-pack,Beverages,5,7.80,5.40,27.00,S002,San Miguelito
+2025-05-19,Whole milk 1 L,Dairy,2,$1.75,1.15,2.30,S004,Colón
+2025-05-19,Rice 5 lb,Groceries,5,3.95,2.70,13.50,S004,Colón
+2025-05-19,Toilet paper 12 rolls,Cleaning,1,6.75,4.40,4.40,S001,Panama City
+2025-05-19,Spaghetti 500 g,Groceries,6,1.45,0.85,5.10,S001,Panama City
+2025-05-20,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S003,David
+2025-05-20,Soda 2 L,Beverages,2,2.25,1.30,2.60,S002,San Miguelito
+2025-05-20,Beef steak kg,Meat,3,12.90,9.10,27.30,S003,David
+2025-05-20,Shampoo 400 ml,Personal care,2,4.25,2.60,5.20,S003,David
+2025-05-21,Whole milk 1 L,Dairy,2,-1.75,1.15,2.30,S002,San Miguelito
+2025-05-21,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S002,San Miguelito
+2025-05-21,Sugar 2 kg,Groceries,3,2.85,1.95,5.85,S002,San Miguelito
+2025-05-22,Beer six-pack,Beverages,1,,5.40,5.40,S004,Colón
+2025-05-22,Chicken breast kg,Meat,4,6.20,4.35,17.40,S003,David
+2025-05-22,Shampoo 400 ml,Personal care,2,4.25,2.60,5.20,S004,Colón
+2025-05-22,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S001,Panama City
+2025-05-23,Soda 2 L,Beverages,2,2.25,1.30,2.60,S001,Panama City
+2025-05-23,Beef steak kg,Meat,1,12.90,9.10,9.10,S004,Colón
+2025-05-23,Spaghetti 500 g,Groceries,5,1.45,0.85,4.25,S004,Colón
+2025-05-23,Chicken breast kg,Meat,1,6.20,4.35,4.35,S001,Panama City
+2025-05-24,Toothpaste 100 ml,Personal care,2,2.40,1.35,2.70,S003,David
+2025-05-24,Shampoo 400 ml,Personal care,5,4.25,2.60,13.00,S003,David
+2025-05-24,White cheese 500 g,Dairy,2,4.60,3.10,6.20,S003,David
+2025-05-25,rice 5 lb,Groceries,5,3.95,2.70,13.50,S001,Panama City
+2025-05-25,Spaghetti 500 g,Groceries,3,"1,45",0.85,2.55,S001,Panama City
+2025-05-25,Chicken breast kg,Meat,3,6.20,4.35,13.05,S001,Panama City
+2025-05-25,Spaghetti 500 g,Groceries,5,1.45,0.85,4.25,S003,David
+2025-05-26,Butter 250 g,Dairy,2,3.30,2.20,4.40,S001,Panama City
+2025-05-26,Whole milk 1 L,Dairy,3,1.75,1.15,5.18,S002,SAN MIGUELITO
+2025-05-26,Soda 2 L,Beverages,1,2.25,1.30,1.30,S003,David
+2025-05-26,Shampoo 400 ml,Personal care,1,4.25,2.60,2.60,S002,San Miguelito
+2025-05-27,Beef steak kg,Meat,1,12.90,9.10,9.10,S002,San Miguelito
+2025-05-27,Butter 250 g,Dairy,5,3.30,2.20,11.00,S001,Panama City
+2025-05-27,Bleach 1 gal,Cleaning,2,3.20,1.90,3.80,S001,Panama City
+2025-05-27,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S001,Panama City
+2025-05-28,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S004,Colón
+2025-05-28,Ground coffee 400 g,Groceries,3,6.50,4.10,12.30,S003,David
+2025-05-28,White cheese 500 g,Dairy,1,4.60,3.10,3.10,S004,Colón
+2025-05-29,chicken breast kg,Meat,2,-6.20,4.35,8.70,S004,Colón
+2025-05-29,Soda 2 L,Beverages,1,2.25,1.30,1.30,S003,David
+2025-05-29,Whole milk 1 L,Dairy,5,1.75,1.15,5.75,S003,David
+2025-05-30,Laundry detergent 2 kg,Cleaning,1,7.30,4.90,4.90,S001,Panama City
+2025-05-30,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S001,Panama City
+2025-05-30,White cheese 500 g,Dairy,1,4.60,3.10,3.10,S004,Colón
+2025-05-31,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S001,Panama City
+2025-05-31,Sugar 2 kg,Groceries,1,2.85,1.95,1.95,S002,San Miguelito
+2025-05-31,Whole milk 1 L,Dairy,5,1.75,1.15,5.75,S001,Panama City
+2025-06-01,Sugar 2 kg,Groceries,5,2.85,1.95,9.75,S002,San Miguelito
+2025-06-01,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S004,Colón
+2025-06-01,Ground coffee 400 g,Groceries,4,6.50,4.10,16.40,S003,David
+2025-06-01,Beer six-pack,Beverages,2,7.80,5.40,10.80,S004,Colón
+2025-06-02,White cheese 500 g,Dairy,0,4.60,3.10,9.30,S003,David
+2025-06-02,Water 1.5 L,Beverages,4,0.95,0.45,1.80,S001,Panama City
+2025-06-02,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S004,Colón
+2025-06-02,White cheese 500 g,Dairy,6,4.60,3.10,18.60,S004,Colón
+2025-06-03,Orange juice 1 L,Beverages,2,2.90,1.80,3.60,S001,Panama City
+2025-06-03,Ground beef kg,Meat,1,7.40,5.30,5.30,S004,Colón
+2025-06-03,Water 1.5 L,Beverages,3,0.95,0.45,1.35,S004,Colón
+2025-06-04,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S003,David
+2025-06-04,Ground beef kg,Meat,0,7.40,5.30,26.50,S001,Panama City
+2025-06-04,Ground coffee 400 g,Groceries,6,6.50,4.10,24.60,S002,San Miguelito
+2025-06-04,Shampoo 400 ml,Personal care,2,4.25,2.60,5.20,S001,Panama City
+2025-06-04,Beer six-pack,Beverages,6,7.80,5.40,32.40,S002,San Miguelito
+2025-06-05,Shampoo 400 ml,Personal care,1,4.25,2.60,2.60,S002,San Miguelito
+2025-06-05,Butter 250 g,Dairy,1,3.30,2.20,2.20,S001,Panama City
+2025-06-06,Orange juice 1 L,Beverages,1,2.90,1.80,1.80,S003,David
+2025-06-07,Spaghetti 500 g,Groceries,4,1.45,0.85,3.40,S003,David
+2025-06-07,Beef steak kg,Meat,2,12.90,9.10,18.20,S003,David
+2025-06-07,Olive oil 500 ml,Groceries,3,8.90,6.20,18.60,S001,Panama City
+2025-06-07,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S004,Colón
+2025-06-08,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S003,David
+2025-06-08,Olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S003,David
+2025-06-08,Olive oil 500 ml,Groceries,2,8.90,6.20,12.40,S001,Panama City
+2025-06-09,Bleach 1 gal,Cleaning,3,3.20,1.90,5.70,S003,David
+2025-06-09,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S003,David
+2025-06-10,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S004,Colón
+2025-06-10,Butter 250 g,Dairy,1,3.30,2.20,2.20,S001,Panama City
+2025-06-10,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S004,Colón
+2025-06-10,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S001,Panama City
+2025-06-10,Ground beef kg,Meat,3,7.40,5.30,15.90,S001,Panama City
+2025-06-10,Laundry detergent 2 kg,Cleaning,6,7.30,4.90,29.40,S002,San Miguelito
+2025-06-11,Bleach 1 gal,Cleaning,6,3.20,1.90,11.40,S002,San Miguelito
+2025-06-11,Shampoo 400 ml,Personal care,2,4.25,2.60,5.20,S004,Colón
+2025-06-11,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S002,San Miguelito
+2025-06-11,Toothpaste 100 ml,Personal care,1,2.40,1.35,1.35,S002,San Miguelito
+2025-06-12,Ground beef kg,Meat,1,7.40,5.30,5.30,S001,Panama City
+2025-06-12,Olive oil 500 ml,Groceries,2,8.90,6.20,12.40,S001,Panama City
+2025-06-12,Beer six-pack,Beverages,3,7.80,5.40,16.20,S002,San Miguelito
+2025-06-12,Chicken breast kg,Meat,1,6.20,4.35,4.35,S001,Panama City
+2025-06-13,Chicken breast kg,Meat,2,6.20,4.35,8.70,S002,San Miguelito
+2025-06-13,Chicken breast kg,Meat,5,6.20,4.35,21.75,S001,Panama City
+2025-06-13,Soda 2 L,Beverages,4,2.25,1.30,5.20,S001,Panama City
+2025-06-13,Bleach 1 gal,Cleaning,1,3.20,1.90,1.90,S001,Panama City
+2025-06-14,Rice 5 lb,Groceries,5,3.95,2.70,13.50,S003,David
+2025-06-14,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S004,Colón
+2025-06-14,Beer six-pack,Beverages,1,7.80,5.40,5.40,S004,Colón
+2025-06-14,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S001,Panama City
+2025-06-15,Ground beef kg,Meat,3,7.40,5.30,15.90,S002,San Miguelito
+2025-06-15,Beef steak kg,Meat,4,12.90,9.10,36.40,S002,San Miguelito
+2025-06-15,Chicken breast kg,Meat,2,6.20,4.35,8.70,S001,Panama City
+2025-06-16,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S001,Panama City
+2025-06-16,Olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S002,San Miguelito
+2025-06-16,Ground beef kg,Meat,1,7.40,5.30,5.30,S003,David
+2025-06-16,Greek yogurt 1 kg,Dairy,3,5.20,3.40,10.20,S001,Panama City
+2025-06-16,Shampoo 400 ml,Personal care,6,4.25,2.60,15.60,S003,David
+2025-06-17,Chicken breast kg,Meat,5,6.20,4.35,21.75,S002,San Miguelito
+2025-06-17,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S001,Panama City
+2025-06-17,Soda 2 L,Beverages,1,2.25,1.30,1.30,S001,Panama City
+2025-06-17,Shampoo 400 ml,Personal care,5,4.25,2.60,13.00,S003,David
+2025-06-18,Sugar 2 kg,Groceries,2,2.85,1.95,3.90,S003,David
+2025-06-18,Orange juice 1 L,Beverages,2,2.90,1.80,3.60,S002,San Miguelito
+2025-06-18,Laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S003,David
+2025-06-18,Beef steak kg,Meat,1,12.90,9.10,9.10,S001,Panama City
+2025-06-19,Chicken breast kg,Meat,0,6.20,4.35,17.40,S001,Panama City
+2025-06-19,Greek yogurt 1 kg,Dairy,3,5.20,3.40,10.20,S001,Panama City
+2025-06-19,Spaghetti 500 g,Groceries,2,1.45,0.85,1.70,S003,David
+2025-06-19,Toothpaste 100 ml,Personal care,3,2.40,1.35,4.05,S001,Panama City
+2025-06-20,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S002,San Miguelito
+2025-06-20,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S002,San Miguelito
+2025-06-21,Toothpaste 100 ml,Personal care,2,2.40,1.35,2.70,S004,Colón
+2025-06-21,Spaghetti 500 g,Groceries,3,1.45,0.85,2.55,S001,Panama City
+2025-06-22,Chicken breast kg,Meat,6,6.20,4.35,26.10,S002,San Miguelito
+2025-06-22,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S002,San Miguelito
+2025-06-22,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S001,Panama City
+2025-06-23,Whole milk 1 L,Dairy,3,1.75,1.15,3.45,S003,David
+2025-06-23,Olive oil 500 ml,Groceries,2,8.90,6.20,12.40,S002,San Miguelito
+2025-06-23,Rice 5 lb,Groceries,5,3.95,2.70,13.50,S003,David
+2025-06-24,Beef steak kg,Meat,4,12.90,9.10,36.40,S002,San Miguelito
+2025-06-24,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S001,Panama City
+2025-06-24,Chicken breast kg,Meat,4,6.20,4.35,17.40,S002,San Miguelito
+2025-06-25,Laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S004,Colón
+2025-06-25,Orange juice 1 L,Beverages,2,2.90,1.80,3.60,S001,Panama City
+2025-06-25,White cheese 500 g,Dairy,2,4.60,3.10,6.20,S004,Colón
+2025-06-25,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S001,Panama City
+2025-06-26,Orange juice 1 L,Beverages,3,2.90,1.80,5.40,S004,Colón
+2025-06-26,Sugar 2 kg,Groceries,3,2.85,1.95,5.85,S001,Panama City
+2025-06-26,Greek yogurt 1 kg,Dairy,3,5.20,3.40,10.20,S002,San Miguelito
+2025-06-27,Spaghetti 500 g,Groceries,3,1.45,0.85,2.55,S004,Colón
+2025-06-27,White cheese 500 g,Dairy,1,4.60,3.10,3.10,S001,Panama City
+2025-06-27,Butter 250 g,Dairy,2,,2.20,4.40,S002,San Miguelito
+2025-06-28,Beer six-pack,Beverages,1,7.80,5.40,5.40,S003,David
+2025-06-28,Ground coffee 400 g,Groceries,6,"6,50",4.10,24.60,S002,San Miguelito
+2025-06-28,Water 1.5 L,Beverages,6,0.95,0.45,2.70,S003,David
+2025-06-29,Olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S003,David
+2025-06-29,Sugar 2 kg,Groceries,1,$2.85,1.95,1.95,S002,San Miguelito
+2025-06-29,Soda 2 L,Beverages,4,2.25,1.30,5.20,S003,David
+,,,,,,,,
+2025-06-30,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S002,San Miguelito
+2025-06-30,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S003,David
+2025-06-30,Olive oil 500 ml,Groceries,2,8.90,6.20,12.40,S001,Panama City
+2025-07-01,Whole milk 1 L,Dairy,3,1.75,1.15,3.45,S002,San Miguelito
+2025-07-01,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S001,Panama City
+2025-07-01,Toilet paper 12 rolls,Cleaning,4,6.75,4.40,17.60,S004,Colón
+2025-07-01,Chicken breast kg,Meat,4,6.20,4.35,17.40,S002,San Miguelito
+2025-07-02,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S002,San Miguelito
+2025-07-02,Greek yogurt 1 kg,Dairy,1,5.20,3.40,3.40,S002,San Miguelito
+2025-07-02,Sugar 2 kg,Groceries,1,2.85,1.95,1.95,S001,Panama City
+2025-07-02,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S002,San Miguelito
+2025-07-03,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S004,Colón
+2025-07-03,Toothpaste 100 ml,Personal care,1,2.40,1.35,1.35,S001,Panama City
+2025-07-03,Beer six-pack,Beverages,3,7.80,5.40,16.20,S001,Panama City
+2025-07-04,Ground beef kg,Meat,6,7.40,5.30,31.80,S001,Panama City
+2025-07-04,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S003,David
+2025-07-04,Olive oil 500 ml,Groceries,2,8.90,6.20,12.40,S001,Panama City
+2025-07-05,Sugar 2 kg,Groceries,2,2.85,1.95,3.90,S002,San Miguelito
+2025-07-05,Butter 250 g,Dairy,1,3.30,2.20,2.20,S001,Panama City
+2025-07-06,Chicken breast kg,Meat,4,6.20,4.35,17.40,S002,San Miguelito
+2025-07-06,Soda 2 L,Beverages,1,2.25,1.30,1.30,S004,Colón
+2025-07-06,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S004,Colón
+2025-07-07,Ground beef kg,Meat,1,7.40,5.30,5.30,S004,Colón
+2025-07-07,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S004,Colón
+2025-07-07,Ground beef kg,Meat,1,7.40,5.30,5.30,S003,David
+2025-07-08,Ground coffee 400 g,Groceries,3,6.50,4.10,12.30,S003,David
+2025-07-08,Chicken breast kg,Meat,2,6.20,4.35,8.70,S004,Colón
+2025-07-08,Bleach 1 gal,Cleaning,4,3.20,1.90,7.60,S001,Panama City
+2025-07-09,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S003,David
+2025-07-10,Butter 250 g,Dairy,5,3.30,2.20,11.00,S004,Colón
+2025-07-10,White cheese 500 g,Dairy,3,4.60,3.10,9.30,S004,Colón
+2025-07-10,Toothpaste 100 ml,Personal care,5,2.40,1.35,6.75,S003,David
+2025-07-11,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S004,Colón
+2025-07-11,Ground coffee 400 g,Groceries,6,6.50,4.10,24.60,S002,San Miguelito
+2025-07-11,Toothpaste 100 ml,Personal care,6,2.40,1.35,8.10,S003,David
+2025-07-11,Toilet paper 12 rolls,Cleaning,1,6.75,4.40,4.40,S001,Panama City
+2025-07-11,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S002,San Miguelito
+2025-07-12,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S001,Panama City
+2025-07-12,Orange juice 1 L,Beverages,3,2.90,1.80,5.40,S002,San Miguelito
+2025-07-12,Soda 2 L,Beverages,3,2.25,1.30,3.90,S004,Colón
+2025-07-13,Toothpaste 100 ml,Personal care,4,2.40,1.35,8.10,S004,Colón
+2025-07-13,Butter 250 g,Dairy,4,3.30,2.20,8.80,S002,San Miguelito
+2025-07-13,Soda 2 L,Beverages,3,2.25,1.30,3.90,S001,Panama City
+2025-07-14,Chicken breast kg,Meat,3,6.20,4.35,13.05,S001,Panama City
+2025-07-14,Sugar 2 kg,Groceries,3,2.85,1.95,5.85,S002,San Miguelito
+2025-07-14,Whole milk 1 L,Dairy,6,1.75,1.15,6.90,S001,Panama City
+2025-07-15,Whole milk 1 L,Dairy,6,1.75,1.15,6.90,S001,Panama City
+2025-07-15,Olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S002,San Miguelito
+2025-07-15,Soda 2 L,Beverages,3,2.25,1.30,3.90,S001,Panama City
+2025-07-15,Bleach 1 gal,Cleaning,4,3.20,1.90,7.60,S002,San Miguelito
+2025-07-16,Ground beef kg,Meat,4,7.40,5.30,21.20,S002,San Miguelito
+2025-07-16,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S001,Panama City
+2025-07-16,Chicken breast kg,Meat,1,6.20,4.35,4.35,S003,David
+2025-07-17,Greek yogurt 1 kg,Dairy,3,5.20,3.40,10.20,S004,Colón
+2025-07-17,Spaghetti 500 g,Groceries,2,1.45,0.85,1.70,S003,David
+2025-07-17,Sugar 2 kg,Groceries,2,2.85,1.95,3.90,S002,San Miguelito
+2025-07-17,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S003,David
+2025-07-18,Greek yogurt 1 kg,Dairy,2,5.20,3.40,6.80,S001,Panama City
+2025-07-18,Sugar 2 kg,Groceries,3,2.85,1.95,5.85,S001,Panama City
+2025-07-18,Laundry detergent 2 kg,Cleaning,1,7.30,4.90,4.90,S004,Colón
+2025-07-19,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S001,Panama City
+2025-07-19,Beef steak kg,Meat,4,12.90,9.10,36.40,S003,David
+2025-07-20,Butter 250 g,Dairy,2,3.30,2.20,6.60,S002,San Miguelito
+2025-07-20,Shampoo 400 ml,Personal care,1,4.25,2.60,2.60,S003,David
+2025-07-20,Whole milk 1 L,Dairy,4,,1.15,4.60,S001,Panama City
+2025-07-21,Orange juice 1 L,Beverages,1,2.90,1.80,1.80,S003,David
+2025-07-21,Laundry detergent 2 kg,Cleaning,3,7.30,4.90,14.70,S002,San Miguelito
+2025-07-21,Whole milk 1 L,Dairy,6,1.75,1.15,6.90,S001,Panama City
+2025-07-22,Toothpaste 100 ml,Personal care,1,2.40,1.35,1.35,S002,SAN MIGUELITO
+2025-07-22,Beef steak kg,Meat,2,"12,90",9.10,18.20,S003,David
+2025-07-22,Soda 2 L,Beverages,2,2.25,1.30,2.60,S004,Colón
+2025-07-22,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S001,Panama City
+2025-07-23,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S001,Panama City
+2025-07-23,Chicken breast kg,Meat,1,6.20,4.35,4.35,S001,Panama City
+2025-07-23,Bleach 1 gal,Cleaning,1,3.20,1.90,1.90,S004,Colón
+2025-07-23,Toothpaste 100 ml,Personal care,1,2.40,1.35,1.35,S002,San Miguelito
+2025-07-24,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S001,Panama City
+2025-07-24,Water 1.5 L,Beverages,4,0.95,0.45,1.80,S003,David
+2025-07-24,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S001,Panama City
+2025-07-24,White cheese 500 g,Dairy,1,4.60,3.10,3.10,S002,San Miguelito
+2025-07-24,Butter 250 g,Dairy,4,3.30,2.20,8.80,S004,Colón
+2025-07-25,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S002,San Miguelito
+2025-07-25,Laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S002,San Miguelito
+2025-07-25,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S001,Panama City
+2025-07-26,Greek yogurt 1 kg,Dairy,3,5.20,3.40,10.20,S004,Colón
+2025-07-26,Orange juice 1 L,Beverages,3,2.90,1.80,5.40,S003,David
+2025-07-26,Soda 2 L,Beverages,1,2.25,1.30,1.30,S002,San Miguelito
+2025-07-26,  Greek yogurt 1 kg ,Dairy,2,5.20,3.40,6.80,S002,San Miguelito
+2025-07-27,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S004,Colón
+2025-07-27,Chicken breast kg,Meat,1,6.20,4.35,4.35,S002,San Miguelito
+2025-07-27,Whole milk 1 L,Dairy,5,1.75,1.15,5.75,S002,San Miguelito
+2025-07-28,Shampoo 400 ml,Personal care,1,4.25,2.60,2.60,S001,Panama City
+2025-07-28,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S001,Panama City
+2025-07-28,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S003,David
+2025-07-29,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S002,San Miguelito
+2025-07-29,White cheese 500 g,Dairy,6,4.60,3.10,18.60,S002,San Miguelito
+2025-07-29,Chicken breast kg,Meat,2,6.20,4.35,8.70,S001,Panama City
+2025-07-29,Rice 5 lb,Groceries,5,3.95,2.70,13.50,S001,Panama City
+2025-07-30,Sugar 2 kg,Groceries,4,2.85,1.95,7.80,S003,David
+2025-07-30,Bleach 1 gal,Cleaning,2,3.20,1.90,3.80,S001,Panama City
+2025-07-31,Toilet paper 12 rolls,Cleaning,1,6.75,4.40,4.40,S004,Colón
+2025-07-31,Beer six-pack,Beverages,1,7.80,5.40,5.40,S004,Colón
+2025-07-31,Chicken breast kg,Meat,2,6.20,4.35,8.70,S001,Panama City
+2025-07-31,Sugar 2 kg,Groceries,2,2.85,1.95,3.90,S003,David
+2025-07-31,Beef steak kg,Meat,4,12.90,9.10,36.40,S002,San Miguelito
+2025-08-01,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S004,Colón
+2025-08-01,Spaghetti 500 g,Groceries,4,1.45,0.85,3.40,S001,Panama City
+2025-08-01,Ground beef kg,Meat,6,7.40,5.30,31.80,S004,Colón
+2025-08-02,Laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S004,Colón
+2025-08-02,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S001,Panama City
+2025-08-02,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S004,Colón
+2025-08-03,Beer six-pack,Beverages,2,7.80,5.40,10.80,S001,Panama City
+2025-08-03,Chicken breast kg,Meat,4,6.20,4.35,17.40,S004,Colón
+2025-08-03,Toothpaste 100 ml,Personal care,4,2.40,1.35,5.40,S004,Colón
+2025-08-04,Sugar 2 kg,Groceries,5,2.85,1.95,9.75,S002,San Miguelito
+2025-08-04,White cheese 500 g,Dairy,5,4.60,3.10,15.50,S003,David
+2025-08-04,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S001,Panama City
+2025-08-05,Deodorant 150 ml,Personal care,1,3.95,2.30,2.30,S004,Colón
+2025-08-05,Beer six-pack,Beverages,2,7.80,5.40,10.80,S004,Colón
+2025-08-05,Olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S003,David
+2025-08-06,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S003,David
+2025-08-06,Shampoo 400 ml,Personal care,3,4.25,2.60,7.80,S003,David
+2025-08-06,Beef steak kg,Meat,1,12.90,9.10,9.10,S004,Colón
+2025-08-06,Orange juice 1 L,Beverages,3,2.90,1.80,5.40,S003,David
+2025-08-07,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S004,Colón
+2025-08-07,Ground beef kg,Meat,3,7.40,5.30,15.90,S004,Colón
+2025-08-07,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S002,San Miguelito
+2025-08-07,Bleach 1 gal,Cleaning,2,3.20,1.90,3.80,S002,San Miguelito
+2025-08-08,Beer six-pack,Beverages,3,,5.40,16.20,S002,San Miguelito
+2025-08-08,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S001,Panama City
+2025-08-08,Shampoo 400 ml,Personal care,1,4.25,2.60,2.60,S002,San Miguelito
+2025-08-08,Bleach 1 gal,Cleaning,2,3.20,1.90,3.80,S003,David
+2025-08-08,Chicken breast kg,Meat,5,6.20,4.35,21.75,S002,San Miguelito
+2025-08-09,Sugar 2 kg,Groceries,4,2.85,1.95,7.80,S001,Panama City
+2025-08-09,Greek yogurt 1 kg,Dairy,1,5.20,3.40,3.40,S002,San Miguelito
+2025-08-09,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S001,Panama City
+2025-08-09,Ground beef kg,Meat,1,7.40,5.30,5.30,S003,David
+2025-08-10,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S001,Panama City
+2025-08-10,Shampoo 400 ml,Personal care,0,4.25,2.60,10.40,S001,Panama City
+2025-08-10,chicken breast kg,Meat,3,6.20,4.35,13.05,S003,David
+2025-08-11,Laundry detergent 2 kg,Cleaning,4,7.30,4.90,19.60,S001,Panama City
+2025-08-11,Ground beef kg,Meat,2,7.40,5.30,10.60,S001,Panama City
+2025-08-11,Butter 250 g,Dairy,1,3.30,2.20,2.20,S001,Panama City
+2025-08-11,White cheese 500 g,Dairy,2,4.60,3.10,6.20,S001,Panama City
+2025-08-12,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S004,Colón
+2025-08-12,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S003,David
+2025-08-12,Water 1.5 L,Beverages,5,0.95,0.45,2.25,S003,David
+2025-08-13,Greek yogurt 1 kg,Dairy,4,5.20,3.40,13.60,S002,San Miguelito
+2025-08-13,Sugar 2 kg,Groceries,3,2.85,1.95,5.85,S002,San Miguelito
+2025-08-14,Soda 2 L,Beverages,1,2.25,1.30,1.30,S002,San Miguelito
+2025-08-14,Spaghetti 500 g,Groceries,5,1.45,0.85,4.25,S002,San Miguelito
+2025-08-15,White cheese 500 g,Dairy,1,4.60,3.10,3.10,S003,David
+2025-08-15,Soda 2 L,Beverages,3,2.25,1.30,3.90,S001,Panama City
+2025-08-15,Orange juice 1 L,Beverages,4,2.90,1.80,7.20,S001,Panama City
+2025-08-16,Orange juice 1 L,Beverages,1,2.90,1.80,1.80,S002,San Miguelito
+2025-08-16,Spaghetti 500 g,Groceries,4,1.45,0.85,3.40,S003,David
+2025-08-16,Soda 2 L,Beverages,2,2.25,1.30,2.60,S003,David
+2025-08-17,Soda 2 L,Beverages,1,2.25,1.30,1.30,S002,San Miguelito
+2025-08-17,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S001,Panama City
+2025-08-17,Olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S002,SAN MIGUELITO
+2025-08-18,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S001,Panama City
+2025-08-18,Chicken breast kg,Meat,3,6.20,4.35,13.05,S001,Panama City
+2025-08-19,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S001,Panama City
+2025-08-19,White cheese 500 g,Dairy,1,"4,60",3.10,3.10,S002,San Miguelito
+2025-08-19,  Orange juice 1 L ,Beverages,6,2.90,1.80,10.80,S001,Panama City
+2025-08-20,Rice 5 lb,Groceries,5,3.95,2.70,13.50,S001,Panama City
+2025-08-20,Beef steak kg,Meat,2,12.90,9.10,18.20,S003,David
+2025-08-20,Whole milk 1 L,Dairy,3,1.75,1.15,3.45,S003,David
+2025-08-21,Ground coffee 400 g,Groceries,5,6.50,4.10,20.50,S002,San Miguelito
+2025-08-21,Rice 5 lb,Groceries,4,3.95,2.70,10.80,S004,Colón
+2025-08-21,Greek yogurt 1 kg,Dairy,1,5.20,3.40,3.40,S002,San Miguelito
+2025-08-21,Sugar 2 kg,Groceries,3,2.85,1.95,5.85,S001,Panama City
+2025-08-22,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S004,Colón
+2025-08-23,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S002,San Miguelito
+2025-08-23,Bleach 1 gal,Cleaning,1,3.20,1.90,1.90,S002,San Miguelito
+2025-08-23,Water 1.5 L,Beverages,6,0.95,0.45,2.70,S004,Colón
+2025-08-24,Chicken breast kg,Meat,2,6.20,4.35,8.70,S001,Panama City
+2025-08-24,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S002,San Miguelito
+2025-08-24,White cheese 500 g,Dairy,5,4.60,3.10,15.50,S003,David
+2025-08-25,Whole milk 1 L,Dairy,5,1.75,1.15,5.75,S001,Panama City
+2025-08-25,Laundry detergent 2 kg,Cleaning,2,,4.90,9.80,S001,Panama City
+2025-08-26,Soda 2 L,Beverages,3,2.25,1.30,3.90,S002,San Miguelito
+2025-08-26,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S002,San Miguelito
+2025-08-26,Toilet paper 12 rolls,Cleaning,4,6.75,4.40,17.60,S001,Panama City
+2025-08-27,Chicken breast kg,Meat,1,6.20,4.35,4.35,S002,San Miguelito
+2025-08-27,Water 1.5 L,Beverages,4,0.95,0.45,1.80,S002,San Miguelito
+2025-08-27,Beer six-pack,Beverages,3,7.80,5.40,16.20,S002,San Miguelito
+2025-08-28,Orange juice 1 L,Beverages,6,2.90,1.80,10.80,S001,Panama City
+2025-08-28,  Beer six-pack ,Beverages,1,7.80,5.40,5.40,S001,Panama City
+2025-08-28,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S001,Panama City
+2025-08-28,Toothpaste 100 ml,Personal care,2,2.40,1.35,2.70,S001,Panama City
+2025-08-29,Chicken breast kg,Meat,5,6.20,4.35,21.75,S003,David
+2025-08-29,Chicken breast kg,Meat,1,6.20,4.35,4.35,S001,Panama City
+2025-08-29,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S003,David
+2025-08-30,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S003,David
+2025-08-30,Soda 2 L,Beverages,6,2.25,1.30,7.80,S003,David
+2025-08-30,Orange juice 1 L,Beverages,1,2.90,1.80,1.80,S001,Panama City
+2025-08-31,Shampoo 400 ml,Personal care,6,4.25,2.60,15.60,S004,Colón
+2025-08-31,Orange juice 1 L,Beverages,3,2.90,1.80,5.40,S002,San Miguelito
+2025-08-31,Soda 2 L,Beverages,2,2.25,1.30,2.60,S003,DAVID
+2025-09-01,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S003,David
+2025-09-01,Whole milk 1 L,Dairy,6,1.75,1.15,6.90,S001,Panama City
+2025-09-02,Sugar 2 kg,Groceries,1,2.85,1.95,1.95,S002,San Miguelito
+2025-09-02,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S001,Panama City
+2025-09-02,Whole milk 1 L,Dairy,3,1.75,1.15,3.45,S004,Colón
+2025-09-02,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S002,San Miguelito
+2025-09-03,Beer six-pack,Beverages,1,7.80,5.40,5.40,S001,Panama City
+2025-09-03,Butter 250 g,Dairy,2,3.30,2.20,4.40,S001,Panama City
+2025-09-03,Spaghetti 500 g,Groceries,3,1.45,0.85,2.55,S004,Colón
+2025-09-03,  Water 1.5 L ,Beverages,5,0.95,0.45,2.25,S003,David
+2025-09-04,Laundry detergent 2 kg,Cleaning,3,7.30,4.90,14.70,S002,San Miguelito
+2025-09-04,Laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S001,Panama City
+2025-09-05,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S001,Panama City
+2025-13-05,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S003,David
+2025-09-05,Toothpaste 100 ml,Personal care,1,2.40,1.35,1.35,S004,Colón
+2025-09-06,  Beer six-pack ,Beverages,6,7.80,5.40,32.40,S003,David
+2025-09-06,Toilet paper 12 rolls,Cleaning,3,6.75,4.40,13.20,S001,Panama City
+2025-09-06,Laundry detergent 2 kg,Cleaning,5,7.30,4.90,24.50,S004,Colón
+2025-09-07,Chicken breast kg,Meat,2,6.20,4.35,8.70,S004,Colón
+2025-09-07,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S002,San Miguelito
+2025-09-07,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S002,San Miguelito
+2025-09-08,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S001,Panama City
+2025-09-08,Greek yogurt 1 kg,Dairy,6,5.20,3.40,20.40,S004,Colón
+2025-09-08,Shampoo 400 ml,Personal care,2,4.25,2.60,5.20,S003,David
+2025-09-09,Ground coffee 400 g,Groceries,3,6.50,4.10,12.30,S004,Colón
+2025-09-09,Butter 250 g,Dairy,3,3.30,2.20,6.60,S003,David
+2025-09-09,Beef steak kg,Meat,1,12.90,9.10,9.10,S004,Colón
+2025-09-10,Butter 250 g,Dairy,2,3.30,2.20,4.40,S001,PANAMA CITY
+2025-09-10,Orange juice 1 L,Beverages,5,2.90,1.80,9.00,S002,San Miguelito
+2025-09-10,Soda 2 L,Beverages,4,2.25,1.30,5.20,S001,Panama City
+2025-09-11,Butter 250 g,Dairy,2,3.30,2.20,4.40,S004,Colón
+2025-09-11,Soda 2 L,Beverages,5,2.25,1.30,6.50,S003,David
+2025-09-11,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S001,Panama City
+2025-09-12,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S001,Panama City
+2025-09-12,Chicken breast kg,Meat,3,6.20,4.35,13.05,S004,Colón
+2025-09-12,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S001,Panama City
+2025-09-12,,Groceries,2,2.85,1.95,3.90,S001,Panama City
+2025-09-13,  Shampoo 400 ml ,Personal care,2,4.25,2.60,5.20,S002,San Miguelito
+2025-09-13,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S003,David
+2025-09-13,Toilet paper 12 rolls,Cleaning,3,6.75,4.40,13.20,S001,Panama City
+2025-09-14,Laundry detergent 2 kg,Cleaning,1,7.30,4.90,4.90,S001,Panama City
+2025-09-14,  Spaghetti 500 g ,Groceries,1,1.45,0.85,0.85,S001,Panama City
+2025-09-14,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S002,San Miguelito
+2025-09-15,Ground coffee 400 g,Groceries,5,6.50,4.10,20.50,S001,Panama City
+2025-09-15,Water 1.5 L,Beverages,6,0.95,0.45,2.70,S004,Colón
+2025-09-15,soda 2 l,Beverages,2,2.25,1.30,2.60,S004,Colón
+2025-09-16,Greek yogurt 1 kg,Dairy,1,5.20,3.40,3.40,S001,Panama City
+2025-09-16,White cheese 500 g,Dairy,6,4.60,3.10,18.60,S001,Panama City
+2025-09-16,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S003,David
+2025-09-17,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S002,San Miguelito
+2025-09-17,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S004,Colón
+2025-09-17,Rice 5 lb,Groceries,4,3.95,2.70,10.80,S001,Panama City
+2025-09-17,Olive oil 500 ml,Groceries,2,8.90,6.20,12.40,S004,San Miguelito
+2025-09-18,Beer six-pack,Dairy,1,7.80,5.40,5.40,S001,Panama City
+2025-09-18,Toothpaste 100 ml,Personal care,5,2.40,1.35,6.75,S001,Panama City
+2025-09-19,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S001,Panama City
+2025-09-19,Spaghetti 500 g,Groceries,5,1.45,0.85,4.25,S003,David
+2025-09-19,Sugar 2 kg,Groceries,5,2.85,1.95,9.75,S002,San Miguelito
+2025-09-20,Olive oil 500 ml,Groceries,3,8.90,6.20,18.60,S001,Panama City
+2025-09-20,Soda 2 L,Beverages,2,2.25,1.30,2.60,S002,San Miguelito
+2025-09-20,Olive oil 500 ml,Groceries,2,8.90,6.20,12.40,S001,Panama City
+2025-09-21,chicken breast kg,Meat,4,6.20,4.35,17.40,S002,San Miguelito
+2025-09-21,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S001,Panama City
+2025-09-21,Bleach 1 gal,Cleaning,3,3.20,1.90,5.70,S001,Panama City
+2025-09-22,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S002,San Miguelito
+2025-09-22,Toilet paper 12 rolls,Cleaning,3,6.75,4.40,13.20,S002,San Miguelito
+2025-09-22,Spaghetti 500 g,Groceries,3,1.45,0.85,2.55,S001,Panama City
+2025-09-23,  Butter 250 g ,Dairy,3,3.30,2.20,6.60,S001,Panama City
+2025-09-23,Soda 2 L,Beverages,4,2.25,1.30,5.20,S003,David
+2025-09-23,Sugar 2 kg,Groceries,4,2.85,1.95,7.80,S001,Panama City
+2025-09-24,White cheese 500 g,Dairy,3,4.60,3.10,9.30,S002,San Miguelito
+2025-09-24,Whole milk 1 L,Dairy,4,1.75,1.15,4.60,S002,SAN MIGUELITO
+2025-09-25,Toothpaste 100 ml,Personal care,3,2.40,1.35,4.05,S001,Panama City
+2025-09-25,Greek yogurt 1 kg,Dairy,6,5.20,3.40,20.40,S001,Panama City
+2025-09-25,Olive oil 500 ml,Groceries,3,8.90,6.20,18.60,S001,Panama City
+2025-09-25,Bleach 1 gal,Cleaning,6,3.20,1.90,11.40,S001,Panama City
+2025-09-26,Beer six-pack,Beverages,2,-7.80,5.40,10.80,S001,Panama City
+2025-09-26,Whole milk 1 L,Dairy,6,1.75,1.15,6.90,S001,Panama City
+2025-09-26,Butter 250 g,Dairy,5,3.30,2.20,11.00,S004,Colón
+2025-09-27,Beer six-pack,Beverages,4,7.80,5.40,21.60,S002,San Miguelito
+2025-09-27,Beer six-pack,Beverages,5,7.80,5.40,27.00,S002,San Miguelito
+2025-09-27,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S003,David
+2025-09-28,Chicken breast kg,Meat,1,6.20,4.35,4.35,S001,Panama City
+2025-09-28,Orange juice 1 L,Beverages,4,2.90,1.80,7.20,S003,David
+2025-09-28,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S002,San Miguelito
+2025-09-29,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S001,Panama City
+2025-09-29,Chicken breast kg,Meat,1,6.20,4.35,4.35,S002,San Miguelito
+2025-09-29,Deodorant 150 ml,Personal care,1,3.95,2.30,2.30,S004,Colón
+2025-09-29,Toothpaste 100 ml,Personal care,6,2.40,1.35,8.10,S003,David
+2025-09-30,Deodorant 150 ml,Personal care,1,3.95,2.30,2.30,S002,San Miguelito
+2025-09-30,Ground beef kg,Meat,3,7.40,5.30,15.90,S003,David
+2025-09-30,Spaghetti 500 g,Groceries,2,1.45,0.85,1.70,S001,Panama City
+2025-10-01,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S003,David
+2025-10-01,Ground coffee 400 g,Groceries,4,6.50,4.10,16.40,S002,San Miguelito
+2025-10-02,Chicken breast kg,Meat,3,6.20,4.35,13.05,S003,David
+2025-10-02,Toilet paper 12 rolls,Cleaning,3,6.75,4.40,19.80,S001,Panama City
+2025-10-03,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S001,Panama City
+2025-10-03,Shampoo 400 ml,Personal care,1,4.25,2.60,2.60,S002,San Miguelito
+2025-10-04,Ground coffee 400 g,Groceries,4,6.50,4.10,16.40,S004,Colón
+2025-10-04,Beer six-pack,Beverages,3,7.80,5.40,16.20,S001,Panama City
+2025-10-04,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S002,San Miguelito
+2025-10-04,Deodorant 150 ml,Personal care,4,3.95,2.30,9.20,S001,Panama City
+2025-10-05,Ground coffee 400 g,Groceries,3,6.50,4.10,12.30,S001,Panama City
+2025-10-05,Beef steak kg,Meat,1,12.90,9.10,9.10,S001,Panama City
+2025-10-06,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S001,Panama City
+2025-10-06,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S002,San Miguelito
+2025-10-06,Ground beef kg,Meat,2,7.40,5.30,10.60,S001,Panama City
+,,,,,,,,
+2025-10-07,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S001,Panama City
+2025-10-07,Chicken breast kg,Meat,3,6.20,4.35,13.05,S001,Panama City
+2025-10-07,Soda 2 L,Beverages,6,2.25,1.30,7.80,S001,Panama City
+2025-10-08,Chicken breast kg,Meat,2,6.20,4.35,8.70,S001,Panama City
+2025-10-08,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S003,David
+2025-10-08,Bleach 1 gal,Cleaning,3,3.20,1.90,5.70,S001,Panama City
+2025-10-08,White cheese 500 g,Dairy,5,4.60,3.10,15.50,S004,Colón
+2025-10-08,Ground coffee 400 g,Groceries,5,6.50,4.10,20.50,S002,San Miguelito
+2025-10-09,  Rice 5 lb ,Groceries,1,3.95,2.70,2.70,S002,San Miguelito
+2025-13-09,Soda 2 L,Beverages,4,2.25,1.30,5.20,S004,Colón
+2025-10-09,Chicken breast kg,Meat,1,6.20,4.35,4.35,S004,Colón
+2025-10-09,Ground beef kg,Meat,1,7.40,5.30,5.30,S002,San Miguelito
+2025-10-10,Sugar 2 kg,Groceries,1,2.85,1.95,1.95,S004,Colón
+2025-10-10,Orange juice 1 L,Beverages,1,2.90,1.80,1.80,S001,Panama City
+2025-10-10,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S003,David
+2025-10-10,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S001,Panama City
+2025-10-11,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S002,San Miguelito
+2025-10-11,Toilet paper 12 rolls,Cleaning,4,6.75,4.40,17.60,S001,Panama City
+2025-10-11,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S004,Colón
+2025-10-11,Ground beef kg,Meat,2,7.40,5.30,10.60,S003,David
+2025-10-12,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S003,David
+2025-10-12,Spaghetti 500 g,Groceries,5,1.45,0.85,4.25,S001,Panama City
+2025-10-12,Rice 5 lb,Groceries,4,3.95,2.70,10.80,S001,Panama City
+2025-10-13,Toilet paper 12 rolls,Cleaning,4,6.75,4.40,17.60,S001,Panama City
+2025-10-13,Shampoo 400 ml,Personal care,2,4.25,2.60,5.20,S001,Panama City
+2025-10-13,Orange juice 1 L,Beverages,1,2.90,1.80,1.80,S002,San Miguelito
+2025-10-14,Toilet paper 12 rolls,Cleaning,1,6.75,4.40,4.40,S001,Panama City
+2025-10-14,Sugar 2 kg,Groceries,5,2.85,1.95,9.75,S001,Panama City
+2025-10-14,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S002,San Miguelito
+2025-10-15,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S004,Colón
+2025-10-15,Shampoo 400 ml,Personal care,1,4.25,2.60,2.60,S002,San Miguelito
+2025-10-15,Sugar 2 kg,Groceries,3,2.85,1.95,5.85,S001,Panama City
+2025-10-16,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S001,Panama City
+2025-10-16,Soda 2 L,Beverages,1,2.25,1.30,1.30,S002,San Miguelito
+2025-10-16,Olive oil 500 ml,Groceries,3,8.90,6.20,18.60,S004,Colón
+2025-10-17,Greek yogurt 1 kg,Dairy,5,5.20,3.40,17.00,S001,Panama City
+2025-10-17,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S003,David
+2025-10-17,Deodorant 150 ml,Personal care,1,3.95,2.30,2.30,S004,Colón
+2025-10-17,Ground beef kg,Meat,1,7.40,5.30,5.30,S002,San Miguelito
+2025-10-17,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S004,Colón
+2025-10-18,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S001,Panama City
+2025-10-18,Whole milk 1 L,Dairy,4,1.75,1.15,4.60,S004,Colón
+2025-10-18,Beef steak kg,Meat,2,12.90,9.10,18.20,S002,San Miguelito
+2025-10-18,Chicken breast kg,Meat,2,6.20,4.35,8.70,S001,Panama City
+2025-10-18,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S002,San Miguelito
+2025-10-19,Orange juice 1 L,Beverages,3,2.90,1.80,5.40,S002,San Miguelito
+2025-10-19,Orange juice 1 L,Beverages,2,2.90,1.80,3.60,S002,San Miguelito
+2025-10-19,Chicken breast kg,Meat,2,6.20,4.35,8.70,S001,Panama City
+2025-10-20,Greek yogurt 1 kg,Dairy,1,5.20,3.40,3.40,S004,Colón
+2025-10-20,Rice 5 lb,Groceries,4,3.95,2.70,10.80,S002,San Miguelito
+2025-10-20,Ground beef kg,Meat,3,7.40,5.30,15.90,S001,Panama City
+2025-10-21,Beer six-pack,Beverages,2,7.80,5.40,10.80,S001,Panama City
+2025-10-21,Deodorant 150 ml,Personal care,5,3.95,2.30,11.50,S001,Panama City
+2025-10-21,Sugar 2 kg,Groceries,4,2.85,1.95,7.80,S004,Colón
+2025-10-21,Soda 2 L,Beverages,3,2.25,1.30,3.90,S002,San Miguelito
+2025-10-22,Chicken breast kg,Meat,5,6.20,4.35,21.75,S002,San Miguelito
+2025-10-22,Laundry detergent 2 kg,Cleaning,3,7.30,4.90,14.70,S001,Panama City
+2025-10-22,Greek yogurt 1 kg,Dairy,2,-5.20,3.40,6.80,S001,Panama City
+2025-10-23,Chicken breast kg,Meat,4,6.20,4.35,17.40,S001,Panama City
+2025-10-23,Shampoo 400 ml,Personal care,1,4.25,2.60,2.60,S003,David
+2025-10-23,Greek yogurt 1 kg,Dairy,3,5.20,3.40,10.20,S004,Colón
+2025-10-23,Water 1.5 L,Beverages,3,0.95,0.45,1.35,S002,San Miguelito
+2025-10-24,Deodorant 150 ml,Personal care,1,3.95,2.30,2.30,S003,David
+2025-10-24,,Groceries,3,6.50,4.10,12.30,S001,Panama City
+2025-10-24,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S004,Colón
+2025-10-24,  Rice 5 lb ,Groceries,2,3.95,2.70,5.40,S002,San Miguelito
+2025-10-25,Deodorant 150 ml,Personal care,2,3.95,2.30,4.60,S001,Panama City
+2025-10-25,Olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S001,Panama City
+2025-10-25,Whole milk 1 L,Dairy,4,1.75,1.15,4.60,S001,Panama City
+2025-10-26,Toothpaste 100 ml,Personal care,3,2.40,1.35,4.05,S003,David
+2025-10-26,Water 1.5 L,Beverages,3,0.95,0.45,1.35,S003,David
+2025-10-26,Soda 2 L,Beverages,6,2.25,1.30,7.80,S002,San Miguelito
+2025-10-26,Beer six-pack,Beverages,5,7.80,5.40,27.00,S002,San Miguelito
+2025-10-27,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S001,Panama City
+2025-10-27,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S004,Colón
+2025-10-27,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S001,Panama City
+2025-10-27,Soda 2 L,Beverages,2,2.25,1.30,2.60,S002,San Miguelito
+2025-10-27,Shampoo 400 ml,Personal care,3,4.25,2.60,7.80,S001,Panama City
+2025-10-28,Soda 2 L,Beverages,4,2.25,1.30,5.20,S003,David
+2025-10-28,Toilet paper 12 rolls,Cleaning,4,6.75,4.40,17.60,S004,Colón
+2025-10-28,Sugar 2 kg,Groceries,6,2.85,1.95,11.70,S001,Panama City
+2025-10-29,Butter 250 g,Dairy,4,3.30,2.20,8.80,S001,Panama City
+2025-10-29,beef steak kg,Meat,4,12.90,9.10,36.40,S002,San Miguelito
+2025-10-30,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S002,San Miguelito
+2025-10-30,Spaghetti 500 g,Groceries,3,1.45,0.85,2.55,S004,Colón
+2025-10-30,Chicken breast kg,Meat,2,6.20,4.35,8.70,S002,San Miguelito
+2025-10-31,Soda 2 L,Beverages,2,2.25,1.30,2.60,S001,Panama City
+2025-10-31,Soda 2 L,Beverages,5,2.25,1.30,6.50,S001,Panama City
+2025-11-01,  Whole milk 1 L ,Dairy,1,$1.75,1.15,1.15,S003,David
+2025-11-01,ground coffee 400 g,Groceries,5,6.50,4.10,20.50,S003,David
+2025-11-01,Spaghetti 500 g,Groceries,2,1.45,0.85,1.70,S001,Panama City
+2025-11-01,Beer six-pack,Beverages,5,7.80,5.40,27.00,S001,PANAMA CITY
+2025-11-02,Water 1.5 L,Beverages,3,0.95,0.45,1.35,S001,Panama City
+2025-11-02,Laundry detergent 2 kg,Cleaning,3,7.30,4.90,14.70,S001,Panama City
+2025-11-02,Chicken breast kg,Meat,4,6.20,4.35,17.40,S001,Panama City
+2025-11-02,Chicken breast kg,Meat,6,6.20,4.35,26.10,S004,Colón
+2025-11-03,Laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S004,Colón
+2025-11-03,Beef steak kg,Meat,2,12.90,9.10,18.20,S004,Colón
+2025-11-03,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S002,San Miguelito
+2025-11-04,  Spaghetti 500 g ,Groceries,3,1.45,0.85,2.55,S003,David
+2025-11-04,Spaghetti 500 g,Groceries,1,"1,45",0.85,0.85,S001,Panama City
+2025-11-04,Chicken breast kg,Meat,3,6.20,4.35,13.05,S001,Panama City
+2025-11-04,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S001,Panama City
+2025-11-04,Chicken breast kg,Meat,1,6.20,4.35,4.35,S002,San Miguelito
+2025-11-05,Ground coffee 400 g,Groceries,0,"6,50",4.10,4.10,S001,Panama City
+2025-11-05,Whole milk 1 L,Dairy,3,1.75,1.15,3.45,S002,San Miguelito
+2025-11-05,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S003,David
+2025-11-06,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S004,Colón
+2025-11-06,Toothpaste 100 ml,Personal care,3,2.40,1.35,4.05,S003,David
+2025-11-06,Deodorant 150 ml,Personal care,2,3.95,2.30,4.60,S003,David
+2025-11-06,Beer six-pack,Beverages,4,7.80,5.40,21.60,S001,Panama City
+2025-11-07,Soda 2 L,Beverages,3,2.25,1.30,3.90,S002,San Miguelito
+2025-11-07,Bleach 1 gal,Cleaning,5,3.20,1.90,9.50,S003,David
+2025-11-07,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S002,San Miguelito
+2025-11-08,Soda 2 L,Beverages,1,2.25,1.30,1.30,S001,Panama City
+2025-11-08,  Whole milk 1 L ,Dairy,3,1.75,1.15,3.45,S002,San Miguelito
+2025-11-08,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S002,San Miguelito
+2025-11-08,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S002,San Miguelito
+2025-11-09,Beef steak kg,Meat,2,12.90,9.10,18.20,S001,Panama City
+2025-11-09,Toilet paper 12 rolls,Cleaning,1,6.75,4.40,4.40,S003,David
+2025-11-09,Ground beef kg,Meat,1,7.40,5.30,5.30,S001,Panama City
+2025-11-10,  Rice 5 lb ,Groceries,2,3.95,2.70,5.40,S001,Panama City
+2025-11-10,Chicken breast kg,Meat,4,6.20,4.35,17.40,S002,San Miguelito
+2025-11-10,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S004,Colón
+2025-11-11,Beef steak kg,Meat,3,12.90,9.10,27.30,S001,Panama City
+2025-11-11,Toilet paper 12 rolls,Cleaning,6,6.75,4.40,26.40,S001,Panama City
+2025-11-11,Spaghetti 500 g,Groceries,2,1.45,0.85,1.70,S004,Colón
+2025-11-12,Soda 2 L,Beverages,1,2.25,1.30,1.30,S004,Colón
+2025-11-12,Beer six-pack,Beverages,2,7.80,5.40,10.80,S003,David
+2025-11-12,Bleach 1 gal,Cleaning,4,3.20,1.90,7.60,S001,Panama City
+2025-11-12,Toilet paper 12 rolls,Cleaning,3,6.75,4.40,13.20,S003,David
+2025-11-12,Sugar 2 kg,Cleaning,2,2.85,1.95,3.90,S004,Colón
+2025-11-13,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S001,Panama City
+2025-11-13,Soda 2 L,Beverages,2,2.25,1.30,2.60,S004,Colón
+2025-11-13,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S001,Panama City
+2025-11-14,Toothpaste 100 ml,Personal care,4,2.40,1.35,5.40,S003,Colón
+2025-11-14,Sugar 2 kg,Groceries,3,2.85,1.95,5.85,S004,Colón
+2025-11-14,Greek yogurt 1 kg,Dairy,4,5.20,3.40,13.60,S003,David
+2025-11-14,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S002,San Miguelito
+2025-11-15,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S003,David
+2025-11-15,White cheese 500 g,Dairy,1,4.60,3.10,3.10,S001,Panama City
+2025-11-15,Greek yogurt 1 kg,Dairy,3,5.20,3.40,10.20,S004,Colón
+2025-11-15,Bleach 1 gal,Cleaning,2,3.20,1.90,3.80,S004,Colón
+2025-11-16,Water 1.5 L,Beverages,4,$0.95,0.45,1.80,S001,Panama City
+2025-11-16,Olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S002,Colón
+2025-11-16,Laundry detergent 2 kg,Cleaning,1,7.30,4.90,4.90,S002,San Miguelito
+2025-11-16,Toilet paper 12 rolls,Cleaning,3,6.75,4.40,13.20,S001,Panama City
+2025-11-16,White cheese 500 g,Dairy,4,4.60,3.10,12.40,S004,Colón
+2025-11-16,White cheese 500 g,Dairy,2,4.60,3.10,6.20,S001,Panama City
+2025-11-17,Spaghetti 500 g,Groceries,2,1.45,0.85,1.70,S003,David
+2025-11-17,Ground coffee 400 g,Groceries,1,$6.50,4.10,4.10,S004,Colón
+2025-11-17,Orange juice 1 L,Beverages,1,2.90,1.80,1.80,S004,Colón
+2025-11-18,Ground coffee 400 g,Groceries,1,"6,50",4.10,4.10,S001,Panama City
+2025-11-18,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S003,David
+2025-11-18,Olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S004,Colón
+2025-11-18,Sugar 2 kg,Groceries,4,2.85,1.95,7.80,S001,Panama City
+2025-11-19,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S002,San Miguelito
+2025-11-19,Rice 5 lb,Groceries,3,3.95,2.70,8.10,S002,San Miguelito
+2025-11-20,Shampoo 400 ml,Personal care,1,4.25,2.60,2.60,S003,David
+2025-11-20,Beer six-pack,Beverages,3,7.80,5.40,16.20,S001,Panama City
+2025-11-20,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S002,SAN MIGUELITO
+2025-11-20,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S001,Panama City
+2025-11-21,Spaghetti 500 g,Groceries,4,1.45,0.85,3.40,S001,Panama City
+2025-11-21,Toilet paper 12 rolls,Cleaning,5,6.75,4.40,22.00,S001,Panama City
+2025-11-21,spaghetti 500 g,Groceries,2,1.45,0.85,1.70,S003,David
+2025-11-21,Soda 2 L,Beverages,6,2.25,1.30,7.80,S001,Panama City
+2025-11-22,Toothpaste 100 ml,Personal care,4,2.40,1.35,5.40,S004,Colón
+2025-11-22,Beer six-pack,Beverages,3,7.80,5.40,16.20,S003,David
+2025-11-22,Sugar 2 kg,Groceries,1,2.85,1.95,1.95,S004,Colón
+2025-11-22,Deodorant 150 ml,Personal care,1,3.95,2.30,2.30,S001,Panama City
+2025-11-23,Chicken breast kg,Meat,1,6.20,4.35,4.35,S001,Panama City
+2025-11-23,Toilet paper 12 rolls,Cleaning,6,6.75,4.40,26.40,S001,Panama City
+2025-11-23,Soda 2 L,Beverages,1,2.25,1.30,1.30,S003,David
+2025-11-23,Water 1.5 L,Beverages,3,0.95,0.45,1.35,S001,Panama City
+2025-11-24,Beer six-pack,Beverages,4,7.80,5.40,21.60,S001,Panama City
+2025-11-24,Ground beef kg,Meat,1,7.40,5.30,5.30,S004,Colón
+2025-11-24,Soda 2 L,Beverages,1,2.25,1.30,1.30,S004,Colón
+2025-11-24,Soda 2 L,Beverages,6,2.25,1.30,7.80,S001,Panama City
+2025-11-24,Toilet paper 12 rolls,Cleaning,2,6.75,4.40,8.80,S002,San Miguelito
+2025-11-25,Toothpaste 100 ml,Personal care,2,2.40,1.35,2.70,S001,Panama City
+2025-13-25,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S004,Colón
+2025-11-25,Butter 250 g,Dairy,3,3.30,2.20,6.60,S002,San Miguelito
+2025-11-25,Ground coffee 400 g,Groceries,0,6.50,4.10,16.40,S004,Colón
+2025-11-25,Chicken breast kg,Meat,1,6.20,4.35,4.35,S001,Panama City
+2025-11-26,Sugar 2 kg,Groceries,4,2.85,1.95,7.80,S002,San Miguelito
+2025-11-26,Ground beef kg,Meat,2,7.40,5.30,10.60,S003,David
+2025-11-26,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S002,San Miguelito
+2025-11-26,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S002,San Miguelito
+2025-11-27,Shampoo 400 ml,Personal care,2,4.25,2.60,5.20,S001,Panama City
+2025-11-27,Laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S004,Colón
+2025-11-27,Soda 2 L,Beverages,1,2.25,1.30,1.30,S004,Colón
+2025-11-27,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S003,David
+2025-11-28,Beef steak kg,Meat,2,12.90,9.10,18.20,S001,Panama City
+2025-11-28,Soda 2 L,Beverages,1,2.25,1.30,1.30,S004,Colón
+2025-11-28,Toothpaste 100 ml,Personal care,4,2.40,1.35,5.40,S001,Panama City
+2025-11-28,  Spaghetti 500 g ,Groceries,6,1.45,0.85,5.10,S001,Panama City
+2025-11-29,Ground beef kg,Meat,2,7.40,5.30,10.60,S001,Panama City
+2025-11-29,Soda 2 L,Beverages,1,2.25,1.30,1.30,S001,Panama City
+2025-11-30,  Beer six-pack ,Beverages,4,7.80,5.40,21.60,S003,David
+2025-11-30,laundry detergent 2 kg,Cleaning,1,7.30,4.90,4.90,S002,San Miguelito
+2025-11-30,Beer six-pack,Beverages,3,7.80,5.40,16.20,S001,Panama City
+2025-11-30,Whole milk 1 L,Dairy,5,1.75,1.15,5.75,S001,Panama City
+2025-11-30,Sugar 2 kg,Groceries,6,2.85,1.95,11.70,S001,Panama City
+2025-12-01,Chicken breast kg,Meat,3,6.20,4.35,13.05,S001,Panama City
+2025-12-01,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S002,San Miguelito
+2025-12-01,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S002,San Miguelito
+2025-12-01,Ground coffee 400 g,Groceries,3,6.50,4.10,12.30,S002,San Miguelito
+2025-12-02,Spaghetti 500 g,Groceries,3,1.45,0.85,2.55,S001,Panama City
+2025-12-02,Chicken breast kg,Meat,2,6.20,4.35,8.70,S001,Panama City
+2025-12-02,Bleach 1 gal,Cleaning,2,3.20,1.90,3.80,S002,San Miguelito
+2025-12-02,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S004,Colón
+2025-12-02,Toilet paper 12 rolls,Cleaning,1,6.75,4.40,4.40,S004,Colón
+2025-12-02,Soda 2 L,Beverages,1,2.25,1.30,1.30,S001,Panama City
+2025-12-02,Toothpaste 100 ml,Personal care,2,2.40,1.35,2.70,S001,Panama City
+2025-12-03,Laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S002,San Miguelito
+2025-12-03,Orange juice 1 L,Beverages,2,2.90,1.80,3.60,S004,Colón
+2025-12-03,Soda 2 L,Beverages,6,2.25,1.30,7.80,S004,Colón
+2025-12-03,Toilet paper 12 rolls,Cleaning,3,6.75,4.40,13.20,S003,David
+2025-12-03,Whole milk 1 L,Dairy,4,1.75,1.15,4.60,S003,David
+2025-12-03,Toothpaste 100 ml,Personal care,4,2.40,1.35,5.40,S003,David
+2025-12-03,Whole milk 1 L,Dairy,5,1.75,1.15,5.75,S002,San Miguelito
+2025-12-04,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S004,Colón
+2025-12-04,White cheese 500 g,Dairy,3,4.60,3.10,9.30,S002,San Miguelito
+2025-12-04,Shampoo 400 ml,Personal care,1,4.25,2.60,2.60,S002,San Miguelito
+2025-12-04,Ground beef kg,Meat,1,7.40,5.30,5.30,S001,Panama City
+2025-12-04,Ground beef kg,Meat,2,7.40,5.30,10.60,S001,Panama City
+2025-12-04,Orange juice 1 L,Beverages,2,2.90,1.80,3.60,S003,David
+2025-12-05,Laundry detergent 2 kg,Cleaning,1,7.30,4.90,4.90,S002,San Miguelito
+2025-12-05,Olive oil 500 ml,Groceries,4,8.90,6.20,24.80,S001,Panama City
+2025-12-05,Ground beef kg,Meat,1,7.40,5.30,5.30,S003,David
+2025-12-05,Greek yogurt 1 kg,Dairy,1,5.20,3.40,3.40,S004,Colón
+2025-12-05,Ground beef kg,Meat,2,7.40,5.30,10.60,S001,Panama City
+2025-12-06,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S004,Colón
+2025-12-06,Sugar 2 kg,Groceries,1,$2.85,1.95,1.95,S001,Panama City
+2025-12-06,Ground coffee 400 g,Groceries,3,6.50,4.10,12.30,S001,Panama City
+2025-12-06,Laundry detergent 2 kg,Cleaning,4,7.30,4.90,19.60,S004,Colón
+2025-12-07,,Meat,3,7.40,5.30,15.90,S002,San Miguelito
+2025-12-08,Olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S004,Colón
+2025-12-08,Ground coffee 400 g,Groceries,2,"6,50",4.10,8.20,S004,Colón
+2025-12-08,Laundry detergent 2 kg,Cleaning,5,7.30,4.90,24.50,S002,San Miguelito
+2025-12-08,Beer six-pack,Beverages,2,7.80,5.40,10.80,S003,David
+2025-12-08,Beer six-pack,Beverages,4,7.80,5.40,21.60,S003,David
+2025-12-09,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S001,Panama City
+2025-12-09,beer six-pack,Beverages,4,7.80,5.40,21.60,S003,David
+2025-12-09,Soda 2 L,Beverages,4,2.25,1.30,5.20,S003,David
+2025-12-09,Shampoo 400 ml,Personal care,2,4.25,2.60,5.20,S001,Panama City
+2025-12-09,Sugar 2 kg,Groceries,2,2.85,1.95,3.90,S001,Panama City
+2025-12-10,Toilet paper 12 rolls,Cleaning,1,6.75,4.40,4.40,S001,Panama City
+2025-12-10,Laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S003,David
+2025-12-10,Whole milk 1 L,Dairy,4,1.75,1.15,4.60,S001,Panama City
+2025-12-10,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S003,David
+2025-12-11,Toilet paper 12 rolls,Cleaning,5,6.75,4.40,22.00,S001,Panama City
+2025-12-11,Beer six-pack,Beverages,5,7.80,5.40,27.00,S003,David
+2025-12-11,Toilet paper 12 rolls,Cleaning,6,6.75,4.40,26.40,S003,David
+2025-12-11,Greek yogurt 1 kg,Dairy,1,5.20,3.40,3.40,S004,Colón
+2025-12-11,Greek yogurt 1 kg,Dairy,1,5.20,3.40,3.40,S001,Panama City
+2025-12-11,Toilet paper 12 rolls,Cleaning,6,6.75,4.40,26.40,S003,David
+2025-12-12,Deodorant 150 ml,Personal care,3,3.95,2.30,6.90,S003,David
+2025-12-12,Orange juice 1 L,Beverages,4,2.90,1.80,7.20,S004,Colón
+2025-12-12,Chicken breast kg,Meat,2,6.20,4.35,8.70,S001,Panama City
+2025-12-12,Ground beef kg,Meat,2,7.40,5.30,10.60,S001,Panama City
+2025-12-12,Sugar 2 kg,Groceries,4,2.85,1.95,7.80,S003,DAVID
+2025-12-13,Beer six-pack,Beverages,2,7.80,5.40,10.80,S003,David
+2025-12-13,Ground beef kg,Meat,2,7.40,5.30,10.60,S003,David
+2025-12-13,Olive oil 500 ml,Groceries,2,8.90,6.20,12.40,S002,San Miguelito
+2025-12-13,Greek yogurt 1 kg,Dairy,3,5.20,3.40,10.20,S004,Colón
+2025-12-13,Soda 2 L,Beverages,3,2.25,1.30,3.90,S001,Panama City
+2025-12-14,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S003,David
+2025-12-14,White cheese 500 g,Dairy,1,4.60,3.10,3.10,S003,David
+2025-12-14,Whole milk 1 L,Dairy,3,1.75,1.15,3.45,S003,David
+2025-12-14,Chicken breast kg,Meat,4,6.20,4.35,17.40,S002,San Miguelito
+2025-12-14,Laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S001,David
+2025-12-14,Spaghetti 500 g,Groceries,5,1.45,0.85,4.25,S002,San Miguelito
+2025-12-14,Sugar 2 kg,Groceries,6,2.85,1.95,11.70,S003,David
+2025-12-15,Bleach 1 gal,Cleaning,2,3.20,1.90,3.80,S002,San Miguelito
+2025-12-15,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S004,Colón
+2025-12-15,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S001,Panama City
+2025-12-15,chicken breast kg,Meat,4,6.20,4.35,17.40,S001,Panama City
+2025-12-15,Rice 5 lb,Groceries,1,3.95,2.70,2.70,S004,Colón
+2025-12-15,Laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S003,David
+2025-12-15,Spaghetti 500 g,Groceries,4,1.45,0.85,3.40,S002,San Miguelito
+2025-12-16,Olive oil 500 ml,Groceries,3,8.90,6.20,18.60,S003,David
+2025-12-16,Chicken breast kg,Meat,5,6.20,4.35,21.75,S002,San Miguelito
+2025-12-16,Laundry detergent 2 kg,Cleaning,2,7.30,4.90,9.80,S003,David
+2025-12-16,Deodorant 150 ml,Personal care,2,3.95,2.30,4.60,S002,San Miguelito
+2025-12-17,Deodorant 150 ml,Personal care,1,3.95,2.30,2.30,S004,Colón
+2025-12-17,Olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S003,David
+2025-12-17,Olive oil 500 ml,Groceries,3,8.90,6.20,18.60,S003,David
+2025-12-17,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S001,Panama City
+2025-12-17,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S001,Panama City
+2025-12-17,Ground coffee 400 g,Groceries,2,6.50,4.10,8.20,S003,David
+2025-12-18,White cheese 500 g,Dairy,2,4.60,3.10,6.20,S002,San Miguelito
+2025-12-18,Water 1.5 L,Beverages,5,0.95,0.45,2.25,S001,Panama City
+2025-12-18,Ground coffee 400 g,Groceries,5,6.50,4.10,20.50,S001,Panama City
+2025-12-18,Deodorant 150 ml,Personal care,3,3.95,2.30,6.90,S003,David
+2025-12-18,Rice 5 lb,Groceries,2,3.95,2.70,5.40,S001,Panama City
+2025-12-18,Orange juice 1 L,Beverages,2,2.90,1.80,3.60,S003,David
+2025-12-18,Soda 2 L,Beverages,3,2.25,1.30,3.90,S004,Colón
+2025-12-19,Orange juice 1 L,Beverages,2,2.90,1.80,3.60,S001,Panama City
+2025-12-19,Olive oil 500 ml,Groceries,1,8.90,6.20,6.20,S001,Panama City
+2025-12-19,Soda 2 L,Beverages,3,2.25,1.30,3.90,S002,San Miguelito
+2025-12-19,Spaghetti 500 g,Groceries,2,1.45,0.85,1.70,S001,Panama City
+2025-12-19,Chicken breast kg,Meat,1,6.20,4.35,4.35,S002,San Miguelito
+2025-12-19,Butter 250 g,Dairy,1,3.30,2.20,2.20,S003,David
+2025-12-20,Rice 5 lb,Groceries,5,3.95,2.70,13.50,S001,Panama City
+2025-12-20,Sugar 2 kg,Groceries,1,2.85,1.95,1.95,S004,Colón
+2025-12-20,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S004,Colón
+2025-12-20,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S003,David
+2025-12-21,Toothpaste 100 ml,Personal care,4,$2.40,1.35,5.40,S002,San Miguelito
+2025-12-21,Shampoo 400 ml,Personal care,5,4.25,2.60,13.00,S001,Panama City
+2025-12-21,Ground beef kg,Meat,2,7.40,5.30,10.60,S002,San Miguelito
+2025-12-22,Toothpaste 100 ml,Personal care,1,2.40,1.35,1.35,S002,San Miguelito
+2025-12-22,Chicken breast kg,Meat,1,6.20,4.35,4.35,S003,David
+2025-12-22,Rice 5 lb,Groceries,5,3.95,2.70,13.50,S001,Panama City
+2025-12-22,White cheese 500 g,Dairy,4,4.60,3.10,12.40,S004,Colón
+2025-12-23,Whole milk 1 L,Dairy,1,1.75,1.15,1.15,S004,Colón
+2025-12-23,Shampoo 400 ml,Personal care,2,4.25,2.60,5.20,S001,Panama City
+2025-12-23,Spaghetti 500 g,Groceries,1,1.45,0.85,0.85,S002,San Miguelito
+2025-12-23,White cheese 500 g,Dairy,2,4.60,3.10,6.20,S001,Panama City
+2025-12-23,Ground coffee 400 g,Groceries,1,6.50,4.10,4.10,S001,Panama City
+2025-12-24,Toothpaste 100 ml,Dairy,1,2.40,1.35,1.35,S004,Colón
+2025-12-24,Orange juice 1 L,Beverages,1,2.90,1.80,1.80,S001,Panama City
+2025-12-24,Water 1.5 L,Beverages,4,0.95,0.45,1.80,S004,Colón
+2025-12-24,Water 1.5 L,Beverages,3,0.95,0.45,1.35,S004,Colón
+2025-12-24,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S001,Panama City
+2025-12-24,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S004,Colón
+2025-12-25,Chicken breast kg,Meat,2,6.20,4.35,8.70,S001,Panama City
+2025-12-25,Rice 5 lb,Groceries,0,3.95,2.70,5.40,S001,Panama City
+2025-12-25,Chicken breast kg,Meat,3,6.20,4.35,13.05,S003,David
+2025-12-25,Soda 2 L,Beverages,1,2.25,1.30,1.30,S003,David
+2025-12-25,Butter 250 g,Dairy,2,3.30,2.20,4.40,S001,Panama City
+2025-12-25,Orange juice 1 L,Beverages,2,2.90,1.80,3.60,S003,David
+2025-12-26,Beer six-pack,Beverages,2,7.80,5.40,10.80,S001,Panama City
+2025-12-26,Sugar 2 kg,Groceries,4,2.85,1.95,7.80,S002,San Miguelito
+2025-12-27,Bleach 1 gal,Cleaning,3,3.20,1.90,5.70,S002,San Miguelito
+2025-12-27,Toothpaste 100 ml,Personal care,5,2.40,1.35,6.75,S002,San Miguelito
+2025-12-27,Olive oil 500 ml,Groceries,3,8.90,6.20,18.60,S001,Panama City
+2025-12-28,Water 1.5 L,Beverages,1,0.95,0.45,0.45,S002,San Miguelito
+2025-12-28,Water 1.5 L,Beverages,2,0.95,0.45,0.90,S002,San Miguelito
+2025-12-28,Toothpaste 100 ml,Personal care,3,2.40,1.35,4.05,S003,David
+2025-12-28,Beer six-pack,Beverages,2,7.80,5.40,10.80,S004,Colón
+2025-12-28,Chicken breast kg,Beverages,1,6.20,4.35,4.35,S003,David
+2025-12-29,White cheese 500 g,Dairy,1,4.60,3.10,3.10,S002,San Miguelito
+2025-12-29,Soda 2 L,Beverages,5,2.25,1.30,6.50,S002,San Miguelito
+2025-12-29,Sugar 2 kg,Groceries,2,2.85,1.95,3.90,S003,David
+2025-12-29,Whole milk 1 L,Dairy,2,1.75,1.15,2.30,S004,Colón
+2025-12-30,Ground beef kg,Meat,3,7.40,5.30,15.90,S002,San Miguelito
+2025-12-30,Soda 2 L,Beverages,1,2.25,1.30,1.30,S002,San Miguelito
+2025-12-30,  Whole milk 1 L ,Dairy,4,1.75,1.15,4.60,S002,San Miguelito
+2025-12-30,Butter 250 g,Dairy,1,3.30,2.20,2.20,S004,Colón
+2025-12-31,Laundry detergent 2 kg,Cleaning,3,7.30,4.90,14.70,S001,Panama City
+2025-12-31,Beer six-pack,Beverages,2,7.80,5.40,10.80,S002,San Miguelito
+2025-12-31,Whole milk 1 L,Dairy,5,1.75,1.15,5.75,S003,David
+2025-12-31,White cheese 500 g,Dairy,3,4.60,3.10,9.30,S001,Panama City
+2025-12-31,Sugar 2 kg,Groceries,2,2.85,1.95,3.90,S003,David
+2025-12-31,Laundry detergent 2 kg,Cleaning,1,7.30,4.90,4.90,S001,Panama City
+2025-12-03,Whole milk 1 L,Dairy,4,1.75,1.15,4.60,S003,David
+2025-09-11,Soda 2 L,Beverages,5,2.25,1.30,6.50,S003,David
+2025-07-11,Toothpaste 100 ml,Personal care,6,2.40,1.35,8.10,S003,David
+2025-11-29,Ground beef kg,Meat,2,7.40,5.30,10.60,S001,Panama City
+2025-02-20,Ground beef kg,Meat,1,7.40,5.30,5.30,S002,San Miguelito
+2025-09-23,  Butter 250 g ,Dairy,3,3.30,2.20,6.60,S001,Panama City
+2025-11-22,Deodorant 150 ml,Personal care,1,3.95,2.30,2.30,S001,Panama City
+2025-10-27,Shampoo 400 ml,Personal care,3,4.25,2.60,7.80,S001,Panama City
+2025-12-05,Ground beef kg,Meat,2,7.40,5.30,10.60,S001,Panama City
+2025-01-26,Beer six-pack,Beverages,2,7.80,5.40,10.80,S002,San Miguelito
+2025-09-02,Sugar 2 kg,Groceries,1,2.85,1.95,1.95,S002,San Miguelito
+2025-11-08,  Whole milk 1 L ,Dairy,3,1.75,1.15,3.45,S002,San Miguelito

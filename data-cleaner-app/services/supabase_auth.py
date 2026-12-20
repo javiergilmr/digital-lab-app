@@ -1,5 +1,5 @@
 # app/services/supabase_auth.py
-# Habla directo con la API de autenticación de Supabase (GoTrue) usando solo la librería estándar.
+# Talks directly to the Supabase authentication API (GoTrue) using only the standard library.
 
 import base64
 import hashlib
@@ -14,34 +14,37 @@ from urllib.request import Request, urlopen
 
 from dotenv import load_dotenv
 
-# El .env vive en la raíz del repositorio (digita-lab-app/.env)
+from services.i18n import tr
+
+# The .env file lives at the repository root (digital-lab-app/.env)
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
 SUPABASE_KEY = os.getenv("SUPABASE_PUBLISHABLE_KEY", "")
 
 if not SUPABASE_URL or not SUPABASE_KEY:
-    raise RuntimeError("Faltan SUPABASE_URL o SUPABASE_PUBLISHABLE_KEY en el archivo .env")
+    raise RuntimeError("SUPABASE_URL or SUPABASE_PUBLISHABLE_KEY is missing from the .env file")
 
 USER_CACHE_SECONDS = 60
 SETTINGS_CACHE_SECONDS = 300
 
+# English texts; they are translated when shown (see services/i18n.py)
 ERROR_MESSAGES = {
-    "invalid_credentials": "Correo o contraseña incorrectos.",
-    "email_not_confirmed": "Confirma tu correo antes de iniciar sesión. Revisa tu bandeja de entrada.",
-    "user_already_exists": "Ya existe una cuenta con ese correo. Inicia sesión.",
-    "email_exists": "Ya existe una cuenta con ese correo. Inicia sesión.",
-    "weak_password": "La contraseña es muy débil. Usa al menos 6 caracteres.",
-    "same_password": "La nueva contraseña debe ser distinta a la anterior.",
-    "email_address_invalid": "Ese correo no es válido.",
-    "validation_failed": "Revisa que el correo y la contraseña sean válidos.",
-    "signup_disabled": "El registro de cuentas está desactivado.",
-    "over_email_send_rate_limit": "Se enviaron demasiados correos. Espera unos minutos e inténtalo de nuevo.",
-    "over_request_rate_limit": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
-    "flow_state_not_found": "El enlace ya se usó o expiró. Solicita uno nuevo.",
-    "flow_state_expired": "El enlace ya se usó o expiró. Solicita uno nuevo.",
-    "bad_code_verifier": "No pudimos completar el inicio de sesión en este navegador.",
-    "network": "No se pudo conectar con Supabase. Revisa tu conexión e inténtalo de nuevo.",
+    "invalid_credentials": "Incorrect email or password.",
+    "email_not_confirmed": "Confirm your email before signing in. Check your inbox.",
+    "user_already_exists": "An account with that email already exists. Sign in.",
+    "email_exists": "An account with that email already exists. Sign in.",
+    "weak_password": "The password is too weak. Use at least 6 characters.",
+    "same_password": "The new password must be different from the previous one.",
+    "email_address_invalid": "That email is not valid.",
+    "validation_failed": "Check that the email and password are valid.",
+    "signup_disabled": "Account sign-up is disabled.",
+    "over_email_send_rate_limit": "Too many emails were sent. Wait a few minutes and try again.",
+    "over_request_rate_limit": "Too many attempts. Wait a few minutes and try again.",
+    "flow_state_not_found": "The link was already used or has expired. Request a new one.",
+    "flow_state_expired": "The link was already used or has expired. Request a new one.",
+    "bad_code_verifier": "We could not complete the sign-in in this browser.",
+    "network": "Could not connect to Supabase. Check your connection and try again.",
 }
 
 
@@ -54,12 +57,12 @@ class AuthError(Exception):
 
     @property
     def message(self):
-        return ERROR_MESSAGES.get(self.code, "No se pudo completar la operación. Inténtalo de nuevo.")
+        return tr(ERROR_MESSAGES.get(self.code, "The operation could not be completed. Try again."))
 
 
 def _call(method, path, body=None, token=None, query=None, api="auth", content_type=None, binary=False):
-    """api="auth" es Supabase Auth, "rest" la API de datos y "storage" los archivos.
-    body puede ser un dict (se envía como JSON) o bytes con su content_type; binary=True devuelve bytes."""
+    """api="auth" is Supabase Auth, "rest" the data API and "storage" the files.
+    body can be a dict (sent as JSON) or bytes with its content_type; binary=True returns bytes."""
     url = f"{SUPABASE_URL}/{api}/v1{path}"
     if query:
         url += "?" + urlencode(query)
@@ -94,12 +97,12 @@ def _call(method, path, body=None, token=None, query=None, api="auth", content_t
 
 
 def rest_call(method, path, body=None, token=None, query=None):
-    """Llama a la API de datos como el usuario del token: las políticas RLS se aplican a su nombre."""
+    """Calls the data API as the token's user: RLS policies apply on their behalf."""
     return _call(method, path, body, token, query, api="rest")
 
 
 def storage_upload(bucket, path, data, content_type, token):
-    """Sube un archivo a Supabase Storage como el usuario del token (aplican las políticas del bucket)."""
+    """Uploads a file to Supabase Storage as the token's user (the bucket policies apply)."""
     _call("POST", f"/object/{bucket}/{path}", data, token, api="storage", content_type=content_type)
 
 
@@ -108,7 +111,7 @@ def storage_download(bucket, path, token) -> bytes:
 
 
 def storage_list(bucket, prefix, token):
-    """Archivos dentro de una carpeta del bucket (solo los que las políticas dejan ver)."""
+    """Files inside a bucket folder (only those the policies allow to see)."""
     return _call("POST", f"/object/list/{bucket}", {"prefix": prefix, "limit": 1000, "offset": 0}, token, api="storage")
 
 
@@ -117,7 +120,7 @@ def storage_remove(bucket, paths, token):
 
 
 # =========================
-# PKCE: Google y los enlaces por correo vuelven con ?code=, que se canjea con este verificador
+# PKCE: Google and email links come back with ?code=, which is exchanged using this verifier
 # =========================
 
 def new_pkce_pair():
@@ -131,7 +134,7 @@ def _pkce(challenge):
 
 
 # =========================
-# OPERACIONES
+# OPERATIONS
 # =========================
 
 def sign_in(email, password):
@@ -165,7 +168,7 @@ def sign_out(access_token):
     try:
         _call("POST", "/logout", token=access_token, query={"scope": "local"})
     except AuthError:
-        pass  # La sesión ya no era válida: igual se borran las cookies
+        pass  # The session was no longer valid: the cookies are cleared anyway
 
 
 def google_authorize_url(redirect_to, challenge):
@@ -174,7 +177,7 @@ def google_authorize_url(redirect_to, challenge):
 
 
 # =========================
-# VALIDAR SESIÓN (con caché corta para no llamar a Supabase en cada petición)
+# SESSION VALIDATION (short cache so Supabase is not called on every request)
 # =========================
 
 _user_cache = {}
@@ -189,7 +192,7 @@ def forget_token(access_token):
 
 
 def get_user(access_token):
-    """Devuelve el usuario dueño del token, o None si el token no es válido."""
+    """Returns the user who owns the token, or None if the token is not valid."""
     key = _token_key(access_token)
     cached = _user_cache.get(key)
     if cached and cached[1] > time.time():
@@ -201,7 +204,7 @@ def get_user(access_token):
         _user_cache.pop(key, None)
         return None
 
-    # Se descartan entradas vencidas para que la caché no crezca sin límite
+    # Expired entries are discarded so the cache does not grow without limit
     now = time.time()
     for k in [k for k, (_, until) in _user_cache.items() if until <= now]:
         del _user_cache[k]

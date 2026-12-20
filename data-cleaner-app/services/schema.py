@@ -1,13 +1,14 @@
-# Columnas canónicas del sistema
+# Canonical columns of the system.
+# The aliases include Spanish and English names: columns are detected in both languages.
 SALES_SCHEMA = {
-    # Sin estas columnas no hay análisis posible
+    # Without these columns no analysis is possible
     "required": {
         "date": ["date", "fecha", "day", "createdat", "fecha_venta", "transaction_date"],
         "product": ["product", "producto", "item", "sku", "descripcion", "product_name", "nombre_producto"],
         "quantity": ["quantity", "qty", "cantidad", "units"],
         "price": ["price", "precio", "unit_price", "precio_unitario", "amount", "monto"]
     },
-    # Si vienen, enriquecen la limpieza y el análisis; si no, todo sigue funcionando
+    # If present, they enrich the cleaning and the analysis; if not, everything still works
     "optional": {
         "category": ["category", "categoria", "rubro", "linea", "familia"],
         "store_id": ["store_id", "id_tienda", "tienda_id", "sucursal_id", "codigo_tienda", "tienda", "sucursal", "store"],
@@ -30,18 +31,19 @@ SALES_SCHEMA = {
         "total_cost": "float",
         "profit": "float"
     },
+    # English display names; translated with tr() where they are shown
     "labels": {
-        "date": "Fecha",
-        "product": "Producto",
-        "quantity": "Cantidad",
-        "price": "Precio unitario",
-        "category": "Categoría",
-        "store_id": "Tienda",
-        "store_city": "Ciudad",
-        "net_sales": "Venta neta",
-        "unit_cost": "Costo unitario",
-        "total_cost": "Costo total",
-        "profit": "Utilidad"
+        "date": "Date",
+        "product": "Product",
+        "quantity": "Quantity",
+        "price": "Unit price",
+        "category": "Category",
+        "store_id": "Store",
+        "store_city": "City",
+        "net_sales": "Net sales",
+        "unit_cost": "Unit cost",
+        "total_cost": "Total cost",
+        "profit": "Profit"
     }
 }
 

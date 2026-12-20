@@ -1,7 +1,10 @@
-# app/services/analyzer.py
+# Sales analysis: executive summary, rankings, trend, breakdowns and insights.
+# The texts it generates are in English and translated with tr() for the current language.
 
 import numpy as np
 import pandas as pd
+
+from services.i18n import tr
 
 def to_decimal(value):
     return round(float(value), 2)
@@ -9,24 +12,29 @@ def to_decimal(value):
 def share_pct(part, total):
     return to_decimal(part / total * 100) if total else 0.0
 
-MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
-          "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
 
 def format_money(value):
     return f"-${abs(value):,.2f}" if value < 0 else f"${value:,.2f}"
 
 def plural(count, singular, plural_form):
-    return f"{count:,} {singular if count == 1 else plural_form}"
+    """"3 products" / "1 product": the words are English texts translated with tr()."""
+    return f"{count:,} {tr(singular if count == 1 else plural_form)}"
+
+def month_name(month):
+    return tr(MONTHS[month - 1])
 
 def date_text(date, with_year=True):
-    text = f"{date.day} de {MONTHS[date.month - 1]}"
-    return f"{text} de {date.year}" if with_year else text
+    if with_year:
+        return tr("{month} {day}, {year}", month=month_name(date.month), day=date.day, year=date.year)
+    return tr("{month} {day}", month=month_name(date.month), day=date.day)
 
 def month_text(period):
-    return f"{MONTHS[period.month - 1]} de {period.year}"
+    return tr("{month} {year}", month=month_name(period.month), year=period.year)
 
 def revenue_of(df):
-    # La venta neta ya descuenta promociones; sin ella se usa cantidad × precio
+    # Net sales already discount promotions; without it, quantity × price is used
     gross = df["quantity"] * df["price"]
     if "net_sales" in df.columns:
         return df["net_sales"].fillna(gross)
@@ -42,7 +50,7 @@ def profit_of(df):
     return None
 
 def breakdown(df, key, has_profit, label=None):
-    """Ventas (y utilidad) por categoría, tienda o ciudad, de mayor a menor."""
+    """Sales (and profit) by category, store or city, from highest to lowest."""
     columns = {"revenue": ("total", "sum")}
     if has_profit:
         columns["profit"] = ("profit", "sum")
@@ -66,7 +74,7 @@ def analyze_sales_data(df: pd.DataFrame):
 
     df = df.copy()
 
-    # 🔥 Ingreso por fila (venta neta si existe) y utilidad si hay datos de costo
+    # Revenue per row (net sales if present) and profit if there is cost data
     df["total"] = revenue_of(df)
     profit = profit_of(df)
     has_profit = profit is not None
@@ -74,7 +82,7 @@ def analyze_sales_data(df: pd.DataFrame):
         df["profit"] = profit
 
     # =========================
-    # 1️⃣ RESUMEN EJECUTIVO
+    # 1. EXECUTIVE SUMMARY
     # =========================
 
     total_sold = df["total"].sum()
@@ -120,7 +128,7 @@ def analyze_sales_data(df: pd.DataFrame):
     }
 
     # =========================
-    # 2️⃣ RANKINGS
+    # 2. RANKINGS
     # =========================
 
     top5_revenue = product_revenue.head(5)
@@ -150,19 +158,19 @@ def analyze_sales_data(df: pd.DataFrame):
         rankings["top5_products_profit"] = {k: to_decimal(v) for k, v in top5_profit.items()}
 
     # =========================
-    # 3️⃣ TENDENCIA
+    # 3. TREND
     # =========================
 
     monthly_df = monthly_sales.reset_index()
     monthly_df["year_month"] = monthly_df["year_month"].astype(str)
     monthly_df["total"] = monthly_df["total"].astype(float)
-    # Un mes en $0 seguido de ventas daría infinito, que no se puede enviar como JSON
+    # A $0 month followed by sales would give infinity, which cannot be sent as JSON
     monthly_df["pct_change"] = (monthly_df["total"].pct_change() * 100).replace([np.inf, -np.inf], np.nan)
 
     trend = monthly_df.fillna(0).round(2).to_dict(orient="records")
 
     # =========================
-    # 4️⃣ DESGLOSES (solo si el archivo trae esas columnas)
+    # 4. BREAKDOWNS (only if the file has those columns)
     # =========================
 
     by_category = breakdown(df, "category", has_profit) if "category" in df.columns else []
@@ -176,18 +184,18 @@ def analyze_sales_data(df: pd.DataFrame):
             label=lambda s: f"{s} · {cities[s]}" if s in cities and pd.notna(cities[s]) else str(s)
         )
     if "store_city" in df.columns:
-        # Con una tienda por ciudad, el desglose por ciudad repetiría el de tiendas
+        # With one store per city, the city breakdown would repeat the store one
         if "store_id" not in df.columns or df["store_city"].nunique() < df["store_id"].nunique():
             by_city = breakdown(df, "store_city", has_profit)
 
     # =========================
-    # 5️⃣ DESCRIPCIÓN DEL INFORME
+    # 5. REPORT DESCRIPTION
     # =========================
 
     overview = build_overview(df, executive_summary, best_month, monthly_sales, has_profit)
 
     # =========================
-    # 6️⃣ INSIGHTS
+    # 6. INSIGHTS
     # =========================
 
     insights = generate_insights(product_revenue, monthly_sales, total_sold, by_category, by_store, has_profit)
@@ -205,42 +213,44 @@ def analyze_sales_data(df: pd.DataFrame):
     }
 
 def build_overview(df, summary, best_month, monthly_sales, has_profit):
-    """Párrafo que presenta el informe (alcance, periodo y resultado) y nota de cómo se calculó."""
+    """Paragraph that introduces the report (scope, period and result) and a note on how it was calculated."""
     start, end = df["date"].min(), df["date"].max()
     if start.date() == end.date():
-        period = f"el {date_text(start)}"
+        period = tr("on {date}", date=date_text(start))
     else:
-        period = f"entre el {date_text(start, start.year != end.year)} y el {date_text(end)}"
+        period = tr("between {start} and {end}", start=date_text(start, start.year != end.year), end=date_text(end))
 
-    scope = [plural(df["product"].nunique(), "producto", "productos")]
+    scope = [plural(df["product"].nunique(), "product", "products")]
     if "category" in df.columns:
-        scope.append(plural(df["category"].nunique(), "categoría", "categorías"))
+        scope.append(plural(df["category"].nunique(), "category", "categories"))
     if "store_id" in df.columns:
-        scope.append(plural(df["store_id"].nunique(), "tienda", "tiendas"))
-    scope_text = ", ".join(scope[:-1]) + f" y {scope[-1]}" if len(scope) > 1 else scope[0]
+        scope.append(plural(df["store_id"].nunique(), "store", "stores"))
+    scope_text = tr("{items} and {last}", items=", ".join(scope[:-1]), last=scope[-1]) if len(scope) > 1 else scope[0]
 
     months = len(monthly_sales)
-    text = (
-        f"Este informe resume {plural(summary['total_transactions'], 'transacción registrada', 'transacciones registradas')} "
-        f"{period} ({plural(months, 'mes', 'meses')}), con {scope_text}. "
-        f"En el periodo se vendieron {format_money(summary['total_sold'])}"
+    text = tr(
+        "This report summarizes {transactions} {period} ({months}), covering {scope}. "
+        "Over the period, {sold} was sold",
+        transactions=plural(summary["total_transactions"], "recorded transaction", "recorded transactions"),
+        period=period,
+        months=plural(months, "month", "months"),
+        scope=scope_text,
+        sold=format_money(summary["total_sold"]),
     )
     if has_profit:
-        text += (
-            f", con una utilidad de {format_money(summary['total_profit'])} "
-            f"y un margen de {summary['margin_pct']:.2f}%"
-        )
-    text += f". El producto con más ingresos fue {summary['top_product']['name']}"
-    text += f" y el mejor mes, {month_text(best_month)}." if months > 1 else "."
+        text += tr(", with a profit of {profit} and a margin of {margin}%",
+                   profit=format_money(summary["total_profit"]), margin=f"{summary['margin_pct']:.2f}")
+    text += tr(". The product with the highest revenue was {product}", product=summary["top_product"]["name"])
+    text += tr(" and the best month, {month}.", month=month_text(best_month)) if months > 1 else "."
 
     notes = []
     if "net_sales" in df.columns:
-        notes.append("Las ventas corresponden a la venta neta, después de descuentos.")
+        notes.append(tr("Sales are net sales, after discounts."))
     else:
-        notes.append("Las ventas se calculan como cantidad × precio unitario.")
+        notes.append(tr("Sales are calculated as quantity × unit price."))
     if has_profit:
-        notes.append("La utilidad es la venta menos el costo, y el margen es la utilidad sobre las ventas.")
-    notes.append("Los datos se limpiaron antes del análisis; el detalle está al final del informe.")
+        notes.append(tr("Profit is sales minus cost, and margin is profit over sales."))
+    notes.append(tr("The data was cleaned before the analysis; the detail is at the end of the report."))
 
     return {"text": text, "note": " ".join(notes)}
 
@@ -248,25 +258,19 @@ def generate_insights(product_revenue, monthly_sales, total_sold, by_category, b
 
     insights = []
 
-    # # Concentración Top 2
-    # top2_share = product_revenue.head(2).sum() / total_sold
-
-    # if top2_share > 0.4:
-    #     insights.append(
-    #         f"El {round(top2_share*100,1)}% de tus ingresos provienen de solo 2 productos."
-    #     )
-
+    # Concentration: share of revenue from the top 2 products
     top2 = product_revenue.head(2)
     top2_share = top2.sum() / total_sold if total_sold else 0
 
     if len(top2) == 2 and top2_share > 0.4:
-        productos = ", ".join(top2.index.tolist())
+        names = ", ".join(top2.index.tolist())
 
         insights.append(
-            f"El {top2_share*100:.2f}% de tus ingresos provienen de solo 2 productos: {productos}."
+            tr("{pct}% of your revenue comes from just 2 products: {products}.",
+               pct=f"{top2_share * 100:.2f}", products=names)
         )
 
-    # Crecimiento entre primer y último mes
+    # Growth between the first and last month
     if len(monthly_sales) >= 2:
         first = monthly_sales.iloc[0]
         last = monthly_sales.iloc[-1]
@@ -275,33 +279,36 @@ def generate_insights(product_revenue, monthly_sales, total_sold, by_category, b
 
         if growth > 0:
             insights.append(
-                f"Tus ventas crecieron {growth*100:.2f}% entre el primer y último mes."
+                tr("Your sales grew {pct}% between the first and last month.", pct=f"{growth * 100:.2f}")
             )
         elif growth < 0:
             insights.append(
-                f"Tus ventas cayeron {abs(growth)*100:.2f}% en el periodo analizado."
+                tr("Your sales fell {pct}% over the analyzed period.", pct=f"{abs(growth) * 100:.2f}")
             )
 
-    # Categorías: la que más utilidad deja y la de menor margen
+    # Categories: the one that leaves the most profit and the one with the lowest margin
     if has_profit and len(by_category) >= 2:
         best = max(by_category, key=lambda c: c["profit"])
         total_profit = sum(c["profit"] for c in by_category)
         if total_profit > 0:
             insights.append(
-                f"«{best['name']}» es la categoría que más utilidad deja: {best['profit'] / total_profit * 100:.2f}% del total."
+                tr("“{name}” is the category that leaves the most profit: {pct}% of the total.",
+                   name=best["name"], pct=f"{best['profit'] / total_profit * 100:.2f}")
             )
 
         lowest = min(by_category, key=lambda c: c["margin_pct"])
         if lowest["name"] != best["name"]:
             insights.append(
-                f"«{lowest['name']}» tiene el margen más bajo ({lowest['margin_pct']:.2f}%): revisa precios o costos."
+                tr("“{name}” has the lowest margin ({pct}%): review prices or costs.",
+                   name=lowest["name"], pct=f"{lowest['margin_pct']:.2f}")
             )
 
-    # Tiendas: la que más vende
+    # Stores: the one that sells the most
     if len(by_store) >= 2:
         top_store = by_store[0]
         insights.append(
-            f"La tienda con más ventas es {top_store['name']}, con el {top_store['share_pct']:.2f}% del total."
+            tr("The store with the most sales is {name}, with {pct}% of the total.",
+               name=top_store["name"], pct=f"{top_store['share_pct']:.2f}")
         )
 
     return insights

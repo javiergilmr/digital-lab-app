@@ -1,12 +1,13 @@
-# Límite de uso de la demo: 10 archivos por mes, se reinicia el día 1 (ver supabase/monthly_usage.sql)
-# Con cuenta, el contador vive en Supabase; sin cuenta, en memoria por invitado.
-# Los datos de ejemplo no cuentan.
+# Usage limit of the demo: 10 files per month, reset on day 1 (see supabase/monthly_usage.sql)
+# With an account the counter lives in Supabase; without one, in memory per guest.
+# The sample data does not count.
 
 import logging
 import threading
 from datetime import datetime, timezone
 
-from services.analyzer import MONTHS
+from services.analyzer import month_name
+from services.i18n import tr
 from services.supabase_auth import AuthError, rest_call
 
 log = logging.getLogger(__name__)
@@ -21,29 +22,30 @@ class QuotaExceeded(Exception):
 
 
 def current_month():
-    """Primer día del mes en UTC (el mismo que usa Supabase en monthly_usage.sql)."""
+    """First day of the month in UTC (the same one Supabase uses in monthly_usage.sql)."""
     return datetime.now(timezone.utc).date().replace(day=1)
 
 
 def reset_text():
     month = current_month()
     reset = month.replace(year=month.year + 1, month=1) if month.month == 12 else month.replace(month=month.month + 1)
-    return f"1 de {MONTHS[reset.month - 1]}"
+    return tr("{month} 1", month=month_name(reset.month))
 
 
 def limit_message():
-    return (
-        f"Llegaste al límite de {MONTHLY_FILES} archivos de este mes. "
-        f"Se reinicia el {reset_text()}. Mientras tanto puedes probar con los datos de ejemplo."
+    return tr(
+        "You reached the limit of {limit} files this month. It resets on {reset}. "
+        "In the meantime you can try the sample data.",
+        limit=MONTHLY_FILES, reset=reset_text(),
     )
 
 
 # =========================
-# CON CUENTA (Supabase)
+# WITH AN ACCOUNT (Supabase)
 # =========================
 
 def _account_used(access_token, user_id):
-    """Archivos de este mes, o None si no se pudo leer (monthly_usage.sql sin ejecutar o sin conexión)."""
+    """Files this month, or None if it could not be read (monthly_usage.sql not run, or no connection)."""
     try:
         rows = rest_call("GET", "/monthly_usage", token=access_token, query={
             "select": "files_uploaded",
@@ -51,26 +53,26 @@ def _account_used(access_token, user_id):
             "month": f"eq.{current_month().isoformat()}",
         })
     except AuthError as e:
-        log.warning(f"No se pudo leer el uso mensual: {e}")
+        log.warning(f"Could not read the monthly usage: {e}")
         return None
     return rows[0]["files_uploaded"] if rows else 0
 
 
 def _account_claim(access_token):
-    """Suma un archivo si queda cupo (en una sola operación, sin carreras). None si Supabase falla."""
+    """Adds a file if there is room left (in a single operation, no race conditions). None if Supabase fails."""
     try:
         return bool(rest_call("POST", "/rpc/claim_monthly_file", {"max_files": MONTHLY_FILES}, token=access_token))
     except AuthError as e:
-        log.warning(f"No se pudo sumar el archivo al uso mensual: {e}")
+        log.warning(f"Could not add the file to the monthly usage: {e}")
         return None
 
 
 # =========================
-# INVITADOS (memoria)
+# GUESTS (memory)
 # =========================
-# Se pierde al reiniciar el servidor: es un freno razonable para una demo, no una barrera.
+# It is lost when the server restarts: a reasonable brake for a demo, not a barrier.
 
-_guest_usage = {}  # guest_id -> (mes, archivos)
+_guest_usage = {}  # guest_id -> (month, files)
 _guest_lock = threading.Lock()
 
 
@@ -84,7 +86,7 @@ def _guest_claim(guest_id):
         used = _guest_used(guest_id)
         if used >= MONTHLY_FILES:
             return False
-        # Al cambiar de mes se descartan los contadores viejos
+        # When the month changes, the old counters are discarded
         month = current_month()
         for key in [k for k, (m, _) in _guest_usage.items() if m != month]:
             del _guest_usage[key]
@@ -97,7 +99,7 @@ def _guest_claim(guest_id):
 # =========================
 
 def get_usage(user, access_token, guest_id):
-    """Uso de este mes para mostrar en pantalla; used = None si no se pudo leer."""
+    """Usage this month to show on screen; used = None if it could not be read."""
     if user:
         used = _account_used(access_token, user["id"])
     else:
@@ -113,7 +115,7 @@ def get_usage(user, access_token, guest_id):
 
 
 def claim_file(user, access_token, guest_id):
-    """Cuenta un archivo del mes o lanza QuotaExceeded. Si Supabase falla, deja pasar: nunca frena por un error nuestro."""
+    """Counts a file for the month or raises QuotaExceeded. If Supabase fails, it lets it through: it never blocks because of our own error."""
     claimed = _account_claim(access_token) if user else _guest_claim(guest_id)
     if claimed is False:
         raise QuotaExceeded(limit_message())
