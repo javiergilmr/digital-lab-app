@@ -1,5 +1,5 @@
-// Tema día / noche. Se carga en <head> (sin defer) para aplicar el tema antes de pintar la página
-// y que no haya un destello claro al entrar de noche.
+// Day / night theme. It is loaded in <head> (without defer) to apply the theme before the page is painted,
+// so there is no bright flash when entering at night.
 (function () {
   var KEY = "theme";
   var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
@@ -14,16 +14,17 @@
 
   function apply(theme) {
     document.documentElement.dataset.theme = theme;
-    var label = theme === "dark" ? "Cambiar a modo día" : "Cambiar a modo noche";
+    // The button carries its own (already translated) labels
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      var label = theme === "dark" ? btn.dataset.labelDark : btn.dataset.labelLight;
       btn.setAttribute("aria-label", label);
       btn.title = label;
     });
-    // Para quien dibuja con colores del tema (ej. el gráfico del informe)
+    // For whoever draws with theme colors (e.g. the report chart)
     document.dispatchEvent(new CustomEvent("themechange", { detail: { theme: theme } }));
   }
 
-  // Sin elección guardada, sigue al sistema (también si cambia mientras la página está abierta)
+  // With no saved choice, it follows the system (also if it changes while the page is open)
   apply(saved() || (media && media.matches ? "dark" : "light"));
   if (media && media.addEventListener) {
     media.addEventListener("change", function (e) {

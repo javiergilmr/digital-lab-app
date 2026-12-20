@@ -1,7 +1,7 @@
--- Stats del panel de usuario ("Mi panel").
--- Pégalo una vez en Supabase → SQL Editor → New query → Run. Se puede volver a ejecutar sin problema.
+-- Stats of the user dashboard ("My dashboard").
+-- Paste it once in Supabase → SQL Editor → New query → Run. It is safe to run again.
 
--- Una fila por usuario con sus contadores
+-- One row per user with their counters
 create table if not exists public.user_stats (
   user_id        uuid primary key references auth.users (id) on delete cascade,
   files_uploaded integer not null default 0,
@@ -12,17 +12,18 @@ create table if not exists public.user_stats (
   updated_at     timestamptz not null default now()
 );
 
--- Cada usuario solo puede leer su propia fila
+-- Each user can only read their own row
 alter table public.user_stats enable row level security;
 
 drop policy if exists "Cada usuario ve sus stats" on public.user_stats;
-create policy "Cada usuario ve sus stats"
+drop policy if exists "Users see their own stats" on public.user_stats;
+create policy "Users see their own stats"
   on public.user_stats for select
   to authenticated
   using ((select auth.uid()) = user_id);
 
--- No hay políticas de insert/update: los contadores solo cambian con esta función,
--- que suma a la fila del usuario que llama
+-- There are no insert/update policies: the counters only change through this function,
+-- which adds to the calling user's row
 create or replace function public.record_activity(
   files     integer default 0,
   processed integer default 0,
@@ -36,12 +37,12 @@ set search_path = ''
 as $$
 begin
   if auth.uid() is null then
-    raise exception 'No autenticado';
+    raise exception 'Not authenticated';
   end if;
 
   if least(files, processed, fixed, removed) < 0
      or greatest(files, processed, fixed, removed) > 10000000 then
-    raise exception 'Valores fuera de rango';
+    raise exception 'Values out of range';
   end if;
 
   insert into public.user_stats as s (user_id, files_uploaded, rows_processed, rows_fixed, rows_removed)

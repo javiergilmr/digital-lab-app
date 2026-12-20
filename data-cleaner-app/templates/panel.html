@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ lang() }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mi panel · Data Cleaner &amp; Sales Report</title>
+  <title>{{ _("My dashboard") }} · Data Cleaner &amp; Sales Report</title>
   <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
   <script src="{{ asset('js/theme.js') }}"></script>
 
-  <!-- Estilos solo de esta página: styles.css se comparte con el resto -->
+  <!-- Styles for this page only: styles.css is shared with the rest -->
   <style>
-    /* El pie de página queda abajo aunque haya poco contenido */
+    /* The footer stays at the bottom even with little content */
     body {
       display: flex;
       flex-direction: column;
@@ -121,7 +121,7 @@
       margin: -8px 0 28px;
     }
 
-    /* Uso del mes: barra fina bajo "Cargar un archivo" */
+    /* Usage this month: thin bar under "Upload a file" */
     .quota {
       width: min(100%, 400px);
       color: var(--muted);
@@ -293,7 +293,7 @@
       font-size: 0.8rem;
     }
 
-    /* ================= CUENTA ================= */
+    /* ================= ACCOUNT ================= */
 
     .account {
       width: 100%;
@@ -371,7 +371,7 @@
       border: 1px solid var(--danger-border);
     }
 
-    /* Bloques desplegables de la cuenta (contraseña y eliminar) */
+    /* Collapsible account blocks (password and delete) */
     .account-toggle summary {
       font-weight: 600;
       cursor: pointer;
@@ -399,14 +399,14 @@
 
     .account-form .danger-btn {
       background: #dc3545;
-      color: #ffffff; /* fondo de color en los dos temas */
+      color: #ffffff; /* colored background in both themes */
     }
 
     .account-form .danger-btn:hover {
       background: #bb2d3b;
     }
 
-    /* Tres tarjetas en fila; en pantallas angostas se apilan */
+    /* Three cards in a row; on narrow screens they stack */
     @media (max-width: 720px) {
       .panel-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -431,25 +431,25 @@
 
   <main class="container panel-page">
 
-    <h1>Mi panel</h1>
-    <p class="subtitle">Tu actividad en Data Cleaner &amp; Sales Report.</p>
+    <h1>{{ _("My dashboard") }}</h1>
+    <p class="subtitle">{{ _("Your activity in Data Cleaner &amp; Sales Report.") }}</p>
 
-    <!-- Arriba para no tener que bajar hasta el final del panel -->
+    <!-- At the top so there is no need to scroll to the bottom of the dashboard -->
     <div class="panel-actions">
       <a class="panel-cta" href="/">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 20V9M7.5 13.5 12 9l4.5 4.5M5 4h14"/>
         </svg>
-        Cargar un archivo
+        {{ _("Upload a file") }}
       </a>
       {% if usage.used is not none %}
         <div class="quota">
           <div class="quota-text">
-            <span><strong>{{ usage.used }} de {{ usage.limit }}</strong> archivos este mes</span>
-            <span>Se reinicia el {{ usage.reset }}</span>
+            <span>{{ _("<strong>{used} of {limit}</strong> files this month", used=usage.used, limit=usage.limit)|safe }}</span>
+            <span>{{ _("Resets on {reset}", reset=usage.reset) }}</span>
           </div>
           <div class="quota-bar{% if usage.remaining == 0 %} is-full{% endif %}" role="progressbar"
-               aria-label="Archivos usados este mes" aria-valuemin="0" aria-valuemax="{{ usage.limit }}" aria-valuenow="{{ usage.used }}">
+               aria-label="{{ _('Files used this month') }}" aria-valuemin="0" aria-valuemax="{{ usage.limit }}" aria-valuenow="{{ usage.used }}">
             <span style="width: {{ usage.pct }}%"></span>
           </div>
         </div>
@@ -458,7 +458,7 @@
 
     {% if stats is none %}
       <p class="panel-notice" role="status">
-        No pudimos leer tus estadísticas en este momento. Inténtalo de nuevo más tarde.
+        {{ _("We could not read your statistics right now. Try again later.") }}
       </p>
     {% endif %}
 
@@ -466,11 +466,9 @@
       <p class="panel-impact">
         {% if stats.rows_processed %}
           {% set with_errors = stats.rows_fixed + stats.rows_removed %}
-          La app revisó <strong>{{ "{:,}".format(stats.rows_processed) }} filas</strong> por ti y corrigió
-          <strong>{{ "{:,}".format(stats.rows_fixed) }}</strong> sin que tuvieras que tocarlas.
-          El <strong>{{ "{:.2f}".format(with_errors / stats.rows_processed * 100) }}%</strong> de tus datos tenía algún error.
+          {{ _("The app reviewed <strong>{processed} rows</strong> for you and fixed <strong>{fixed}</strong> without you having to touch them. <strong>{pct}%</strong> of your data had some error.", processed="{:,}".format(stats.rows_processed), fixed="{:,}".format(stats.rows_fixed), pct="{:.2f}".format(with_errors / stats.rows_processed * 100))|safe }}
         {% else %}
-          Carga tu primer archivo y aquí verás cuánto trabajo te ahorra la limpieza automática.
+          {{ _("Upload your first file and here you will see how much work the automatic cleaning saves you.") }}
         {% endif %}
       </p>
     {% endif %}
@@ -483,10 +481,10 @@
               <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/>
             </svg>
           </span>
-          Archivos cargados
+          {{ _("Files uploaded") }}
         </div>
         <div class="panel-value">{{ "{:,}".format(stats.files_uploaded) if stats else "—" }}</div>
-        <div class="panel-note">CSV y Excel subidos con tu cuenta</div>
+        <div class="panel-note">{{ _("CSV and Excel files uploaded with your account") }}</div>
       </section>
 
       <section class="panel-card">
@@ -496,15 +494,15 @@
               <path d="M20 6 9 17l-5-5"/>
             </svg>
           </span>
-          Filas corregidas
+          {{ _("Rows fixed") }}
         </div>
         <div class="panel-value">{{ "{:,}".format(stats.rows_fixed) if stats else "—" }}</div>
         <div class="panel-note">
           {% if stats %}
-            {{ "{:,}".format(stats.rows_removed) }} {{ "eliminada" if stats.rows_removed == 1 else "eliminadas" }} ·
-            {{ "{:,}".format(stats.rows_processed) }} {{ "procesada" if stats.rows_processed == 1 else "procesadas" }}
+            {{ ntr("{n} row removed", "{n} rows removed", stats.rows_removed, n="{:,}".format(stats.rows_removed)) }} ·
+            {{ ntr("{n} row processed", "{n} rows processed", stats.rows_processed, n="{:,}".format(stats.rows_processed)) }}
           {% else %}
-            Filas que la limpieza arregló por ti
+            {{ _("Rows the cleaning fixed for you") }}
           {% endif %}
         </div>
       </section>
@@ -516,7 +514,7 @@
               <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
             </svg>
           </span>
-          Último inicio de sesión
+          {{ _("Last sign-in") }}
         </div>
         <div class="panel-value small">
           {% if last_sign_in_at %}
@@ -527,7 +525,7 @@
         </div>
         {% if member_since %}
           <div class="panel-note">
-            Miembro desde <time datetime="{{ member_since }}" data-format="date">{{ member_since[:10] }}</time>
+            {{ _("Member since") }} <time datetime="{{ member_since }}" data-format="date">{{ member_since[:10] }}</time>
           </div>
         {% endif %}
       </section>
@@ -535,38 +533,38 @@
 
     <section class="history">
       <div class="history-head">
-        <h2>Historial de informes</h2>
-        <span>Últimos 10</span>
+        <h2>{{ _("Report history") }}</h2>
+        <span>{{ _("Last 10") }}</span>
       </div>
 
       {% if reports is none %}
-        <p class="panel-notice" role="status">No pudimos leer tu historial en este momento. Inténtalo de nuevo más tarde.</p>
+        <p class="panel-notice" role="status">{{ _("We could not read your history right now. Try again later.") }}</p>
       {% elif not reports %}
         <div class="history-list">
-          <p class="history-empty">Aún no has procesado archivos. Tus informes aparecerán aquí.</p>
+          <p class="history-empty">{{ _("You have not processed any files yet. Your reports will appear here.") }}</p>
         </div>
       {% else %}
         <ul class="history-list">
           {% for report in reports %}
             <li class="history-item">
               <div class="history-main">
-                <div class="history-name">{{ report.report_name or report.file_name or "Informe sin nombre" }}</div>
+                <div class="history-name">{{ report.report_name or report.file_name or _("Untitled report") }}</div>
                 <div class="history-meta">
                   <time datetime="{{ report.created_at }}" data-format="datetime">{{ report.created_at[:16] | replace("T", " ") }}</time>
                   {% if report.report_name and report.file_name %} · {{ report.file_name }}{% endif %}
-                  · {{ "{:,}".format(report.rows_final) }} {{ "fila" if report.rows_final == 1 else "filas" }}
-                  {% if report.rows_fixed %} · {{ "{:,}".format(report.rows_fixed) }} {{ "corregida" if report.rows_fixed == 1 else "corregidas" }}{% endif %}
+                  · {{ ntr("{n} row", "{n} rows", report.rows_final, n="{:,}".format(report.rows_final)) }}
+                  {% if report.rows_fixed %} · {{ ntr("{n} fixed row", "{n} fixed rows", report.rows_fixed, n="{:,}".format(report.rows_fixed)) }}{% endif %}
                 </div>
               </div>
 
               <div class="history-figures">
                 <div>
-                  <div class="history-figure-label">Total vendido</div>
+                  <div class="history-figure-label">{{ _("Total sold") }}</div>
                   <div class="history-figure-value">${{ "{:,.2f}".format(report.total_sold | float) }}</div>
                 </div>
                 {% if report.margin_pct is not none %}
                   <div>
-                    <div class="history-figure-label">Margen</div>
+                    <div class="history-figure-label">{{ _("Margin") }}</div>
                     <div class="history-figure-value">{{ "{:.2f}".format(report.margin_pct | float) }}%</div>
                   </div>
                 {% endif %}
@@ -580,7 +578,7 @@
                   PDF
                 </a>
               {% else %}
-                <span class="history-pdf disabled" title="El PDF de este informe no se pudo guardar">Sin PDF</span>
+                <span class="history-pdf disabled" title="{{ _('The PDF of this report could not be saved') }}">{{ _("No PDF") }}</span>
               {% endif %}
             </li>
           {% endfor %}
@@ -588,14 +586,14 @@
       {% endif %}
     </section>
 
-    <section class="account" id="cuenta" aria-labelledby="account-title">
-      <h2 id="account-title">Cuenta</h2>
+    <section class="account" id="account" aria-labelledby="account-title">
+      <h2 id="account-title">{{ _("Account") }}</h2>
 
       <div class="account-card">
         <dl class="account-rows">
-          <dt>Correo</dt>
+          <dt>{{ _("Email") }}</dt>
           <dd>{{ request.state.user.email }}</dd>
-          <dt>Acceso</dt>
+          <dt>{{ _("Sign-in method") }}</dt>
           <dd>
             {% for method in access_methods %}
               <span class="method-chip">
@@ -621,9 +619,9 @@
       </div>
 
       <details class="account-card account-toggle"{% if password_error or password_notice %} open{% endif %}>
-        <summary>Cambiar contraseña</summary>
+        <summary>{{ _("Change password") }}</summary>
         {% if has_password %}
-          <p class="account-hint">Por seguridad, primero confirma tu contraseña actual.</p>
+          <p class="account-hint">{{ _("For security, first confirm your current password.") }}</p>
 
           {% if password_notice %}
             <p class="ready-message account-message" role="status">{{ password_notice }}</p>
@@ -635,31 +633,31 @@
           <form class="account-form" method="post" action="/panel/password">
             <input type="email" name="username" value="{{ request.state.user.email }}" autocomplete="username" hidden>
             <label class="auth-field">
-              Contraseña actual
+              {{ _("Current password") }}
               <input type="password" name="current" required autocomplete="current-password">
             </label>
             <label class="auth-field">
-              Nueva contraseña
+              {{ _("New password") }}
               <input type="password" name="password" required minlength="6" autocomplete="new-password">
             </label>
             <label class="auth-field">
-              Repite la nueva contraseña
+              {{ _("Repeat the new password") }}
               <input type="password" name="confirm" required minlength="6" autocomplete="new-password">
             </label>
-            <button type="submit">Cambiar contraseña</button>
+            <button type="submit">{{ _("Change password") }}</button>
           </form>
         {% else %}
           <p class="account-hint">
-            Entras con Google, así que tu cuenta no tiene contraseña propia: la seguridad la maneja tu cuenta de Google.
+            {{ _("You sign in with Google, so your account has no password of its own: security is handled by your Google account.") }}
           </p>
         {% endif %}
       </details>
 
       <details class="account-card account-toggle danger-zone"{% if delete_error %} open{% endif %}>
-        <summary>Eliminar cuenta</summary>
+        <summary>{{ _("Delete account") }}</summary>
         <ul>
-          <li>Se borran tu cuenta, tus estadísticas y tu historial de informes, con todos sus PDFs.</li>
-          <li>No se puede deshacer. Podrás volver a registrarte con el mismo correo, pero empezarás desde cero.</li>
+          <li>{{ _("Your account, your statistics and your report history are deleted, along with all their PDFs.") }}</li>
+          <li>{{ _("This cannot be undone. You can sign up again with the same email, but you will start from scratch.") }}</li>
         </ul>
 
         {% if delete_error %}
@@ -668,23 +666,25 @@
 
         <form class="account-form" method="post" action="/panel/delete-account">
           <label class="auth-field">
-            Para confirmar, escribe tu correo: {{ request.state.user.email }}
+            {{ _("To confirm, type your email: {email}", email=request.state.user.email) }}
             <input type="email" name="confirm_email" required autocomplete="off" spellcheck="false">
           </label>
-          <button type="submit" class="danger-btn">Eliminar mi cuenta para siempre</button>
+          <button type="submit" class="danger-btn">{{ _("Delete my account forever") }}</button>
         </form>
       </details>
     </section>
 
     <p class="subtitle page-footer">
-      © JAGM Data Cleaner &amp; Sales Report 2026. Todos los derechos reservados.
-      <br><a class="footer-link" href="/sobre-nosotros">Sobre nosotros</a>
+      © JAGM Data Cleaner &amp; Sales Report 2026. {{ _("All rights reserved.") }}
+      <br><a class="footer-link" href="/about">{{ _("About us") }}</a>
     </p>
   </main>
 
+  <script>window.I18N = {{ js_strings()|tojson }};</script>
+  <script src="{{ asset('js/i18n.js') }}"></script>
   <script src="{{ asset('js/password_toggle.js') }}"></script>
   <script>
-    // Las fechas llegan en UTC: se muestran en la hora local de quien mira
+    // Dates arrive in UTC: they are shown in the local time of whoever is looking
     const FORMATS = {
       datetime: { dateStyle: "medium", timeStyle: "short" },
       date: { dateStyle: "medium" },
@@ -692,7 +692,7 @@
     document.querySelectorAll("time[data-format]").forEach(el => {
       const date = new Date(el.getAttribute("datetime"));
       if (!isNaN(date)) {
-        el.textContent = date.toLocaleString("es", FORMATS[el.dataset.format]);
+        el.textContent = date.toLocaleString({{ lang()|tojson }}, FORMATS[el.dataset.format]);
       }
     });
   </script>

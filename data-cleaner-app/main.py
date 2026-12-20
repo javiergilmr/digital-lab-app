@@ -1,17 +1,56 @@
+import io
 import logging
 import os
+import uuid
+from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException, BackgroundTasks
 import pandas as pd
-from services.column_validator import detect_sales_columns, validate_sales_file, validate_column_types
-from services.schema import SALES_SCHEMA, ALL_FIELDS
-from routers.api import router as api_router
-
-from fastapi import FastAPI, Request
+from fastapi import BackgroundTasks, FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 
-# Nivel con la variable LOG_LEVEL (DEBUG muestra el detalle de cada limpieza)
+from models.payloads import ColumnMappingPayload
+from routers.api import router as api_router
+from routers.auth import ACCESS_COOKIE, REFRESH_COOKIE, clear_session_cookies, set_session_cookies
+from routers.auth import router as auth_router
+from routers.pages import router as pages_router
+from services.account import AccountError, access_methods, change_password, delete_account, has_password
+from services.analyzer import analyze_sales_data
+from services.auto_mapping import auto_map_columns
+from services.cleaner import clean_sales_data
+from services.column_validator import detect_sales_columns, validate_sales_file
+from services.i18n import DEFAULT_LANGUAGE, LANG_COOKIE, LANGUAGES, set_language, tr
+from services.mapping import apply_column_mapping
+from services.monthly_quota import QuotaExceeded, claim_file, get_usage
+from services.pdf_report import build_sales_report_pdf, report_slug
+from services.report_history import HistoryUnavailable, get_report_pdf, list_reports, save_report
+from services.schema import ALL_FIELDS, SALES_SCHEMA
+from services.sessions import (
+    SESSION_TTL,
+    adopt_sessions,
+    claim_once,
+    create_session,
+    get_session_clean_report,
+    get_session_df,
+    get_session_filename,
+    get_session_mapped_df,
+    get_session_mapping,
+    get_session_original_df,
+    get_session_report_name,
+    set_session_clean_report,
+    set_session_mapped_df,
+    set_session_mapping,
+    set_session_report_name,
+    update_session_df,
+)
+from services.supabase_auth import AuthError, get_user, refresh_session
+from services.templating import templates
+from services.user_stats import StatsUnavailable, get_stats, record_activity
+
+# Log level comes from the LOG_LEVEL variable (DEBUG shows the detail of every cleaning run)
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO").upper(),
     format="%(asctime)s %(levelname)s %(name)s: %(message)s",
@@ -19,40 +58,34 @@ logging.basicConfig(
 log = logging.getLogger("data_cleaner")
 
 app = FastAPI()
-from services.templating import templates
 app.include_router(api_router, prefix="/api")
-
-from routers.pages import router as pages_router
-from routers.auth import router as auth_router
-
 app.mount("/static", StaticFiles(directory="static"), name="static")
 app.include_router(pages_router)
 app.include_router(auth_router)
 
-# LOGIN OPCIONAL
-# Sin cuenta se usa todo el flujo (subir → mapear → procesar → informe → descargas) como invitado.
-# Con cuenta, además, se guardan los stats y el historial del panel.
-import uuid
-from urllib.parse import quote
-from fastapi.responses import JSONResponse, RedirectResponse
-from starlette.concurrency import run_in_threadpool
-from routers.auth import ACCESS_COOKIE, REFRESH_COOKIE, clear_session_cookies, set_session_cookies
-from services.supabase_auth import AuthError, get_user, refresh_session
-from services.sessions import adopt_sessions, SESSION_TTL
 
-PUBLIC_PATHS = ("/login", "/signup", "/forgot-password", "/sobre-nosotros", "/api/health")
-PUBLIC_PREFIXES = ("/static/", "/auth/")
-# Lo que un invitado puede usar; el panel y la cuenta piden iniciar sesión
+# =========================
+# OPTIONAL LOGIN
+# =========================
+# Without an account the whole flow (upload -> map -> process -> report -> downloads) works as a guest.
+# With an account, stats and the report history of the dashboard are saved as well.
+
+PUBLIC_PATHS = ("/login", "/signup", "/forgot-password", "/about", "/api/health")
+PUBLIC_PREFIXES = ("/static/", "/auth/", "/lang/")
+# What a guest can use; the dashboard and the account page ask for a login
 GUEST_PATHS = ("/", "/api/upload", "/api/demo")
 GUEST_PREFIXES = ("/map/", "/clean/", "/export/", "/export-pdf/",
                   "/api/map-columns/", "/api/clean-data/", "/api/analyze/")
 GUEST_COOKIE = "guest_id"
 
+
 def is_public(path: str) -> bool:
     return path in PUBLIC_PATHS or path.startswith(PUBLIC_PREFIXES)
 
+
 def is_guest_allowed(path: str) -> bool:
     return path in GUEST_PATHS or path.startswith(GUEST_PREFIXES)
+
 
 def valid_guest_id(value) -> bool:
     try:
@@ -60,13 +93,20 @@ def valid_guest_id(value) -> bool:
     except (TypeError, ValueError):
         return False
 
+
 @app.middleware("http")
 async def require_login(request: Request, call_next):
+    # Interface language: set once per request so tr() works anywhere (routes, services, templates)
+    lang = request.cookies.get(LANG_COOKIE)
+    lang = lang if lang in LANGUAGES else DEFAULT_LANGUAGE
+    set_language(lang)
+    request.state.lang = lang
+
     access_token = request.cookies.get(ACCESS_COOKIE)
     refresh_token = request.cookies.get(REFRESH_COOKIE)
     user = await run_in_threadpool(get_user, access_token) if access_token else None
 
-    # El token de acceso dura ~1 hora: si venció, se renueva con el de refresco
+    # The access token lasts ~1 hour: when it expires, it is renewed with the refresh token
     new_session = None
     if user is None and refresh_token:
         try:
@@ -79,7 +119,7 @@ async def require_login(request: Request, call_next):
     request.state.user = user
     request.state.access_token = access_token if user else None
 
-    # Invitado: un id al azar en una cookie identifica sus archivos (las sesiones en memoria)
+    # Guest: a random id in a cookie identifies their files (the in-memory sessions)
     guest_id = request.cookies.get(GUEST_COOKIE)
     guest_id = guest_id if valid_guest_id(guest_id) else None
     new_guest = False
@@ -87,7 +127,7 @@ async def require_login(request: Request, call_next):
         guest_id, new_guest = uuid.uuid4().hex, True
     request.state.guest_id = guest_id
 
-    # Al iniciar sesión, los archivos que subió como invitado pasan a su cuenta
+    # On login, the files uploaded as a guest move to the account
     adopted = False
     if user and guest_id:
         adopt_sessions(f"guest:{guest_id}", user["id"])
@@ -95,7 +135,7 @@ async def require_login(request: Request, call_next):
 
     if user is None and not is_public(request.url.path) and not is_guest_allowed(request.url.path):
         if request.url.path.startswith("/api/"):
-            response = JSONResponse({"detail": "Tu sesión expiró. Vuelve a iniciar sesión."}, status_code=401)
+            response = JSONResponse({"detail": tr("Your session expired. Sign in again.")}, status_code=401)
         else:
             target = request.url.path + (f"?{request.url.query}" if request.url.query else "")
             response = RedirectResponse(f"/login?next={quote(target)}", status_code=303)
@@ -108,7 +148,7 @@ async def require_login(request: Request, call_next):
     if new_session:
         set_session_cookies(response, new_session, secure)
     elif user is None and (access_token or refresh_token):
-        # Tokens vencidos o inválidos en una página de invitado: se limpian
+        # Expired or invalid tokens on a guest page: they are cleared
         clear_session_cookies(response)
     if new_guest:
         response.set_cookie(GUEST_COOKIE, guest_id, max_age=SESSION_TTL,
@@ -117,55 +157,41 @@ async def require_login(request: Request, call_next):
         response.delete_cookie(GUEST_COOKIE, path="/")
     return response
 
+
 def current_user_id(request: Request) -> str:
-    """Dueño de los archivos subidos: el usuario con sesión o el invitado de esta cookie."""
+    """Owner of the uploaded files: the signed-in user or the guest of this cookie."""
     if request.state.user:
         return request.state.user["id"]
     return f"guest:{request.state.guest_id}"
 
+
 def is_logged_in(request: Request) -> bool:
     return request.state.user is not None
 
-from services.sessions import (
-    create_session,
-    get_session_df,
-    update_session_df,
-    get_session_original_df,
-    set_session_mapped_df,
-    set_session_mapping,
-    get_session_mapping,
-    get_session_mapped_df,
-    set_session_report_name,
-    get_session_report_name,
-    claim_once,
-    set_session_clean_report,
-    get_session_clean_report,
-    get_session_filename
-)
-from services.user_stats import record_activity, get_stats, StatsUnavailable
-from services.report_history import save_report, list_reports, get_report_pdf, HistoryUnavailable
-from services.account import AccountError, access_methods, has_password, change_password, delete_account
-from services.monthly_quota import QuotaExceeded, claim_file, get_usage
 
 def monthly_usage(request: Request):
     return get_usage(request.state.user, request.state.access_token, request.state.guest_id)
+
 
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
 
-# UPLOAD 
-# Protege la memoria del servidor: un archivo más grande no cabe en una instancia pequeña
+
+# =========================
+# UPLOAD
+# =========================
+# Protects server memory: a bigger file would not fit in a small instance
 MAX_UPLOAD_MB = 10
+
 
 @app.post("/api/upload")
 async def upload_file(request: Request, background_tasks: BackgroundTasks, file: UploadFile = File(...)):
-
     if not file.filename.lower().endswith((".csv", ".xlsx")):
-        raise HTTPException(400, "Este archivo no parece ser de ventas. Sube un Excel o CSV con tus ventas.")
+        raise HTTPException(400, tr("This file does not look like sales data. Upload an Excel or CSV file with your sales."))
 
     if file.size is not None and file.size > MAX_UPLOAD_MB * 1024 * 1024:
-        raise HTTPException(413, f"El archivo pesa más de {MAX_UPLOAD_MB} MB. Sube uno más liviano.")
+        raise HTTPException(413, tr("The file is larger than {mb} MB. Upload a smaller one.", mb=MAX_UPLOAD_MB))
 
     try:
         if file.filename.lower().endswith(".csv"):
@@ -173,46 +199,45 @@ async def upload_file(request: Request, background_tasks: BackgroundTasks, file:
         else:
             df = pd.read_excel(file.file)
     except Exception as e:
-        raise HTTPException(400, f"Error leyendo archivo: {e}")
+        raise HTTPException(400, tr("Error reading file: {error}", error=e))
 
     return start_session(request, background_tasks, df, file.filename, count_quota=True)
 
-# Datos de ejemplo: un año de ventas de 4 tiendas con errores típicos para que la limpieza tenga qué mostrar.
-# No cuentan para el límite mensual: son para conocer la app
-DEMO_FILE = Path(__file__).resolve().parent / "static" / "demo_ventas.csv"
-DEMO_REPORT_NAME = "Tiendas Demo"
+
+# Sample data: a year of sales from 4 stores with typical errors, so the cleaning has something to show.
+# It does not count toward the monthly limit: it is there to get to know the app.
+# There is one copy per interface language (the Spanish one keeps Spanish column names and products).
+DEMO_FILES = {
+    "en": Path(__file__).resolve().parent / "static" / "demo_sales.csv",
+    "es": Path(__file__).resolve().parent / "static" / "demo_sales_es.csv",
+}
+
 
 @app.post("/api/demo")
 def demo_file(request: Request, background_tasks: BackgroundTasks):
-    df = pd.read_csv(DEMO_FILE)
-    result = start_session(request, background_tasks, df, DEMO_FILE.name)
-    set_session_report_name(result["session_id"], current_user_id(request), DEMO_REPORT_NAME)
+    demo_path = DEMO_FILES[request.state.lang]
+    df = pd.read_csv(demo_path)
+    result = start_session(request, background_tasks, df, demo_path.name)
+    set_session_report_name(result["session_id"], current_user_id(request), tr("Demo Stores"))
     return result
 
+
 def start_session(request: Request, background_tasks: BackgroundTasks, df, filename, count_quota=False):
-    """Valida que parezca un archivo de ventas, lo cuenta en el límite del mes y crea la sesión del archivo."""
+    """Checks that the file looks like sales data, counts it in the monthly limit and creates its session."""
     if df.empty:
-        raise HTTPException(400, "Archivo vacío")
+        raise HTTPException(400, tr("The file is empty."))
 
     detected_columns = detect_sales_columns(df)
-    missing_fields = validate_sales_file(df)
-    
+    validate_sales_file(df)
 
-    # 🚫 No parece un archivo de ventas
+    # Not a sales file
     if len(detected_columns) == 0:
         raise HTTPException(
             status_code=400,
-            detail="No se detectaron columnas de ventas. Asegúrate de subir un archivo con fechas, productos, cantidades y precios."
+            detail=tr("No sales columns were detected. Make sure you upload a file with dates, products, quantities and prices.")
         )
 
-    # 🚫 Demasiados campos obligatorios faltantes
-    # if len(missing_fields) == len(SALES_SCHEMA["required"]):
-    #     raise HTTPException(
-    #         status_code=400,
-    #         detail="Asegúrate de subir un archivo con fechas, productos, cantidades y precios."
-    #     )
-
-    # Se cuenta después de validar: un archivo rechazado no gasta cupo
+    # It is counted after validating: a rejected file does not use up the quota
     if count_quota:
         try:
             claim_file(request.state.user, request.state.access_token, request.state.guest_id)
@@ -220,7 +245,7 @@ def start_session(request: Request, background_tasks: BackgroundTasks, df, filen
             raise HTTPException(429, e.message)
 
     session_id = create_session(df, SALES_SCHEMA, current_user_id(request), filename)
-    # Solo con cuenta hay stats; se guardan después de responder para no hacer esperar al usuario
+    # Stats only exist with an account; they are saved after responding so the user does not wait
     if is_logged_in(request):
         background_tasks.add_task(record_activity, request.state.access_token, files=1)
 
@@ -234,15 +259,20 @@ def start_session(request: Request, background_tasks: BackgroundTasks, df, filen
         "all_columns": list(df.columns),
     }
 
+
 @app.get("/")
 def upload_page(request: Request):
     return templates.TemplateResponse(request, "index.html", {"request": request, "usage": monthly_usage(request)})
 
-# PANEL DEL USUARIO
+
+# =========================
+# USER DASHBOARD
+# =========================
 @app.get("/panel")
 def panel_page(request: Request, ok: str = ""):
-    notice = "Tu contraseña se cambió correctamente." if ok == "password" else None
+    notice = tr("Your password was changed successfully.") if ok == "password" else None
     return render_panel(request, password_notice=notice)
+
 
 def render_panel(request: Request, status_code=200, **messages):
     user = request.state.user
@@ -272,17 +302,19 @@ def render_panel(request: Request, status_code=200, **messages):
         status_code=status_code
     )
 
+
 @app.post("/panel/password")
 def panel_change_password(
     request: Request, current: str = Form(...), password: str = Form(...), confirm: str = Form(...)
 ):
     if not has_password(request.state.user):
-        raise HTTPException(400, "Tu cuenta entra con Google y no tiene contraseña.")
+        raise HTTPException(400, tr("Your account signs in with Google and has no password."))
     try:
         change_password(request.state.user, current, password, confirm)
     except AccountError as e:
         return render_panel(request, status_code=400, password_error=e.message)
-    return RedirectResponse("/panel?ok=password#cuenta", status_code=303)
+    return RedirectResponse("/panel?ok=password#account", status_code=303)
+
 
 @app.post("/panel/delete-account")
 def panel_delete_account(request: Request, confirm_email: str = Form(...)):
@@ -295,11 +327,12 @@ def panel_delete_account(request: Request, confirm_email: str = Form(...)):
     clear_session_cookies(response)
     return response
 
+
 @app.get("/panel/reports/{report_id}/pdf")
 def panel_report_pdf(request: Request, report_id: str):
     result = get_report_pdf(request.state.access_token, report_id)
     if result is None:
-        raise HTTPException(404, "No encontramos el PDF de este informe.")
+        raise HTTPException(404, tr("We could not find the PDF of this report."))
 
     filename, pdf = result
     return StreamingResponse(
@@ -308,10 +341,13 @@ def panel_report_pdf(request: Request, report_id: str):
         headers={"Content-Disposition": f"attachment; filename={filename}"}
     )
 
-# CLEAN
+
+# =========================
+# PROCESS (CLEAN + ANALYZE)
+# =========================
 @app.get("/clean/{session_id}")
 def clean_page(request: Request, session_id: str):
-    # Sesión vencida (2 h sin uso), de otro usuario o inexistente: se vuelve a la carga con un aviso
+    # Expired (2 h unused), someone else's or nonexistent session: back to the upload with a notice
     if get_session_original_df(session_id, current_user_id(request)) is None:
         return RedirectResponse("/?expired=1", status_code=303)
     return templates.TemplateResponse(
@@ -323,17 +359,15 @@ def clean_page(request: Request, session_id: str):
         }
     )
 
-from models.payloads import ColumnMappingPayload
-from services.mapping import apply_column_mapping
 
-# MAPPING COLUMNS
+# MAP COLUMNS
 @app.post("/api/map-columns/{session_id}")
 def map_columns(request: Request, session_id: str, payload: ColumnMappingPayload):
     owner_id = current_user_id(request)
     df = get_session_original_df(session_id, owner_id)
 
     if df is None:
-        raise HTTPException(404, "Sesión no encontrada")
+        raise HTTPException(404, tr("Session not found."))
 
     mapped = apply_column_mapping(df, payload.mapping)
     set_session_mapped_df(session_id, owner_id, mapped)
@@ -345,10 +379,6 @@ def map_columns(request: Request, session_id: str, payload: ColumnMappingPayload
     return {"status": "ok"}
 
 
-from fastapi import Request, HTTPException
-# MAP 
-from services.auto_mapping import auto_map_columns
-
 @app.get("/map/{session_id}")
 def map_page(request: Request, session_id: str):
     owner_id = current_user_id(request)
@@ -358,7 +388,7 @@ def map_page(request: Request, session_id: str):
         return RedirectResponse("/?expired=1", status_code=303)
 
     auto_mapping = auto_map_columns(list(df.columns))
-    # Si ya se mapeó (ej. al volver desde Procesar), se muestra lo elegido y no lo automático
+    # If it was already mapped (e.g. coming back from Process), show the choice, not the automatic one
     saved_mapping = get_session_mapping(session_id, owner_id)
 
     return templates.TemplateResponse(
@@ -376,15 +406,15 @@ def map_page(request: Request, session_id: str):
         }
     )
 
-# Clean data
-from services.cleaner import clean_sales_data
+
+# CLEAN DATA
 @app.post("/api/clean-data/{session_id}")
 def clean_data(request: Request, session_id: str, background_tasks: BackgroundTasks):
     owner_id = current_user_id(request)
     df = get_session_mapped_df(session_id, owner_id)
 
     if df is None:
-        raise HTTPException(404, "Sesión inválida")
+        raise HTTPException(404, tr("Invalid session."))
 
     df_clean, report = clean_sales_data(df, SALES_SCHEMA)
     update_session_df(session_id, owner_id, df_clean)
@@ -403,19 +433,19 @@ def clean_data(request: Request, session_id: str, background_tasks: BackgroundTa
         "preview": df_clean.head(10).to_dict(orient="records")
     }
 
-# Analyze data
-from services.analyzer import analyze_sales_data
+
+# ANALYZE DATA
 @app.post("/api/analyze/{session_id}")
 def analyze_data(request: Request, session_id: str, background_tasks: BackgroundTasks):
     owner_id = current_user_id(request)
     df = get_session_df(session_id, owner_id)
 
     if df is None:
-        raise HTTPException(404, "Sesión inválida")
+        raise HTTPException(404, tr("Invalid session."))
 
     result = analyze_sales_data(df)
 
-    # Primer análisis de este archivo: queda en el historial del panel con su PDF
+    # First analysis of this file: it goes to the dashboard history together with its PDF
     clean_report = get_session_clean_report(session_id, owner_id)
     if clean_report and is_logged_in(request) and claim_once(session_id, owner_id, "report_saved"):
         background_tasks.add_task(
@@ -429,26 +459,24 @@ def analyze_data(request: Request, session_id: str, background_tasks: Background
         "analysis": result
     }
 
-import io
-from fastapi.responses import StreamingResponse
-from datetime import date
-from services.pdf_report import report_slug
 
-# Export Data
+# =========================
+# EXPORTS
+# =========================
 @app.get("/export/{session_id}")
 def export_data(request: Request, session_id: str):
     owner_id = current_user_id(request)
     df = get_session_df(session_id, owner_id)
 
     if df is None:
-        raise HTTPException(404, "Sesión no encontrada")
+        raise HTTPException(404, tr("Session not found."))
 
     buffer = io.StringIO()
     df.to_csv(buffer, index=False)
     buffer.seek(0)
 
     slug = report_slug(get_session_report_name(session_id, owner_id))
-    filename = f"{slug}_data_{date.today()}.csv" if slug else f"datos_limpios_{date.today()}.csv"
+    filename = f"{slug}_data_{date.today()}.csv" if slug else f"clean_data_{date.today()}.csv"
 
     return StreamingResponse(
         buffer,
@@ -457,26 +485,23 @@ def export_data(request: Request, session_id: str):
     )
 
 
-from services.pdf_report import build_sales_report_pdf
-
-# Export PDF
 @app.get("/export-pdf/{session_id}")
 def export_pdf(request: Request, session_id: str):
     owner_id = current_user_id(request)
     df = get_session_df(session_id, owner_id)
 
     if df is None:
-        raise HTTPException(404, "Sesión no encontrada")
+        raise HTTPException(404, tr("Session not found."))
 
-    # La fecha solo es datetime después de limpiar los datos
+    # The date is only a datetime once the data has been cleaned
     if "date" not in df.columns or not pd.api.types.is_datetime64_any_dtype(df["date"]):
-        raise HTTPException(409, "Primero procesa el archivo para generar el PDF.")
+        raise HTTPException(409, tr("Process the file first to generate the PDF."))
 
     report_name = get_session_report_name(session_id, owner_id)
     pdf = build_sales_report_pdf(analyze_sales_data(df), report_name)
 
     slug = report_slug(report_name)
-    filename = f"{slug}_report_{date.today()}.pdf" if slug else f"reporte_ventas_{date.today()}.pdf"
+    filename = f"{slug}_report_{date.today()}.pdf" if slug else f"sales_report_{date.today()}.pdf"
 
     return StreamingResponse(
         io.BytesIO(pdf),
@@ -487,5 +512,5 @@ def export_pdf(request: Request, session_id: str):
 
 if __name__ == "__main__":
     import uvicorn
-    log.info("Abre http://127.0.0.1:8000 en tu navegador")
+    log.info("Open http://127.0.0.1:8000 in your browser")
     uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)

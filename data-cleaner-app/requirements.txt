@@ -1,4 +1,4 @@
-# Dependencias de Data Cleaner & Sales Report (versiones probadas con Python 3.13)
+# Dependencies of Data Cleaner & Sales Report (versions tested with Python 3.13)
 fastapi==0.162.0
 uvicorn==0.54.0
 pandas==3.1.0

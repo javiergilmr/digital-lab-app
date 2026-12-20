@@ -1,5 +1,12 @@
-{# Botón día / noche (lo maneja static/js/theme.js): luna de día, sol de noche #}
-<button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar a modo noche" title="Cambiar a modo noche">
+{# Language switch (EN | ES) and day / night button (handled by static/js/theme.js): moon by day, sun by night #}
+{% set next_url = request.url.path ~ ("?" ~ request.url.query if request.url.query else "") %}
+<a class="lang-toggle" href="/lang/{{ "en" if lang() == "es" else "es" }}?next={{ next_url | urlencode }}"
+   title="{{ _('Switch language') }}" aria-label="{{ _('Switch language') }}">
+  <span{% if lang() == "en" %} class="is-current"{% endif %}>EN</span><span{% if lang() == "es" %} class="is-current"{% endif %}>ES</span>
+</a>
+<button type="button" class="theme-toggle" data-theme-toggle
+        data-label-dark="{{ _('Switch to day mode') }}" data-label-light="{{ _('Switch to night mode') }}"
+        aria-label="{{ _('Switch to night mode') }}" title="{{ _('Switch to night mode') }}">
   <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
   </svg>

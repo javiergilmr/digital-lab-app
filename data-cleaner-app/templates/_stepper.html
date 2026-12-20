@@ -1,6 +1,6 @@
-{# Pasos del flujo. Uso: {% with step = 2 %}{% include "_stepper.html" %}{% endwith %} #}
-{% set steps = ["Subir archivo", "Mapear columnas", "Procesar", "Informe"] %}
-<nav class="stepper-wrap" aria-label="Progreso">
+{# Flow steps. Usage: {% with step = 2 %}{% include "_stepper.html" %}{% endwith %} #}
+{% set steps = [_("Upload file"), _("Map columns"), _("Process"), _("Report")] %}
+<nav class="stepper-wrap" aria-label="{{ _('Progress') }}">
   <ol class="stepper" id="stepper">
     {% for label in steps %}
       {% set number = loop.index %}

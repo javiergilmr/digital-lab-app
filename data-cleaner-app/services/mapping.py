@@ -1,19 +1,20 @@
 from fastapi import HTTPException
+from services.i18n import tr
 from services.schema import ALL_FIELDS, SALES_SCHEMA
 
 def apply_column_mapping(df, mapping):
-    """mapping = {columna_original: campo_canónico}. Las columnas no asignadas se conservan."""
-    # Solo se aceptan campos conocidos, y cada campo una sola vez
+    """mapping = {original_column: canonical_field}. Unassigned columns are kept."""
+    # Only known fields are accepted, and each field only once
     mapping = {col: field for col, field in mapping.items() if field in ALL_FIELDS and col in df.columns}
     if len(set(mapping.values())) != len(mapping):
-        raise HTTPException(400, "Cada campo debe asignarse a una sola columna.")
+        raise HTTPException(400, tr("Each field must be assigned to a single column."))
 
-    missing = [SALES_SCHEMA["labels"][f] for f in SALES_SCHEMA["required"] if f not in mapping.values()]
+    missing = [tr(SALES_SCHEMA["labels"][f]) for f in SALES_SCHEMA["required"] if f not in mapping.values()]
     if missing:
-        raise HTTPException(400, f"Faltan columnas obligatorias: {', '.join(missing)}.")
+        raise HTTPException(400, tr("Required columns are missing: {columns}.", columns=", ".join(missing)))
 
-    # Una columna no asignada que ya se llame como un campo (ej. "price" o "profit") se renombra:
-    # así no se duplica con la elegida y "No usar" se respeta aunque el nombre coincida
+    # An unassigned column that is already named like a field (e.g. "price" or "profit") is renamed:
+    # this way it does not clash with the chosen one and "Don't use" is respected even if the name matches
     renames = {}
     for col in df.columns:
         if col in mapping:

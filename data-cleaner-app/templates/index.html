@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ lang() }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,9 +7,9 @@
   <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
   <script src="{{ asset('js/theme.js') }}"></script>
 
-  <!-- Estilos solo de esta página: styles.css se comparte con map, clean y auth -->
+  <!-- Styles for this page only: styles.css is shared with map, clean and auth -->
   <style>
-    /* El pie de página queda abajo aunque haya poco contenido */
+    /* The footer stays at the bottom even with little content */
     body {
       display: flex;
       flex-direction: column;
@@ -30,7 +30,7 @@
       font-size: 0.8rem;
     }
 
-    /* ================= GUÍA DEL ARCHIVO ================= */
+    /* ================= FILE GUIDE ================= */
 
     .file-guide {
       width: 100%;
@@ -52,7 +52,7 @@
       color: var(--muted);
     }
 
-    /* Mini hoja de cálculo de ejemplo */
+    /* Mini example spreadsheet */
     .sheet-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
@@ -167,7 +167,7 @@
       text-decoration: underline;
     }
 
-    /* ================= ZONA DE CARGA ================= */
+    /* ================= UPLOAD ZONE ================= */
 
     .dropzone {
       width: 100%;
@@ -347,7 +347,7 @@
 
     <h1>Data Cleaner &amp; Sales Report</h1>
     <p class="subtitle">
-      Sube tu archivo de ventas y descubre qué productos realmente te generan dinero. En minutos y sin análisis complicado.
+      {{ _("Upload your sales file and find out which products really make you money. In minutes, with no complicated analysis.") }}
     </p>
 
     <div id="dropzone" class="dropzone" data-state="idle">
@@ -358,25 +358,25 @@
           <path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5"/>
           <path d="M12 12v8M8.5 15.5 12 12l3.5 3.5"/>
         </svg>
-        <p class="dz-title" id="dz-title">Arrastra tu archivo aquí</p>
-        <p class="dz-hint">CSV o Excel (.xlsx), hasta 10 MB</p>
+        <p class="dz-title" id="dz-title">{{ _("Drag your file here") }}</p>
+        <p class="dz-hint">{{ _("CSV or Excel (.xlsx), up to 10 MB") }}</p>
         {% if usage.remaining is not none %}
           <p class="dz-quota{% if usage.remaining == 0 %} is-full{% endif %}">
             {% if usage.remaining == 0 %}
-              Usaste los {{ usage.limit }} archivos de este mes · se reinicia el {{ usage.reset }}
+              {{ _("You used all {limit} files this month · resets on {reset}", limit=usage.limit, reset=usage.reset) }}
             {% else %}
-              Te {{ "queda" if usage.remaining == 1 else "quedan" }} {{ usage.remaining }} de {{ usage.limit }} archivos este mes
+              {{ ntr("{remaining} of {limit} file left this month", "{remaining} of {limit} files left this month", usage.remaining, remaining=usage.remaining, limit=usage.limit) }}
             {% endif %}
           </p>
         {% endif %}
 
-        <div class="dz-divider">o</div>
+        <div class="dz-divider">{{ _("or") }}</div>
 
         <button type="button" class="load-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 20V9M7.5 13.5 12 9l4.5 4.5M5 4h14"/>
           </svg>
-          Cargar archivo
+          {{ _("Upload file") }}
         </button>
       </div>
 
@@ -391,77 +391,75 @@
 
     {% if request.query_params.get("expired") %}
       <div class="upload-error" role="alert">
-        <div class="upload-error-title">Ese archivo ya no está disponible</div>
+        <div class="upload-error-title">{{ _("That file is no longer available") }}</div>
         <div class="upload-error-message">
-          Los archivos se guardan por 2 horas sin uso. Súbelo de nuevo o prueba con los datos de ejemplo.
+          {{ _("Files are kept for 2 hours without use. Upload it again or try the sample data.") }}
         </div>
       </div>
     {% endif %}
 
     <div class="demo-cta">
-      <span>¿No tienes un archivo a mano?</span>
+      <span>{{ _("Don't have a file at hand?") }}</span>
       <button type="button" id="demo-btn" class="demo-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/>
           <path d="M7 15h10"/>
         </svg>
-        Probar con datos de ejemplo
+        {{ _("Try the sample data") }}
       </button>
     </div>
 
     <div id="upload-error" class="upload-error hidden" role="alert">
-      <div class="upload-error-title">No se pudo procesar el archivo</div>
+      <div class="upload-error-title">{{ _("The file could not be processed") }}</div>
       <div class="upload-error-message">
-        Este archivo no parece contener datos de ventas.
-        Asegúrate de subir un Excel o CSV con columnas como fecha, producto, cantidad o precio.
+        {{ _("This file does not seem to contain sales data. Make sure you upload an Excel or CSV file with columns such as date, product, quantity or price.") }}
       </div>
     </div>
 
     <section class="file-guide" aria-labelledby="guide-title">
-      <h2 class="guide-title" id="guide-title">¿Qué debe tener tu archivo?</h2>
+      <h2 class="guide-title" id="guide-title">{{ _("What should your file contain?") }}</h2>
       <p class="guide-text">
-        Una fila por venta y una columna por dato, con los nombres en la primera fila.
-        Pueden estar en español o en inglés: la app los reconoce y luego puedes ajustarlos.
+        {{ _("One row per sale and one column per field, with the names in the first row. They can be in English or Spanish: the app recognizes them and you can adjust them afterwards.") }}
       </p>
 
-      <div class="sheet-wrap" role="region" aria-label="Ejemplo de archivo de ventas" tabindex="0">
+      <div class="sheet-wrap" role="region" aria-label="{{ _('Example sales file') }}" tabindex="0">
         <table class="sheet">
           <thead>
             <tr>
-              <th class="req">fecha</th>
-              <th class="req">producto</th>
-              <th class="req">cantidad</th>
-              <th class="req">precio</th>
-              <th class="opt">categoria</th>
-              <th class="opt">tienda</th>
-              <th class="opt">costo</th>
+              <th class="req">{{ _("date") }}</th>
+              <th class="req">{{ _("product") }}</th>
+              <th class="req">{{ _("quantity") }}</th>
+              <th class="req">{{ _("price") }}</th>
+              <th class="opt">{{ _("category") }}</th>
+              <th class="opt">{{ _("store") }}</th>
+              <th class="opt">{{ _("cost") }}</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="req">2026-01-05</td>
-              <td class="req">Café 400 g</td>
+              <td class="req">{{ _("Coffee 400 g") }}</td>
               <td class="req num">3</td>
               <td class="req num">6.50</td>
-              <td class="opt">Abarrotes</td>
+              <td class="opt">{{ _("Groceries") }}</td>
               <td class="opt">S001</td>
               <td class="opt num">4.10</td>
             </tr>
             <tr>
               <td class="req">2026-01-05</td>
-              <td class="req">Shampoo</td>
+              <td class="req">{{ _("Shampoo") }}</td>
               <td class="req num">1</td>
               <td class="req num">4.25</td>
-              <td class="opt">Higiene</td>
+              <td class="opt">{{ _("Hygiene") }}</td>
               <td class="opt">S002</td>
               <td class="opt num">2.60</td>
             </tr>
             <tr>
               <td class="req">2026-01-06</td>
-              <td class="req">Pollo kg</td>
+              <td class="req">{{ _("Chicken kg") }}</td>
               <td class="req num">2</td>
               <td class="req num">6.20</td>
-              <td class="opt">Carnes</td>
+              <td class="opt">{{ _("Meat") }}</td>
               <td class="opt">S001</td>
               <td class="opt num">4.35</td>
             </tr>
@@ -470,29 +468,31 @@
       </div>
 
       <ul class="guide-legend">
-        <li><span class="swatch req"></span>Obligatoria</li>
-        <li><span class="swatch opt"></span>Opcional: suma utilidad, margen y ventas por categoría y tienda</li>
+        <li><span class="swatch req"></span>{{ _("Required") }}</li>
+        <li><span class="swatch opt"></span>{{ _("Optional: adds profit, margin and sales by category and store") }}</li>
       </ul>
 
       <ul class="guide-tips">
-        <li>También puedes agregar <strong>ciudad</strong>, <strong>venta neta</strong>, <strong>costo total</strong> y <strong>utilidad</strong>.</li>
-        <li>Si hay errores (espacios de sobra, precios negativos, cantidades en 0…), no te preocupes: la limpieza los corrige o te avisa.</li>
+        <li>{{ _("You can also add <strong>city</strong>, <strong>net sales</strong>, <strong>total cost</strong> and <strong>profit</strong>.")|safe }}</li>
+        <li>{{ _("If there are errors (extra spaces, negative prices, quantities of 0…), don't worry: the cleaning fixes them or lets you know.") }}</li>
       </ul>
 
-      <a class="guide-sample" href="/static/ejemplo_ventas.csv" download>
+      <a class="guide-sample" href="{{ '/static/sample_sales_es.csv' if lang() == 'es' else '/static/sample_sales.csv' }}" download>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/>
         </svg>
-        Descargar archivo de ejemplo (CSV)
+        {{ _("Download sample file (CSV)") }}
       </a>
     </section>
 
     <p class="subtitle page-footer">
-      © JAGM Data Cleaner &amp; Sales Report 2026. Todos los derechos reservados.
-      <br><a class="footer-link" href="/sobre-nosotros">Sobre nosotros</a>
+      © JAGM Data Cleaner &amp; Sales Report 2026. {{ _("All rights reserved.") }}
+      <br><a class="footer-link" href="/about">{{ _("About us") }}</a>
     </p>
   </main>
 
+  <script>window.I18N = {{ js_strings()|tojson }};</script>
+  <script src="{{ asset('js/i18n.js') }}"></script>
   <script src="{{ asset('js/upload.js') }}"></script>
 </body>
 </html>

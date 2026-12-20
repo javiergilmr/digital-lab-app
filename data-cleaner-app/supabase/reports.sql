@@ -1,8 +1,8 @@
--- Historial de informes y PDFs guardados ("Mi panel").
--- Pégalo una vez en Supabase → SQL Editor → New query → Run. Se puede volver a ejecutar sin problema.
+-- Report history and saved PDFs ("My dashboard").
+-- Paste it once in Supabase → SQL Editor → New query → Run. It is safe to run again.
 
 -- =========================
--- Historial: una fila por archivo procesado
+-- History: one row per processed file
 -- =========================
 create table if not exists public.reports (
   id            uuid primary key default gen_random_uuid(),
@@ -22,30 +22,33 @@ create table if not exists public.reports (
 
 create index if not exists reports_user_created_idx on public.reports (user_id, created_at desc);
 
--- Cada usuario solo lee y agrega sus propios informes
+-- Each user can only read and add their own reports
 alter table public.reports enable row level security;
 
 drop policy if exists "Cada usuario ve sus informes" on public.reports;
-create policy "Cada usuario ve sus informes"
+drop policy if exists "Users see their own reports" on public.reports;
+create policy "Users see their own reports"
   on public.reports for select
   to authenticated
   using ((select auth.uid()) = user_id);
 
 drop policy if exists "Cada usuario agrega sus informes" on public.reports;
-create policy "Cada usuario agrega sus informes"
+drop policy if exists "Users add their own reports" on public.reports;
+create policy "Users add their own reports"
   on public.reports for insert
   to authenticated
   with check ((select auth.uid()) = user_id);
 
 -- =========================
--- PDFs: bucket privado, una carpeta por usuario (reports/<user_id>/<id>.pdf)
+-- PDFs: private bucket, one folder per user (reports/<user_id>/<id>.pdf)
 -- =========================
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('reports', 'reports', false, 5242880, array['application/pdf'])
 on conflict (id) do nothing;
 
 drop policy if exists "Cada usuario sube sus PDF" on storage.objects;
-create policy "Cada usuario sube sus PDF"
+drop policy if exists "Users upload their own PDFs" on storage.objects;
+create policy "Users upload their own PDFs"
   on storage.objects for insert
   to authenticated
   with check (
@@ -54,7 +57,8 @@ create policy "Cada usuario sube sus PDF"
   );
 
 drop policy if exists "Cada usuario lee sus PDF" on storage.objects;
-create policy "Cada usuario lee sus PDF"
+drop policy if exists "Users read their own PDFs" on storage.objects;
+create policy "Users read their own PDFs"
   on storage.objects for select
   to authenticated
   using (

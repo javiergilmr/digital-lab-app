@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ lang() }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -59,23 +59,23 @@
 <main class="container">
   {% with step = 2 %}{% include "_stepper.html" %}{% endwith %}
 
-  <h1>Selección de columnas</h1>
+  <h1>{{ _("Column selection") }}</h1>
   <p class="subtitle">
-    Asigna las columnas de tu archivo a los campos requeridos.
+    {{ _("Assign your file's columns to the required fields.") }}
   </p>
 
   <form id="map-form" class="card">
-    <!-- Sin name ni clase .field: no es una columna y no debe entrar al mapeo ni a su validación -->
+    <!-- No name or .field class: it is not a column and must not enter the mapping or its validation -->
     <div class="report-name">
       <label class="field-label" for="report-name">
-        <span>Nombre del informe</span>
+        <span>{{ _("Report name") }}</span>
         <span class="report-name-hint" id="report-name-hint"></span>
       </label>
       <input
         type="text"
         id="report-name"
         maxlength="18"
-        placeholder="Ej: Fridays Company"
+        placeholder="{{ _('E.g. Fridays Company') }}"
         autocomplete="off"
       >
     </div>
@@ -84,7 +84,7 @@
       <div class="field">
 
         <label class="field-label">
-          <span>{{ labels[field] }}</span>
+          <span>{{ _(labels[field]) }}</span>
 
           {% set is_auto = auto_mapping.get(field) and auto_mapping.get(field) == selected.get(field) %}
           {% if is_auto %}
@@ -99,7 +99,7 @@
           {% if is_required %}required{% endif %}
         >
 
-          <option value="">{{ "Selecciona una columna" if is_required else "No usar" }}</option>
+          <option value="">{{ _("Select a column") if is_required else _("Don't use") }}</option>
 
           {% for col in columns %}
             <option value="{{ col }}"
@@ -118,8 +118,8 @@
     {% endfor %}
 
     <div class="optional-heading">
-      <span>Columnas opcionales</span>
-      <small>Si tu archivo las trae, el análisis suma utilidad, categorías y tiendas.</small>
+      <span>{{ _("Optional columns") }}</span>
+      <small>{{ _("If your file has them, the analysis adds profit, categories and stores.") }}</small>
     </div>
 
     {% for field in optional %}
@@ -128,22 +128,22 @@
 
     <div id="mapping-summary" class="hidden"></div>
 
-    <button type="submit">Continuar</button>
+    <button type="submit">{{ _("Continue") }}</button>
     <p id="form-error" class="form-error" style="display:none;"></p>
 
     <div id="ready-message" class="ready-message hidden">
-      ✅ Todo listo. Puedes continuar.
+      ✅ {{ _("All set. You can continue.") }}
     </div>
 
   </form>
 
   <a href="/" class="secondary-btn">
-  ← Volver al inicio
+  {{ _("← Back to start") }}
   </a>
 
   <p class="subtitle">
-    © JAGM Data Cleaner &amp; Sales Report 2026. Todos los derechos reservados.
-    <br><a class="footer-link" href="/sobre-nosotros">Sobre nosotros</a>
+    © JAGM Data Cleaner &amp; Sales Report 2026. {{ _("All rights reserved.") }}
+    <br><a class="footer-link" href="/about">{{ _("About us") }}</a>
   </p>
 
 
@@ -166,10 +166,10 @@ const reportNameInput = document.getElementById("report-name");
 const reportNameHint = document.getElementById("report-name-hint");
 
 function updateReportNameHint() {
-  reportNameHint.textContent = `Opcional · ${reportNameInput.value.length}/${reportNameInput.maxLength}`;
+  reportNameHint.textContent = `${ {{ _("Optional")|tojson }} } · ${reportNameInput.value.length}/${reportNameInput.maxLength}`;
 }
 
-// maxlength no aplica a valores puestos por código: se recorta lo guardado antes de esta regla
+// maxlength does not apply to values set by code: what was saved before this rule is trimmed
 reportNameInput.value = (localStorage.getItem(REPORT_NAME_KEY) ?? {{ report_name | tojson }}).slice(0, reportNameInput.maxLength);
 updateReportNameHint();
 
@@ -190,7 +190,7 @@ form.addEventListener("submit", async (e) => {
   if (submitBtn.disabled) return;
 
   if (!validateDuplicates()) {
-    alert("Una columna está asignada más de una vez");
+    alert({{ _("A column is assigned more than once")|tojson }});
     return;
   }
 
@@ -210,7 +210,7 @@ form.addEventListener("submit", async (e) => {
   setLoading(false);
 
   if (res.ok) {
-    // 👇 AQUÍ
+    // Done: the saved selection is no longer needed
     localStorage.removeItem("map_state");
 
     window.location.href = `/clean/{{ session_id }}`;
@@ -219,7 +219,7 @@ form.addEventListener("submit", async (e) => {
   if (!res.ok) {
     setLoading(false);
     const detail = await res.json().then(d => d.detail).catch(() => null);
-    errorBox.textContent = `❌ ${typeof detail === "string" ? detail : "Ocurrió un error al procesar el archivo. Intenta nuevamente."}`;
+    errorBox.textContent = `❌ ${typeof detail === "string" ? detail : {{ _("An error occurred while processing the file. Try again.")|tojson }}}`;
     errorBox.style.display = "block";
     return;
   }
@@ -227,7 +227,7 @@ form.addEventListener("submit", async (e) => {
 });
 
 /* =========================
-   VALIDACIONES
+   VALIDATIONS
    ========================= */
 
 function toggleSubmit() {
@@ -237,10 +237,10 @@ function toggleSubmit() {
   let message = "";
 
   if (!allFilled) {
-    message = "⚠️ Debes asignar una columna a todos los campos obligatorios.";
+    message = {{ _("⚠️ You must assign a column to every required field.")|tojson }};
     scrollToFirstError();
   } else if (!noDuplicates) {
-    message = "⚠️ No puedes usar la misma columna más de una vez.";
+    message = {{ _("⚠️ You cannot use the same column more than once.")|tojson }};
     scrollToFirstError();
   }
 
@@ -259,17 +259,17 @@ function validateFields() {
 
     field.classList.remove("ok", "missing");
 
-    // ⛔ NO pintar errores si no ha tocado nada
+    // Do not paint errors if nothing has been touched
     if (!isDirty && !triedSubmit) {
       setFieldError(field, null);
       return;
     }
 
     if (!select.value) {
-      // Un campo opcional vacío es válido: simplemente no se usa
+      // An empty optional field is valid: it is simply not used
       if (select.required) {
         field.classList.add("missing");
-        setFieldError(field, "Este campo es obligatorio");
+        setFieldError(field, {{ _("This field is required")|tojson }});
       } else {
         setFieldError(field, null);
       }
@@ -300,9 +300,9 @@ function validateDuplicates() {
       f1.classList.add("duplicate");
       f2.classList.add("duplicate");
 
-      /* 
-      setFieldError(f1, "Esta columna ya fue usada");
-      setFieldError(f2, "Esta columna ya fue usada"); 
+      /*
+      setFieldError(f1, "This column was already used");
+      setFieldError(f2, "This column was already used");
       */
     } else {
       values[select.value] = select;
@@ -383,7 +383,7 @@ function updateSummary() {
 
   if (requiredSelects.every(s => s.value) && validateDuplicates()) {
     box.innerHTML = `
-      <div class="summary-title">Columnas seleccionadas: </div>
+      <div class="summary-title">${ {{ _("Selected columns:")|tojson }} } </div>
       ${rows.join("")}
     `;
     box.classList.remove("hidden");
@@ -427,7 +427,7 @@ function restoreState() {
   enforceAutoRules();
   toggleSubmit();
   updateReadyState();
-  updateSummary(); // 👈 AQUÍ
+  updateSummary();
   saveState();
 }
 
@@ -439,7 +439,7 @@ function enforceAutoRules() {
 
     const field = select.closest(".field");
 
-    // ❌ si hay duplicados, AUTO muere
+    // if there are duplicates, AUTO is dropped
     if (hasDuplicates) {
       select.dataset.auto = "false";
       select.classList.remove("auto-selected");
@@ -447,7 +447,7 @@ function enforceAutoRules() {
       const badge = field.querySelector(".badge-auto");
       if (badge) badge.remove();
     } 
-    // ✅ si todo está bien, AUTO vive
+    // if everything is fine, AUTO stays
     else {
       select.classList.add("auto-selected");
 
@@ -481,7 +481,7 @@ function setLoading(state) {
 
   if (state) {
     submitBtn.dataset.text = submitBtn.textContent;
-    submitBtn.textContent = "Procesando…";
+    submitBtn.textContent = {{ _("Processing…")|tojson }};
     submitBtn.classList.add("loading");
   } else {
     submitBtn.textContent = submitBtn.dataset.text;
@@ -524,7 +524,7 @@ function updateReadyState() {
    ========================= */
 selects.forEach(select => {
   select.addEventListener("change", () => {
-    isDirty = true; // 👈 clave
+    isDirty = true; // key
 
     if (select.dataset.auto === "true") {
       select.classList.remove("auto-selected");
@@ -536,7 +536,7 @@ selects.forEach(select => {
 
     runValidation();
     saveState();
-    updateSummary(); // 👈 AQUÍ
+    updateSummary();
   });
 });
 
