@@ -1,4 +1,4 @@
-# Stats del panel de usuario: se guardan en la tabla user_stats de Supabase (ver supabase/user_stats.sql)
+# Stats of the user dashboard: saved in the Supabase user_stats table (see supabase/user_stats.sql)
 
 import logging
 
@@ -19,7 +19,7 @@ class StatsUnavailable(Exception):
 
 
 def record_activity(access_token, files=0, processed=0, fixed=0, removed=0):
-    """Suma actividad al usuario del token. Si falla, solo se avisa en consola: nunca frena al usuario."""
+    """Adds activity to the token's user. If it fails it only logs a warning: it never blocks the user."""
     try:
         rest_call("POST", "/rpc/record_activity", {
             "files": int(files),
@@ -28,18 +28,18 @@ def record_activity(access_token, files=0, processed=0, fixed=0, removed=0):
             "removed": int(removed),
         }, token=access_token)
     except AuthError as e:
-        log.warning(f"No se pudieron guardar los stats del usuario: {e}")
+        log.warning(f"Could not save the user stats: {e}")
 
 
 def get_stats(access_token, user_id):
-    """Stats del usuario; si todavía no tiene actividad, todo en 0."""
+    """The user's stats; if there is no activity yet, everything is 0."""
     try:
         rows = rest_call("GET", "/user_stats", token=access_token, query={
             "select": "files_uploaded,rows_processed,rows_fixed,rows_removed",
             "user_id": f"eq.{user_id}",
         })
     except AuthError as e:
-        log.warning(f"No se pudieron leer los stats del usuario: {e}")
+        log.warning(f"Could not read the user stats: {e}")
         raise StatsUnavailable() from None
 
     return {**EMPTY_STATS, **(rows[0] if rows else {})}

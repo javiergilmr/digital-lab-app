@@ -1,9 +1,11 @@
-# Motor de plantillas compartido por todas las páginas.
-# asset() agrega ?v=<fecha de modificación> a los CSS y JS: cuando el archivo cambia (o se despliega
-# una versión nueva), la URL cambia y el navegador descarga la nueva en lugar de usar la de su caché.
+# Template engine shared by every page.
+# asset() appends ?v=<modification time> to CSS and JS URLs: when a file changes (or a new version
+# is deployed) the URL changes, so the browser downloads the new file instead of using its cache.
 from pathlib import Path
 
 from fastapi.templating import Jinja2Templates
+
+from services.i18n import current_language, js_strings, ntr, tr
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
@@ -18,3 +20,7 @@ def asset(path: str) -> str:
 
 templates = Jinja2Templates(directory="templates")
 templates.env.globals["asset"] = asset
+templates.env.globals["_"] = tr
+templates.env.globals["ntr"] = ntr
+templates.env.globals["lang"] = current_language
+templates.env.globals["js_strings"] = js_strings

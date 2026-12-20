@@ -1,8 +1,8 @@
-# Instala las dependencias de todos los proyectos del repo:
+# Installs the dependencies of every project in the repo:
 #   pip install -r requirements.txt
 #
-# Cada proyecto fija sus versiones en su propio requirements.txt (Render usa ese).
-# Al sumar un proyecto nuevo, agrega aquí su línea "-r".
+# Each project pins its versions in its own requirements.txt (Render uses that one).
+# When adding a new project, add its "-r" line here.
 
 # Data Cleaner & Sales Report: fastapi, uvicorn, pandas, numpy, openpyxl,
 # reportlab, Jinja2, python-multipart, python-dotenv, pydantic

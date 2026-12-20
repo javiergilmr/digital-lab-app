@@ -1,4 +1,4 @@
-// Ojo para mostrar u ocultar la contraseña en cualquier input[type=password] de la página
+// Eye to show or hide the password on any input[type=password] of the page
 const EYE_ICON = `
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
@@ -25,21 +25,21 @@ document.querySelectorAll('input[type="password"]').forEach(input => {
 
   function update() {
     const visible = input.type === "text";
-    const label = visible ? "Ocultar contraseña" : "Mostrar contraseña";
+    const label = visible ? t("Hide password") : t("Show password");
     toggle.innerHTML = visible ? EYE_OFF_ICON : EYE_ICON;
     toggle.setAttribute("aria-label", label);
     toggle.setAttribute("aria-pressed", String(visible));
     toggle.title = label;
   }
 
-  // Con el mouse el cursor se queda en el campo; con teclado el botón funciona con Enter o Espacio
+  // With the mouse the cursor stays in the field; with the keyboard the button works with Enter or Space
   toggle.addEventListener("mousedown", e => e.preventDefault());
   toggle.addEventListener("click", () => {
     input.type = input.type === "password" ? "text" : "password";
     update();
   });
 
-  // Al enviar se vuelve a ocultar, para que el navegador la trate como contraseña al guardarla
+  // On submit it is hidden again, so the browser treats it as a password when saving it
   input.form.addEventListener("submit", () => {
     input.type = "password";
     update();

@@ -1,4 +1,4 @@
-name: Solo dev a main
+name: Only dev to main
 
 on:
   pull_request:
@@ -14,7 +14,7 @@ jobs:
   solo-dev-a-main:
     runs-on: ubuntu-latest
     steps:
-      - name: Verificar que el PR viene de dev
+      - name: Check that the PR comes from dev
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HEAD_REF: ${{ github.head_ref }}
@@ -22,9 +22,9 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           if [ "$HEAD_REF" = "dev" ]; then
-            echo "OK: el PR viene de dev."
+            echo "OK: the PR comes from dev."
             exit 0
           fi
-          gh pr close "$PR" --repo "$REPO" --comment "A main solo se entra desde dev. Manda los cambios de '$HEAD_REF' a dev primero."
-          echo "::error::A main solo se entra desde dev (este PR viene de '$HEAD_REF')."
+          gh pr close "$PR" --repo "$REPO" --comment "Only dev can be merged into main. Send the changes from '$HEAD_REF' to dev first."
+          echo "::error::Only dev can be merged into main (this PR comes from '$HEAD_REF')."
           exit 1

@@ -1,7 +1,8 @@
-# Cuenta del usuario en "Mi panel": método de acceso, cambio de contraseña y eliminación de la cuenta
+# User account in "My dashboard": sign-in method, password change and account deletion
 
 import logging
 
+from services.i18n import tr
 from services.report_history import BUCKET
 from services.supabase_auth import (
     AuthError, forget_token, rest_call, sign_in, sign_out, storage_list, storage_remove, update_password
@@ -9,7 +10,7 @@ from services.supabase_auth import (
 
 log = logging.getLogger(__name__)
 
-PROVIDER_LABELS = {"email": "Correo y contraseña", "google": "Google"}
+PROVIDER_LABELS = {"email": "Email and password", "google": "Google"}
 
 
 class AccountError(Exception):
@@ -19,10 +20,10 @@ class AccountError(Exception):
 
 
 def access_methods(user):
-    """Cómo entra el usuario: ["email"], ["google"] o ambos."""
+    """How the user signs in: ["email"], ["google"] or both."""
     meta = user.get("app_metadata") or {}
     providers = meta.get("providers") or ([meta["provider"]] if meta.get("provider") else [])
-    return [{"id": p, "label": PROVIDER_LABELS.get(p, p.capitalize())} for p in providers]
+    return [{"id": p, "label": tr(PROVIDER_LABELS.get(p, p.capitalize()))} for p in providers]
 
 
 def has_password(user):
@@ -31,17 +32,17 @@ def has_password(user):
 
 def change_password(user, current, new, confirm):
     if new != confirm:
-        raise AccountError("Las contraseñas nuevas no coinciden.")
+        raise AccountError(tr("The new passwords do not match."))
     if new == current:
-        raise AccountError("La nueva contraseña debe ser distinta a la actual.")
+        raise AccountError(tr("The new password must be different from the current one."))
 
-    # Se confirma la contraseña actual iniciando sesión con ella: así un tercero con
-    # la sesión abierta no puede cambiarla. Esa sesión extra se cierra al terminar.
+    # The current password is confirmed by signing in with it: this way a third party with
+    # the session open cannot change it. That extra session is closed when done.
     try:
         session = sign_in(user["email"], current)
     except AuthError as e:
         if e.code == "invalid_credentials":
-            raise AccountError("La contraseña actual no es correcta.") from None
+            raise AccountError(tr("The current password is not correct.")) from None
         raise AccountError(e.message) from None
 
     try:
@@ -53,24 +54,24 @@ def change_password(user, current, new, confirm):
 
 
 def delete_account(user, access_token, confirm_email):
-    """Borra los PDFs del usuario y luego su cuenta (stats e historial se borran en cascada)."""
+    """Deletes the user's PDFs and then their account (stats and history are deleted in cascade)."""
     if confirm_email.strip().lower() != user["email"].lower():
-        raise AccountError("Escribe tu correo exactamente como aparece para confirmar.")
+        raise AccountError(tr("Type your email exactly as shown to confirm."))
 
     try:
         files = storage_list(BUCKET, user["id"], access_token)
         if files:
             storage_remove(BUCKET, [f"{user['id']}/{f['name']}" for f in files], access_token)
     except AuthError as e:
-        # Sin bucket (reports.sql sin ejecutar) no hay PDFs que borrar; cualquier otro error detiene todo
+        # Without a bucket (reports.sql not run) there are no PDFs to delete; any other error stops everything
         if "bucket not found" not in f"{e.code} {e.detail}".lower():
-            log.warning(f"No se pudieron borrar los PDFs del usuario: {e}")
-            raise AccountError("No pudimos borrar tus informes guardados. Inténtalo de nuevo.") from None
+            log.warning(f"Could not delete the user's PDFs: {e}")
+            raise AccountError(tr("We could not delete your saved reports. Try again.")) from None
 
     try:
         rest_call("POST", "/rpc/delete_my_account", {}, token=access_token)
     except AuthError as e:
-        log.warning(f"No se pudo eliminar la cuenta: {e}")
-        raise AccountError("No pudimos eliminar tu cuenta. Inténtalo de nuevo más tarde.") from None
+        log.warning(f"Could not delete the account: {e}")
+        raise AccountError(tr("We could not delete your account. Try again later.")) from None
 
     forget_token(access_token)

@@ -1,6 +1,6 @@
--- Límite de uso de la demo: archivos subidos por usuario y mes (se reinicia el día 1).
--- Pégalo una vez en Supabase → SQL Editor → New query → Run (después de user_stats.sql).
--- Se puede volver a ejecutar sin problema. El límite (10) vive en services/monthly_quota.py.
+-- Demo usage limit: files uploaded per user and month (resets on day 1).
+-- Paste it once in Supabase → SQL Editor → New query → Run (after user_stats.sql).
+-- It is safe to run again. The limit (10) lives in services/monthly_quota.py.
 
 create table if not exists public.monthly_usage (
   user_id        uuid not null references auth.users (id) on delete cascade,
@@ -10,17 +10,18 @@ create table if not exists public.monthly_usage (
   primary key (user_id, month)
 );
 
--- Cada usuario solo puede leer sus filas
+-- Each user can only read their own rows
 alter table public.monthly_usage enable row level security;
 
 drop policy if exists "Cada usuario ve su uso" on public.monthly_usage;
-create policy "Cada usuario ve su uso"
+drop policy if exists "Users see their own usage" on public.monthly_usage;
+create policy "Users see their own usage"
   on public.monthly_usage for select
   to authenticated
   using ((select auth.uid()) = user_id);
 
--- Sin políticas de insert/update: el uso solo sube con esta función y nadie puede bajarlo.
--- Suma un archivo al mes actual (UTC) solo si queda cupo; devuelve true si lo sumó.
+-- No insert/update policies: usage only goes up through this function and nobody can lower it.
+-- Adds a file to the current month (UTC) only if there is room left; returns true if it added it.
 create or replace function public.claim_monthly_file(max_files integer)
 returns boolean
 language plpgsql
@@ -32,11 +33,11 @@ declare
   claimed    integer;
 begin
   if auth.uid() is null then
-    raise exception 'No autenticado';
+    raise exception 'Not authenticated';
   end if;
 
   if max_files < 1 or max_files > 1000 then
-    raise exception 'Límite fuera de rango';
+    raise exception 'Limit out of range';
   end if;
 
   insert into public.monthly_usage as u (user_id, month, files_uploaded)

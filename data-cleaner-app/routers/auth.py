@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import RedirectResponse
+from services.i18n import tr
 from services.templating import templates
 
 from services.supabase_auth import (
@@ -24,10 +25,10 @@ REFRESH_MAX_AGE = 30 * 24 * 3600
 VERIFIER_MAX_AGE = 15 * 60
 
 TITLES = {
-    "login": ("Iniciar sesión", "Entra para guardar tus informes y ver tu panel."),
-    "signup": ("Crear cuenta", "Crea tu cuenta para empezar."),
-    "forgot": ("Recuperar contraseña", "Te enviaremos un enlace para crear una nueva contraseña."),
-    "reset": ("Nueva contraseña", "Escribe tu nueva contraseña."),
+    "login": ("Sign in", "Sign in to save your reports and see your dashboard."),
+    "signup": ("Create account", "Create your account to get started."),
+    "forgot": ("Reset password", "We will send you a link to create a new password."),
+    "reset": ("New password", "Enter your new password."),
 }
 
 
@@ -56,11 +57,11 @@ def _set_verifier(response, verifier, secure):
 
 
 # =========================
-# UTILIDADES
+# UTILITIES
 # =========================
 
 def safe_next(value):
-    # Solo rutas internas: evita que ?next= mande a otro sitio
+    # Internal paths only: stops ?next= from redirecting to another site
     if value and value.startswith("/") and not value.startswith("//") and "\\" not in value:
         return value
     return "/"
@@ -71,7 +72,7 @@ def _callback_url(request: Request, next_path):
 
 
 def _render(request: Request, mode, status_code=200, **context):
-    title, subtitle = TITLES[mode]
+    title, subtitle = (tr(text) for text in TITLES[mode])
     return templates.TemplateResponse(
         request, "auth.html",
         {
@@ -101,7 +102,7 @@ def _logged_in_redirect(session, next_path, secure):
 def login_page(request: Request, next: str = "/", deleted: bool = False):
     if request.state.user:
         return RedirectResponse(safe_next(next), status_code=303)
-    notice = "Tu cuenta y todos tus datos fueron eliminados." if deleted else None
+    notice = tr("Your account and all your data were deleted.") if deleted else None
     return _render(request, "login", next=safe_next(next), notice=notice)
 
 
@@ -115,7 +116,7 @@ def login(request: Request, email: str = Form(...), password: str = Form(...), n
 
 
 # =========================
-# REGISTRO
+# SIGN UP
 # =========================
 
 @router.get("/signup")
@@ -129,7 +130,7 @@ def signup_page(request: Request):
 def signup(request: Request, email: str = Form(...), password: str = Form(...), confirm: str = Form(...)):
     email = email.strip()
     if password != confirm:
-        return _render(request, "signup", status_code=400, error="Las contraseñas no coinciden.", email=email)
+        return _render(request, "signup", status_code=400, error=tr("Passwords do not match."), email=email)
 
     verifier, challenge = new_pkce_pair()
     try:
@@ -137,18 +138,18 @@ def signup(request: Request, email: str = Form(...), password: str = Form(...), 
     except AuthError as e:
         return _render(request, "signup", status_code=400, error=e.message, email=email)
 
-    # Si el proyecto no pide confirmar el correo, Supabase devuelve la sesión de una vez
+    # If the project does not require email confirmation, Supabase returns the session right away
     if "access_token" in result:
         return _logged_in_redirect(result, "/", _secure(request))
 
     response = _render(request, "login", email=email,
-                       notice=f"Te enviamos un correo a {email} para confirmar tu cuenta. Ábrelo desde este navegador.")
+                       notice=tr("We sent an email to {email} to confirm your account. Open it from this browser.", email=email))
     _set_verifier(response, verifier, _secure(request))
     return response
 
 
 # =========================
-# RECUPERAR CONTRASEÑA
+# PASSWORD RECOVERY
 # =========================
 
 @router.get("/forgot-password")
@@ -166,9 +167,9 @@ def forgot(request: Request, email: str = Form(...)):
         if e.code in ("over_email_send_rate_limit", "over_request_rate_limit", "network", "email_address_invalid"):
             return _render(request, "forgot", status_code=400, error=e.message, email=email)
 
-    # Mismo mensaje exista o no la cuenta, para no revelar qué correos están registrados
+    # Same message whether or not the account exists, so registered emails are not revealed
     response = _render(request, "login", email=email,
-                       notice="Si ese correo tiene una cuenta, te enviamos un enlace para crear una nueva contraseña.")
+                       notice=tr("If that email has an account, we sent you a link to create a new password."))
     _set_verifier(response, verifier, _secure(request))
     return response
 
@@ -181,7 +182,7 @@ def reset_page(request: Request):
 @router.post("/reset-password")
 def reset(request: Request, password: str = Form(...), confirm: str = Form(...)):
     if password != confirm:
-        return _render(request, "reset", status_code=400, error="Las contraseñas no coinciden.")
+        return _render(request, "reset", status_code=400, error=tr("Passwords do not match."))
     try:
         update_password(request.state.access_token, password)
     except AuthError as e:
@@ -190,7 +191,7 @@ def reset(request: Request, password: str = Form(...), confirm: str = Form(...))
 
 
 # =========================
-# GOOGLE Y ENLACES DE CORREO
+# GOOGLE AND EMAIL LINKS
 # =========================
 
 @router.get("/auth/google")
@@ -204,12 +205,12 @@ def google_login(request: Request, next: str = "/"):
 @router.get("/auth/callback", name="auth_callback")
 def auth_callback(request: Request, code: str = "", next: str = "/", error_description: str = ""):
     if error_description:
-        return _render(request, "login", status_code=400, error=f"Supabase rechazó el inicio de sesión: {error_description}")
+        return _render(request, "login", status_code=400, error=tr("Supabase rejected the sign-in: {reason}", reason=error_description))
 
     verifier = request.cookies.get(VERIFIER_COOKIE)
     if not code or not verifier:
-        # Pasa si el enlace del correo se abre en otro navegador: la cuenta sí queda confirmada
-        return _render(request, "login", notice="Si estabas confirmando tu correo, ya quedó confirmado. Inicia sesión.")
+        # Happens when the email link is opened in another browser: the account is confirmed anyway
+        return _render(request, "login", notice=tr("If you were confirming your email, it is confirmed now. Sign in."))
 
     try:
         session = exchange_code(code, verifier)

@@ -1,4 +1,4 @@
-# app/services/pdf_report.py
+# PDF version of the sales report (ReportLab). Its texts are translated for the current language.
 
 import io
 import math
@@ -25,10 +25,12 @@ from reportlab.platypus import (
     TableStyle,
 )
 
+from services.i18n import tr
+
 APP_NAME = "Data Cleaner & Sales Report"
 TITLE_SUFFIX = "Sales Report"
 
-# Misma paleta de clean.html
+# Same palette as clean.html
 INK = HexColor("#111827")
 MUTED = HexColor("#6b7280")
 LINE = HexColor("#e5e7eb")
@@ -36,7 +38,7 @@ LINE_SOFT = HexColor("#f3f4f6")
 ACCENT = HexColor("#0d6efd")
 
 MARGIN = 0.8 * inch
-# SimpleDocTemplate agrega 6 pt de relleno a cada lado del contenido
+# SimpleDocTemplate adds 6 pt of padding on each side of the content
 FRAME_PADDING = 6
 LEFT_EDGE = MARGIN + FRAME_PADDING
 RIGHT_EDGE = letter[0] - LEFT_EDGE
@@ -68,7 +70,7 @@ def format_pct(value):
 
 
 def text(value, style):
-    # Los nombres vienen del archivo subido y Paragraph interpreta el texto como marcado
+    # The names come from the uploaded file and Paragraph interprets the text as markup
     return Paragraph(escape(str(value)), style)
 
 
@@ -89,15 +91,15 @@ def stat(label, value, note=None):
 
 def stats_table(summary, has_profit):
     rows = [[
-        stat("Total transacciones", f"{summary['total_transactions']:,}"),
-        stat("Ticket promedio", format_money(summary["avg_ticket"])),
-        stat("Producto top", summary["top_product"]["name"], format_money(summary["top_product"]["revenue"])),
-        stat("Mejor mes", summary["best_month"]["month"], format_money(summary["best_month"]["revenue"])),
+        stat(tr("Total transactions"), f"{summary['total_transactions']:,}"),
+        stat(tr("Average ticket"), format_money(summary["avg_ticket"])),
+        stat(tr("Top product"), summary["top_product"]["name"], format_money(summary["top_product"]["revenue"])),
+        stat(tr("Best month"), summary["best_month"]["month"], format_money(summary["best_month"]["revenue"])),
     ]]
     if has_profit:
         rows.append([
-            stat("Utilidad", format_money(summary["total_profit"])),
-            stat("Margen", format_pct(summary["margin_pct"])),
+            stat(tr("Profit"), format_money(summary["total_profit"])),
+            stat(tr("Margin"), format_pct(summary["margin_pct"])),
             "",
             "",
         ])
@@ -113,8 +115,8 @@ def stats_table(summary, has_profit):
 
 
 def breakdown_table(title, rows, has_profit):
-    """Categorías, tiendas o ciudades: ventas, % del total y, si hay costos, utilidad y margen."""
-    header = [title, "Ventas", "% del total"] + (["Utilidad", "Margen"] if has_profit else [])
+    """Categories, stores or cities: sales, % of total and, if there are costs, profit and margin."""
+    header = [title, tr("Sales"), tr("% of total")] + ([tr("Profit"), tr("Margin")] if has_profit else [])
     data = [[text(h, LABEL if i == 0 else LABEL_RIGHT) for i, h in enumerate(header)]]
     for row in rows:
         cells = [text(row["name"], BODY), text(format_money(row["revenue"]), BODY_RIGHT),
@@ -157,7 +159,7 @@ def ranking_table(products):
 def sales_chart(trend):
     months = [item for item in trend if item["total"] > 0]
 
-    # Con muchos meses solo se rotula uno de cada N para que no se encimen
+    # With many months only one in N is labeled so they do not overlap
     step = math.ceil(len(months) / 12)
     labels = [item["year_month"] if i % step == 0 else "" for i, item in enumerate(months)]
 
@@ -202,13 +204,13 @@ def draw_footer(canvas, doc):
     canvas.saveState()
     canvas.setFont("Helvetica", 8)
     canvas.setFillColor(MUTED)
-    canvas.drawString(LEFT_EDGE, 0.5 * inch, f"© JAGM {APP_NAME} 2026. Todos los derechos reservados.")
-    canvas.drawRightString(RIGHT_EDGE, 0.5 * inch, f"Página {doc.page}")
+    canvas.drawString(LEFT_EDGE, 0.5 * inch, tr("© JAGM {app} 2026. All rights reserved.", app=APP_NAME))
+    canvas.drawRightString(RIGHT_EDGE, 0.5 * inch, tr("Page {page}", page=doc.page))
     canvas.restoreState()
 
 
 def report_slug(report_name) -> str:
-    # "Fridays Company" -> "fridays_company", para usarlo en los nombres de archivo
+    # "Fridays Company" -> "fridays_company", to use it in file names
     name = re.sub(r"\.(pdf|csv)\s*$", "", report_name, flags=re.IGNORECASE)
     name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "_", name).strip("_")
@@ -230,43 +232,43 @@ def build_sales_report_pdf(analysis, report_name="") -> bytes:
     profit_ranking = analysis["rankings"].get("top5_products_profit") or {}
 
     title = report_title(report_name) if report_name else APP_NAME
-    generated = f"Generado el {date.today():%Y-%m-%d}"
+    generated = tr("Generated on {date}", date=f"{date.today():%Y-%m-%d}")
 
     story = [
         text(title, TITLE),
         Spacer(1, 2),
         text(f"{APP_NAME} · {generated}" if report_name else generated, SUBTITLE),
         section(
-            text("Total vendido", HEADING),
+            text(tr("Total sold"), HEADING),
             text(format_money(summary["total_sold"]), HERO),
             Spacer(1, 14),
             stats_table(summary, has_profit),
         ),
         section(
-            text("Top 5 productos por ingresos", HEADING),
+            text(tr("Top 5 products by revenue"), HEADING),
             ranking_table(analysis["rankings"]["top5_products_revenue"]),
         ),
     ]
 
     if profit_ranking:
-        story.append(section(text("Top 5 productos por utilidad", HEADING), ranking_table(profit_ranking)))
+        story.append(section(text(tr("Top 5 products by profit"), HEADING), ranking_table(profit_ranking)))
 
-    # Solo aparecen si el archivo trae categoría, tienda o ciudad
+    # Only shown if the file has category, store or city
     for key, heading, column in [
-        ("by_category", "Ventas por categoría", "Categoría"),
-        ("by_store", "Ventas por tienda", "Tienda"),
-        ("by_city", "Ventas por ciudad", "Ciudad"),
+        ("by_category", tr("Sales by category"), tr("Category")),
+        ("by_store", tr("Sales by store"), tr("Store")),
+        ("by_city", tr("Sales by city"), tr("City")),
     ]:
         rows = analysis.get(key) or []
         if rows:
             story.append(section(text(heading, HEADING), breakdown_table(column, rows, has_profit)))
 
     if has_sales:
-        story.append(section(text("Ventas mensuales", HEADING), sales_chart(analysis["trend"])))
+        story.append(section(text(tr("Monthly sales"), HEADING), sales_chart(analysis["trend"])))
 
     if insights:
         story.append(section(
-            text("Insights", HEADING),
+            text(tr("Insights"), HEADING),
             *[text(insight, ParagraphStyle("insight", parent=BODY, spaceAfter=6)) for insight in insights],
         ))
 

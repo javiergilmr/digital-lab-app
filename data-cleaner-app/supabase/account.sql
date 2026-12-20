@@ -1,9 +1,11 @@
--- Eliminar cuenta desde "Mi panel".
--- Pégalo una vez en Supabase → SQL Editor → New query → Run (después de reports.sql). Se puede volver a ejecutar sin problema.
+-- Delete the account from "My dashboard".
+-- Paste it once in Supabase → SQL Editor → New query → Run (after reports.sql). It is safe to run again.
 
--- Cada usuario puede borrar sus propios PDFs del bucket "reports"
+-- Each user can delete their own PDFs from the "reports" bucket
+-- (the old Spanish-named policy is dropped so reruns on an existing database leave no duplicates)
 drop policy if exists "Cada usuario borra sus PDF" on storage.objects;
-create policy "Cada usuario borra sus PDF"
+drop policy if exists "Users delete their own PDFs" on storage.objects;
+create policy "Users delete their own PDFs"
   on storage.objects for delete
   to authenticated
   using (
@@ -11,8 +13,8 @@ create policy "Cada usuario borra sus PDF"
     and (storage.foldername(name))[1] = (select auth.uid())::text
   );
 
--- Borra al usuario que llama. Sus filas de user_stats y reports se borran solas (on delete cascade).
--- La app borra antes sus PDFs con la API de Storage, que es la única forma permitida de borrar archivos.
+-- Deletes the calling user. Their user_stats and reports rows are deleted automatically (on delete cascade).
+-- The app deletes their PDFs beforehand with the Storage API, the only allowed way to delete files.
 create or replace function public.delete_my_account()
 returns void
 language plpgsql
@@ -21,7 +23,7 @@ set search_path = ''
 as $$
 begin
   if auth.uid() is null then
-    raise exception 'No autenticado';
+    raise exception 'Not authenticated';
   end if;
 
   delete from auth.users where id = auth.uid();

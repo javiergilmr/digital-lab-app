@@ -11,12 +11,12 @@ def _is_id(name: str) -> bool:
     return name.endswith("id") or name.startswith("id")
 
 def _score(norm_col: str, norm_names) -> int:
-    """Qué tan bien coincide una columna con un campo: 100 exacto, menos si solo lo contiene."""
+    """How well a column matches a field: 100 exact, less if it only contains it."""
     best = 0
     for name in norm_names:
         if norm_col == name:
             return 100
-        # "product" no debe tomar "product_id": un identificador solo va a un campo de identificador
+        # "product" must not take "product_id": an identifier only goes to an identifier field
         if _is_id(norm_col) and not _is_id(name):
             continue
         if len(name) >= 3 and name in norm_col:
@@ -24,7 +24,7 @@ def _score(norm_col: str, norm_names) -> int:
     return best if best >= 20 else 0
 
 def match_columns(fields: dict, df_columns) -> dict:
-    """Asigna a cada campo la columna que mejor coincide; cada columna se usa una sola vez."""
+    """Assigns each field the best matching column; each column is used only once."""
     candidates = []
     for field, aliases in fields.items():
         norm_names = [normalize(field)] + [normalize(a) for a in aliases]
