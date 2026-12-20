@@ -33,8 +33,9 @@ Small businesses run on spreadsheets. Sales get typed, pasted and exported over 
 
 > **Upload a sales file full of errors. Get back clean data, a plain-language explanation of every change, and a report that shows what really drives your sales and profit.**
 
-<!-- Screenshot: save the image in docs/ and uncomment the next line -->
-<!-- ![Sales report](docs/report.png) -->
+<p align="center">
+  <img src="docs/report.png" alt="Sales report generated from the demo data" width="640">
+</p>
 
 ### The idea
 
