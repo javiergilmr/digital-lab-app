@@ -1,10 +1,10 @@
 <div align="center">
 
-# Digital Lab
+# Sales Data Cleaner
 
 ### Turning messy data into decisions you can trust.
 
-**Data & Analytics projects by Javier Gil Moreno.** Real problems, built end to end: from the data logic to the interface, account security and production deployment.
+**A Data & Analytics project by Javier Gil Moreno.** A real problem, built end to end: from the data logic to the interface, account security and production deployment.
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
@@ -21,7 +21,7 @@
 
 Small businesses run on spreadsheets. Sales get typed, pasted and exported over months and years, and the files slowly fill up with the same problems: extra spaces, the same product written five different ways, empty or negative prices, impossible dates, totals that do not add up, duplicate rows. Before anyone can answer a simple question — *which products actually make us money?* — someone has to clean all of that by hand. It is slow, boring and easy to get wrong.
 
-**Digital Lab** is a collection of projects that attack that gap between *raw data* and *a decision*. The goal is not a toy notebook: each project is a complete product that a non-technical person can open in a browser and get value from in minutes.
+**Sales Data Cleaner** attacks that gap between *raw data* and *a decision*. The goal is not a toy notebook: it is a complete product that a non-technical person can open in a browser and get value from in minutes.
 
 | Project | What it does | Tech |
 |---|---|---|
@@ -95,8 +95,8 @@ A few engineering decisions worth pointing out:
 Requires **Python 3.11+** (tested with 3.13).
 
 ```bash
-git clone https://github.com/javiergilmr/digital-lab-app.git
-cd digital-lab-app
+git clone https://github.com/javiergilmr/sales-data-cleaner.git
+cd sales-data-cleaner
 
 python -m venv venv
 venv\Scripts\activate          # Windows
@@ -126,7 +126,7 @@ The full Supabase setup (allowed URLs, Google sign-in and SQL scripts), the clea
 ### Repository layout
 
 ```
-digital-lab-app/
+sales-data-cleaner/
 ├── render.yaml             # Render deployment
 ├── .github/workflows/      # CI: automatic PRs to dev, only dev can merge into main
 └── data-cleaner-app/

@@ -16,7 +16,7 @@ from dotenv import load_dotenv
 
 from services.i18n import tr
 
-# The .env file lives at the repository root (digital-lab-app/.env)
+# The .env file lives at the repository root (sales-data-cleaner/.env)
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
