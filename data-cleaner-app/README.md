@@ -104,7 +104,7 @@ English is the source language of the project: code, comments, documentation and
 
 Requirements: **Python 3.11 or higher** (tested with 3.13).
 
-From the repository root (`digital-lab-app/`):
+From the repository root (`sales-data-cleaner/`):
 
 ```bash
 python -m venv venv
@@ -134,7 +134,7 @@ The exact versions it was tested with are pinned in [`requirements.txt`](require
 
 ### 1. The `.env` file
 
-Create a `.env` file in the **repository root** (`digital-lab-app/.env`, not inside `data-cleaner-app/`):
+Create a `.env` file in the **repository root** (`sales-data-cleaner/.env`, not inside `data-cleaner-app/`):
 
 ```env
 SUPABASE_URL=https://YOUR-PROJECT.supabase.co
